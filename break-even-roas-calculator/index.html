@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRHTVW77CN');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Break-Even ROAS Calculator 2026 — Break-Even and Target ROAS, Max CPA and Max CPC</title>
+<meta name="description" content="Enter sale price, product cost, shipping, payment fees, return rate and target margin to get your break-even ROAS, target ROAS, maximum CPA and maximum CPC. Free, instant and in your browser.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/break-even-roas-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="Break-Even ROAS Calculator 2026 — Break-Even and Target ROAS, Max CPA and Max CPC">
+<meta property="og:description" content="Enter sale price, product cost, shipping, payment fees, return rate and target margin to get your break-even ROAS, target ROAS, maximum CPA and maximum CPC. Free, instant and in your browser.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/break-even-roas-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23184b84'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Break-Even ROAS Calculator 2026","url":"https://ddaa2244-crypto.github.io/freetoolbay/break-even-roas-calculator/","description":"Enter sale price, product cost, shipping, payment fees, return rate and target margin to get your break-even ROAS, target ROAS, maximum CPA and maximum CPC. Free, instant and in your browser.","inLanguage":"en","applicationCategory":"FinanceApplication","operatingSystem":"Web browser (desktop, tablet, mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Break-even ROAS from price, COGS, shipping, payment fees and return rate","Target ROAS for a chosen net margin after ad spend","Max CPA and target CPA per order, plus max CPC from conversion rate","Per-order contribution breakdown and profit table across ROAS levels","Copy summary button and 100% client-side processing"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is break-even ROAS?","acceptedAnswer":{"@type":"Answer","text":"Break-even ROAS is the revenue-to-ad-spend ratio at which your ads cover every variable cost of the order but turn no profit. It equals sale price ÷ expected contribution per order (after product cost, shipping, payment fees and returns). With a $59 sale and $29.39 contribution, break-even ROAS is 59 ÷ 29.39 = 2.01×."}},{"@type":"Question","name":"How do returns change break-even ROAS?","acceptedAnswer":{"@type":"Answer","text":"Returns lower the average contribution of every order placed: a returned order gives back the sale, still costs outbound shipping and adds a return handling cost. In the example, an 8% return rate cut contribution from $32.99 to $29.39 per order and pushed break-even ROAS from 1.79× to 2.01×."}},{"@type":"Question","name":"What is the difference between break-even ROAS and target ROAS?","acceptedAnswer":{"@type":"Answer","text":"Break-even ROAS leaves zero profit after ad spend. Target ROAS also leaves the net margin you choose: divide the sale price by (contribution − target margin % × sale price). At a 15% target margin in the example, target ROAS is 2.87× instead of 2.01×."}},{"@type":"Question","name":"What is max CPA and how does it relate to max CPC?","acceptedAnswer":{"@type":"Answer","text":"Max CPA is the most you can pay to acquire one order without losing money — it equals the expected contribution per order placed. Multiply it by your conversion rate to get the max CPC you can bid: with a $29.39 max CPA and a 2.5% conversion rate, the break-even CPC is $0.73."}},{"@type":"Question","name":"Does the calculator count payment fees on refunded orders?","acceptedAnswer":{"@type":"Answer","text":"It assumes the processing fee (percentage and fixed part) is returned when an order is refunded. Many processors refund the variable fee but keep the fixed fee; if yours does, add that fixed fee to the return handling cost so it is counted."}},{"@type":"Question","name":"Should fixed overhead be included in break-even ROAS?","acceptedAnswer":{"@type":"Answer","text":"No. Break-even ROAS is a per-order threshold based on variable costs only. Fixed costs such as salaries, rent and software are covered by profit above the break-even ROAS — plan for a target ROAS that covers them."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FreeToolBay","item":"https://ddaa2244-crypto.github.io/freetoolbay/"},{"@type":"ListItem","position":2,"name":"Break-Even ROAS Calculator 2026","item":"https://ddaa2244-crypto.github.io/freetoolbay/break-even-roas-calculator/"}]}</script>
+<style>
+:root{--bg:#f2f4f7;--surface:#fff;--line:#dce1e8;--line-soft:#eaeef2;--text:#18202b;--muted:#586473;--faint:#7a8492;--brand:#184b84;--brand-dark:#123a68;--brand-soft:#eaf1f9;--ok:#0c6b4f;--ok-soft:#e7f3ee;--warn:#8a5100;--warn-soft:#fcf1e1;--bad:#a52c22;--bad-soft:#faeceb;--radius:14px;--shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","FreeSans","Noto Sans",sans-serif;font-size:16px;line-height:1.6;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9cc2ee;outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap-narrow{max-width:780px;margin:0 auto;padding:0 18px}
+.site-head{background:var(--surface);border-bottom:1px solid var(--line)}
+.site-head .in{max-width:960px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--text);white-space:nowrap;flex:0 0 auto;min-height:44px}
+.brand:hover{text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.site-nav{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;font-size:14px;font-weight:600;color:var(--muted);border-radius:8px}
+.site-nav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.tool-head{padding:24px 0 4px}
+.crumbs{font-size:13px;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.crumbs a{color:var(--muted);font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.crumbs span{color:var(--faint);padding:0 2px}
+.tool-head h1{margin-top:4px;font-size:clamp(25px,4.6vw,33px);line-height:1.27;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.tool-head .lead{margin-top:8px;color:var(--muted);font-size:15.5px;max-width:720px}
+.tool-head .basis-line{margin-top:10px;font-size:13px;color:var(--faint)}
+
+.howto{margin-top:16px;background:var(--surface);border:1px solid #bcd3ea;border-left:5px solid var(--brand);border-radius:var(--radius);padding:16px 18px 14px;box-shadow:var(--shadow)}
+.howto-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.howto-title{font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-dark)}
+.howto-flow{font-size:12.5px;font-weight:800;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.howto-lead{margin-top:8px;font-size:15px;font-weight:700;line-height:1.5;color:var(--text)}
+.howto-lead b{color:var(--brand-dark)}
+.howto ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:howto}
+.howto li{position:relative;padding-left:36px;font-size:14.5px;line-height:1.55;color:#2b3644}
+.howto li::before{content:counter(howto);counter-increment:howto;position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.howto li b{color:var(--text)}
+.howto-foot{margin-top:14px;padding-top:12px;border-top:1px dashed #cfdceb;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.howto-foot .hint{font-size:13px;color:var(--muted)}
+
+.panel{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.panel h2{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.panel + .panel{margin-top:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>label,.field>.label{font-size:13.5px;font-weight:700;color:#374151}
+.field .hint{font-size:12.5px;color:var(--faint);line-height:1.45}
+.input,.select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+.input:focus,.select:focus{border-color:var(--brand)}
+.input-wrap{position:relative}
+.input-wrap .unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint);pointer-events:none}
+.input-wrap .input{padding-right:44px}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field-row+.field-row,.field+.field,.field-row+.field,.field+.field-row{margin-top:12px}
+.field-row.tight{margin-top:0}
+
+.seg{display:inline-flex;background:#edf0f4;border-radius:10px;padding:3px;gap:2px;width:100%}
+.seg button{flex:1 1 0;min-height:44px;border:0;background:transparent;border-radius:8px;font-size:14px;font-weight:700;color:var(--muted);padding:0 8px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-dark);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;font-weight:600;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--brand);flex:0 0 auto}
+
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--brand-dark);text-decoration:none}
+.btn.secondary{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn.secondary:hover{background:var(--brand-soft)}
+.btn.small{min-height:44px;padding:0 12px;font-size:13.5px}
+.btn.add{width:100%;margin-top:10px;border-style:dashed;background:#f7fafd;color:var(--brand-dark);border-color:#b9c7d8}
+.btn.add:hover{background:var(--brand-soft)}
+.btn.rm{background:#fff;color:var(--bad);border-color:#e6c4c1;font-size:13px;padding:0 12px}
+.btn.rm:hover{background:var(--bad-soft)}
+.link-btn{background:none;border:0;padding:0;color:var(--brand);text-decoration:underline;min-height:44px;font-size:14px}
+
+.result-hero{margin-top:16px;background:#13273f;color:#fff;border-radius:var(--radius);padding:20px 18px}
+.result-hero .k{font-size:13.5px;color:rgba(255,255,255,.78);font-weight:600}
+.result-hero .fig{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;margin-top:2px}
+.result-hero .fig b{font-size:clamp(32px,8vw,42px);line-height:1.15;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.result-hero .fig .u{font-size:20px;font-weight:700;color:rgba(255,255,255,.8)}
+.result-hero .sub{margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.8)}
+.result-hero .sub b{color:#fff}
+.result-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.result-tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.result-tiles>div{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 11px;min-width:0}
+.result-tiles span{display:block;font-size:12px;color:rgba(255,255,255,.78)}
+.result-tiles b{display:block;margin-top:2px;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:#f7f9fb;border:1px solid var(--line-soft);border-radius:12px;padding:12px;min-width:0}
+.tile span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.tile b{display:block;margin-top:2px;font-size:clamp(18px,4.4vw,22px);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile.hl{background:var(--brand-soft);border-color:#c9dcf0}
+.tile.hl b{color:var(--brand-dark)}
+
+table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tbl th,table.tbl td{padding:10px 2px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+table.tbl th{font-size:12.5px;color:var(--faint);font-weight:700;white-space:nowrap}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td .sm{display:block;font-size:12px;color:var(--faint);line-height:1.4;white-space:normal}
+table.tbl tr.total td{font-weight:800;border-top:2px solid var(--line)}
+table.tbl tr.hl td{background:#f5f9fd}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tbl-scroll table.tbl{min-width:520px}
+.tbl-scroll.narrow table.tbl{min-width:0}
+.tbl-scroll.narrow table.tbl th{white-space:normal}
+
+.note{margin-top:14px;background:#f7f9fb;border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--text)}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li+li{margin-top:3px}
+.note.warn{background:var(--warn-soft);border-color:#f0dcbe;color:#6b4a16}
+.note.ok{background:var(--ok-soft);border-color:#c6dfd2;color:#174b3d}
+.note a,.faq .a a,.site-foot a{color:var(--brand)}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;background:var(--brand-soft);color:var(--brand-dark);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.gray{background:#eef0f3;color:var(--muted)}
+
+.faq{margin-top:14px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.faq details+details{margin-top:8px}
+.faq summary{min-height:50px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";display:inline-flex;width:22px;height:22px;flex:0 0 auto;align-items:center;justify-content:center;border-radius:6px;background:var(--brand-soft);color:var(--brand-dark);font-size:12px;font-weight:800}
+.faq details[open] summary{border-bottom:1px solid var(--line-soft)}
+.faq .a{padding:12px 0 16px;font-size:14.5px;color:var(--muted);line-height:1.7}
+.faq .a b{color:var(--text)}
+
+.other-tools{margin-top:30px}
+.other-tools h2{font-size:17px;font-weight:800;margin-bottom:10px}
+.other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.other-grid a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;min-height:44px}
+.other-grid a:hover{border-color:#b9d1ea;background:#fbfdff}
+.other-grid b{display:block;font-size:14.5px;color:var(--text)}
+.other-grid span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+.site-foot{margin-top:36px;padding:22px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;line-height:1.7}
+.site-foot .in{max-width:960px;margin:0 auto;padding:0 18px}
+.site-foot a{color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px 14px;margin-bottom:8px;font-size:13px;font-weight:600}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px}
+
+.bar-row{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) minmax(70px,auto);align-items:center;gap:10px;margin-top:10px}
+.bar-row .nm{font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.bar-row .val{font-size:13.5px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-thick{height:16px;border-radius:999px;background:#e8ecf1;overflow:hidden}
+.bar-thick i{display:block;height:100%;border-radius:999px;background:var(--brand)}
+.bar-thick i.best{background:var(--ok)}
+.bar-thick i.worst{background:#c0473c}
+.rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);font-size:12.5px;font-weight:800;margin-right:6px;flex:0 0 auto}
+.rank-badge.first{background:var(--ok);color:#fff}
+
+.tool-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr) minmax(0,1.25fr) minmax(0,.62fr) minmax(0,.62fr) auto;gap:8px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tool-row+.tool-row{margin-top:8px}
+.tool-row .field>label{font-size:12px;font-weight:700;color:#4b5563}
+.tool-row .input,.tool-row .select{min-height:46px;padding:8px 9px;font-size:15px;border-radius:9px}
+.tool-row .rm{min-height:46px;padding:0 11px}
+.stack-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.stack-head h2{margin-bottom:0}
+.stack-head .hint{font-size:12.5px;color:var(--faint)}
+.step-arrow{color:var(--faint);font-weight:700;padding:0 2px}
+.check-inline{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:#374151;cursor:pointer}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+@media (max-width:700px){
+  .field-row,.field-row.three{grid-template-columns:1fr 1fr}
+  .field-row.three>:first-child{grid-column:1/-1}
+  .result-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .result-tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .result-tiles b{font-size:13.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+  .tiles3{gap:8px}
+  .tile{padding:10px}
+  .site-nav a{padding:0 7px;font-size:13px}
+  .panel{padding:15px}
+  .howto{padding:14px 14px 12px}
+  .howto-lead{font-size:15px}
+  .howto li{font-size:14px}
+  .howto-foot .btn{width:100%}
+  .tool-row{grid-template-columns:1fr 1fr;gap:8px}
+  .tool-row .field.name{grid-column:1/-1}
+  .tool-row .rm{grid-column:1/-1;width:100%}
+  .bar-row{grid-template-columns:minmax(84px,120px) minmax(0,1fr) minmax(64px,auto);gap:8px}
+}
+@media (max-width:620px){
+  .site-nav a.opt{display:none}
+  .brand{font-size:17px}
+}
+@media (max-width:560px){
+  .tbl-scroll.responsive table.tbl{min-width:0}
+  .tbl-scroll.responsive thead{display:none}
+  .tbl-scroll.responsive table.tbl,.tbl-scroll.responsive tbody,.tbl-scroll.responsive tr,.tbl-scroll.responsive td{display:block;width:100%}
+  .tbl-scroll.responsive tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .tbl-scroll.responsive tr:last-child{margin-bottom:0}
+  .tbl-scroll.responsive td{border:0;padding:3px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:right;white-space:normal}
+  .tbl-scroll.responsive td:first-child{display:block;text-align:left;padding:0 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line-soft)}
+  .tbl-scroll.responsive td[data-label]::before{content:attr(data-label);font-size:12px;color:var(--muted);font-weight:700;text-align:left;flex:0 0 auto}
+  .tbl-scroll.responsive td.num{white-space:normal}
+  .tbl-scroll.responsive tr.total{border-color:#bcd3ea;background:#f5f9fd}
+  .tbl-scroll.responsive tr.total td{border:0}
+  .tbl-scroll.responsive tr.hl{background:#f5f9fd}
+}
+@media (max-width:480px){
+  .tool-head{padding-top:12px}
+  .tool-head h1{font-size:22px;line-height:1.22}
+  .tool-head .lead{font-size:14.5px;line-height:1.5;margin-top:6px}
+  .tool-head .basis-line{font-size:12px;margin-top:6px}
+  .howto{margin-top:12px;padding:12px 12px 10px}
+  .howto-lead{font-size:14px;margin-top:6px}
+  .howto ol{margin-top:8px;gap:6px}
+  .howto li{font-size:13.5px;padding-left:31px;line-height:1.45}
+  .howto li::before{width:23px;height:23px;font-size:12px;top:1px}
+  .howto-foot{margin-top:10px;padding-top:10px}
+  .howto-foot .btn{min-height:44px}
+  .result-tiles{grid-template-columns:1fr}
+  .result-tiles>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .result-tiles span{display:inline;white-space:normal}
+  .result-tiles b{display:inline;font-size:16px;white-space:nowrap;overflow:visible;text-overflow:clip}
+  .tiles3{grid-template-columns:1fr}
+  .field-row,.field-row.three{grid-template-columns:1fr}
+  .field-row.three>:first-child{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">F</span>FreeToolBay</a>
+    <nav class="site-nav" aria-label="Free tools">
+      <a href="../">All tools</a>
+      <a href="../etsy-fee-calculator/" class="opt">Etsy fees</a>
+      <a href="../stripe-fee-calculator/" class="opt">Stripe fees</a>
+      <a href="../marketplace-payout-comparison-calculator/" class="opt">Payouts</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-narrow">
+  <div class="tool-head">
+    <p class="crumbs"><a href="../">FreeToolBay</a><span>/</span>Finance &amp; Tax</p>
+    <h1>Break-Even ROAS Calculator — Break-Even ROAS, Target ROAS, Max CPA and Max CPC</h1>
+    <p class="lead">Work out the ROAS your ads must hit to break even after product cost, shipping, payment fees and returns — and the ROAS for your target margin — then turn it into max CPA and max CPC.</p>
+    <p class="basis-line">Basis date 2026-12-23 · default card fee: Stripe US 2.9% + $0.30 · inputs stay in your browser</p>
+  </div>
+
+  <section class="howto" aria-labelledby="howtoTitle">
+    <div class="howto-top">
+      <h2 class="howto-title" id="howtoTitle">How to use</h2>
+      <span class="howto-flow" aria-hidden="true">1 → 2 → 3</span>
+    </div>
+    <p class="howto-lead">One question: <b>what ROAS covers my costs — and how much can I bid?</b></p>
+    <ol>
+        <li>Enter <b>sale price, product cost, shipping</b> and <b>payment fee</b> to see what a kept order contributes.</li>
+        <li>Add the <b>return rate</b>, <b>return handling cost</b> and your <b>target net margin</b>.</li>
+        <li>Read <b>break-even ROAS, target ROAS, max CPA</b> and <b>max CPC</b> — plus profit at your current ROAS.</li>
+    </ol>
+    <div class="howto-foot">
+      <button type="button" class="btn" id="exampleBtn">Try an example</button>
+      <span class="hint" id="exampleMsg">Fills a $59 product with 8% returns and a 15% target margin.</span>
+    </div>
+  </section>
+
+
+  <section class="panel" aria-label="Unit economics inputs">
+    <h2>Your unit economics</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="price">Sale price (AOV)</label>
+        <div class="input-wrap"><input class="input" id="price" type="text" inputmode="decimal" autocomplete="off" value="59.00"><span class="unit">USD</span></div>
+        <span class="hint">The average order value before shipping and tax.</span>
+      </div>
+      <div class="field">
+        <label for="cogs">Product cost (COGS)</label>
+        <div class="input-wrap"><input class="input" id="cogs" type="text" inputmode="decimal" autocomplete="off" value="18.00"><span class="unit">USD</span></div>
+        <span class="hint">Materials, manufacturing or cost of the item, plus packaging if you count it here.</span>
+      </div>
+    </div>
+    <div class="field-row three">
+      <div class="field">
+        <label for="ship">Shipping per order</label>
+        <div class="input-wrap"><input class="input" id="ship" type="text" inputmode="decimal" autocomplete="off" value="6.00"><span class="unit">USD</span></div>
+        <span class="hint">Outbound postage you pay on every order placed.</span>
+      </div>
+      <div class="field">
+        <label for="feePct">Payment fee %</label>
+        <div class="input-wrap"><input class="input" id="feePct" type="text" inputmode="decimal" autocomplete="off" value="2.9"><span class="unit">%</span></div>
+        <span class="hint">Stripe standard US card rate is 2.9%.</span>
+      </div>
+      <div class="field">
+        <label for="feeFixed">Payment fixed fee</label>
+        <div class="input-wrap"><input class="input" id="feeFixed" type="text" inputmode="decimal" autocomplete="off" value="0.30"><span class="unit">USD</span></div>
+        <span class="hint">Per-order fixed fee ($0.30 on the same Stripe rate).</span>
+      </div>
+    </div>
+    <div class="field-row three">
+      <div class="field">
+        <label for="returnRate">Return rate %</label>
+        <div class="input-wrap"><input class="input" id="returnRate" type="text" inputmode="decimal" autocomplete="off" value="8"><span class="unit">%</span></div>
+        <span class="hint">Share of orders that are refunded.</span>
+      </div>
+      <div class="field">
+        <label for="returnCost">Return handling per return</label>
+        <div class="input-wrap"><input class="input" id="returnCost" type="text" inputmode="decimal" autocomplete="off" value="6.00"><span class="unit">USD</span></div>
+        <span class="hint">Return postage, restocking or write-down lost on each return.</span>
+      </div>
+      <div class="field">
+        <label for="targetMargin">Target net margin %</label>
+        <div class="input-wrap"><input class="input" id="targetMargin" type="text" inputmode="decimal" autocomplete="off" value="15"><span class="unit">%</span></div>
+        <span class="hint">Profit you want left after ad spend, as a share of revenue.</span>
+      </div>
+    </div>
+    <div class="field-row three">
+      <div class="field">
+        <label for="currentRoas">Your current ROAS</label>
+        <div class="input-wrap"><input class="input" id="currentRoas" type="text" inputmode="decimal" autocomplete="off" value="3.0"><span class="unit">×</span></div>
+        <span class="hint">Optional. Used to show profit per order at this ROAS.</span>
+      </div>
+      <div class="field">
+        <label for="cvr">Conversion rate %</label>
+        <div class="input-wrap"><input class="input" id="cvr" type="text" inputmode="decimal" autocomplete="off" value="2.5"><span class="unit">%</span></div>
+        <span class="hint">Orders ÷ clicks. Turns max CPA into a max CPC.</span>
+      </div>
+      <div class="field">
+        <label for="orders">Orders per month</label>
+        <div class="input-wrap"><input class="input" id="orders" type="text" inputmode="numeric" autocomplete="off" value="300"><span class="unit">orders</span></div>
+        <span class="hint">Used for the monthly profit line at your current ROAS.</span>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn secondary small" id="copyBtn">Copy summary</button>
+      <button type="button" class="btn secondary small" id="resetBtn">Reset</button>
+      <span class="hint" id="copyMsg" style="align-self:center;font-size:13px;color:var(--ok);font-weight:700" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="ROAS results">
+    <h2>Your ROAS thresholds</h2>
+    <div class="result-hero" aria-live="polite">
+      <div class="k">Break-even ROAS</div>
+      <div class="fig"><b id="heroVal">0.00×</b></div>
+      <div class="sub" id="heroSub"></div>
+      <div class="result-tiles four">
+        <div><span>Target ROAS</span><b id="tTargetRoas">0.00×</b></div>
+        <div><span>Max CPA (break-even)</span><b id="tMaxCpa">$0.00</b></div>
+        <div><span>Target CPA</span><b id="tTargetCpa">$0.00</b></div>
+        <div><span>Max CPC (break-even)</span><b id="tMaxCpc">$0.00</b></div>
+      </div>
+    </div>
+    <div class="tiles3" style="margin-top:12px">
+      <div class="tile"><span>Contribution margin after returns</span><b id="tCm">0.0%</b></div>
+      <div class="tile"><span>Expected contribution / order</span><b id="tContrib">$0.00</b></div>
+      <div class="tile hl"><span>Profit / order at your ROAS</span><b id="tProfitNow">$0.00</b></div>
+    </div>
+    <p class="hint" id="profitNote" style="margin-top:10px;font-size:13px;color:var(--muted)"></p>
+  </section>
+
+  <section class="panel" aria-label="Per-order breakdown">
+    <h2>What one order contributes</h2>
+    <div class="tbl-scroll narrow">
+      <table class="tbl">
+        <thead><tr><th>Line</th><th class="num">Per order</th></tr></thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:10px;font-size:12.5px;color:var(--faint)">Expected contribution averages kept and returned orders: a returned order loses its sale and its outbound shipping, and pays the return handling cost. Product cost is assumed recoverable because the item goes back on sale.</p>
+  </section>
+
+  <section class="panel" aria-label="Threshold table">
+    <h2>Thresholds at a glance</h2>
+    <div class="tbl-scroll narrow responsive">
+      <table class="tbl">
+        <thead><tr><th>Metric</th><th>How it is worked out</th><th class="num">Value</th></tr></thead>
+        <tbody id="threshBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Profit at different ROAS">
+    <h2>Profit per order at different ROAS levels</h2>
+    <div class="tbl-scroll narrow">
+      <table class="tbl">
+        <thead><tr><th>ROAS</th><th class="num">Profit / order</th><th class="num">Margin on price</th></tr></thead>
+        <tbody id="roasBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:10px;font-size:12.5px;color:var(--faint)">Profit per order = expected contribution − (sale price ÷ ROAS). Below the break-even row you lose money on each order before any fixed costs.</p>
+  </section>
+
+
+  <section class="panel" aria-label="Assumptions and sources">
+    <h2>Assumptions, sources and disclaimer</h2>
+    
+    <div class="note">
+      <b>Formulas and assumptions (basis date 2026-12-23)</b>
+      <ul>
+        <li><b>Kept order:</b> contribution = sale price − product cost − shipping − (sale price × payment fee % + fixed fee).</li>
+        <li><b>Returns:</b> expected contribution per order placed = (1 − return rate) × kept-order contribution − return rate × (shipping + return handling cost). A refunded order is assumed to return the processing fee; product cost is recovered because the item is resalable. If your processor keeps the fixed fee on refunds, add it to the return handling cost.</li>
+        <li><b>Break-even ROAS</b> = sale price ÷ expected contribution per order placed. ROAS is revenue ÷ ad spend as reported by ad platforms, so the figure is on gross revenue before returns.</li>
+        <li><b>Target ROAS</b> = sale price ÷ (expected contribution − target net margin % × sale price). The target margin is the profit left after ad spend as a share of revenue.</li>
+        <li><b>Max CPA</b> = expected contribution per order placed (the most you can pay to acquire one order and break even). <b>Target CPA</b> = expected contribution − target margin × sale price. <b>Max CPC</b> = max CPA × conversion rate; target CPC uses the target CPA the same way.</li>
+        <li><b>Not included:</b> fixed costs and overhead (rent, salaries, software), discounts, upsells, repeat purchases, sales tax, chargebacks and card-network fees above your processor's rate. The default payment fee of 2.9% + $0.30 is Stripe's standard US online card rate — change it to match your processor.</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <b>Sources checked on 2026-12-23</b>
+      <ul>
+        <li><a href="https://stripe.com/pricing" rel="noopener" target="_blank">Stripe — Pricing (US card processing)</a> — standard US online card rate of 2.9% + $0.30 used as the default payment fee.</li>
+<li><a href="https://www.shopify.com/blog/roas" rel="noopener" target="_blank">Shopify — What is ROAS? (return on ad spend)</a> — standard definition of ROAS as revenue ÷ ad spend.</li>
+      </ul>
+      <p style="margin-top:8px">Rates and list prices change without notice. Confirm current figures with the provider before you rely on a result. This page is an independent calculator and is not affiliated with or endorsed by any marketplace, API provider, podcast network or payment processor named.</p>
+    </div>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <div class="section-head" style="margin-top:26px;margin-bottom:4px"><h2 style="font-size:20px;font-weight:800">Frequently asked questions</h2></div>
+    <div class="faq">
+    <details><summary>What is break-even ROAS?</summary><div class="a">Break-even ROAS is the revenue-to-ad-spend ratio at which your ads cover every variable cost of the order but turn no profit. It equals sale price ÷ expected contribution per order (after product cost, shipping, payment fees and returns). With a $59 sale and $29.39 contribution, break-even ROAS is 59 ÷ 29.39 = 2.01×.</div></details>
+    <details><summary>How do returns change break-even ROAS?</summary><div class="a">Returns lower the average contribution of every order placed: a returned order gives back the sale, still costs outbound shipping and adds a return handling cost. In the example, an 8% return rate cut contribution from $32.99 to $29.39 per order and pushed break-even ROAS from 1.79× to 2.01×.</div></details>
+    <details><summary>What is the difference between break-even ROAS and target ROAS?</summary><div class="a">Break-even ROAS leaves zero profit after ad spend. Target ROAS also leaves the net margin you choose: divide the sale price by (contribution − target margin % × sale price). At a 15% target margin in the example, target ROAS is 2.87× instead of 2.01×.</div></details>
+    <details><summary>What is max CPA and how does it relate to max CPC?</summary><div class="a">Max CPA is the most you can pay to acquire one order without losing money — it equals the expected contribution per order placed. Multiply it by your conversion rate to get the max CPC you can bid: with a $29.39 max CPA and a 2.5% conversion rate, the break-even CPC is $0.73.</div></details>
+    <details><summary>Does the calculator count payment fees on refunded orders?</summary><div class="a">It assumes the processing fee (percentage and fixed part) is returned when an order is refunded. Many processors refund the variable fee but keep the fixed fee; if yours does, add that fixed fee to the return handling cost so it is counted.</div></details>
+    <details><summary>Should fixed overhead be included in break-even ROAS?</summary><div class="a">No. Break-even ROAS is a per-order threshold based on variable costs only. Fixed costs such as salaries, rent and software are covered by profit above the break-even ROAS — plan for a target ROAS that covers them.</div></details>
+    </div>
+  </section>
+
+  <section class="other-tools" aria-label="More free tools">
+    <h2>More free tools on FreeToolBay</h2>
+    <div class="other-grid">
+      <a href="../resale-marketplace-fee-comparison/"><b>Resale Marketplace Fee Comparison</b><span>eBay vs Poshmark vs Mercari vs Depop vs StockX</span></a>
+      <a href="../podcast-ad-revenue-calculator/"><b>Podcast Ad Revenue Calculator</b><span>Pre-roll, mid-roll and post-roll income</span></a>
+      <a href="../saas-stack-cost-calculator/"><b>SaaS Stack Cost Calculator</b><span>Monthly and annual software spend</span></a>
+      <a href="../stripe-fee-calculator/"><b>Stripe Fee Calculator</b><span>What you keep on a card payment</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div class="foot-links"><a href="../">All tools</a><a href="../etsy-fee-calculator/">Etsy Fee Calculator</a><a href="../stripe-fee-calculator/">Stripe Fee Calculator</a><a href="../youtube-sponsorship-rate-calculator/">YouTube Sponsorship Rate Calculator</a></div>
+    <p>FreeToolBay — free calculators that run in your browser. Estimates only; not financial, tax, legal or accounting advice. Payment fee defaults follow Stripe's published US pricing on 2026-12-23 and can change; confirm your own processor's rate and terms.</p>
+    <p style="margin-top:6px">Numbers are estimates for planning only and are not financial, tax, legal or accounting advice. Basis date: 2026-12-23. Nothing you type leaves this page.</p>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function toNum(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(/[$,\s%×x]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function r2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function money(n) {
+    var n2 = r2(n);
+    var neg = n2 < 0;
+    var v = Math.abs(n2).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (neg ? '-$' : '$') + v;
+  }
+  function pct(n, d) { if (!isFinite(n)) return '—'; return n.toFixed(d == null ? 1 : d) + '%'; }
+  function roasTxt(n) { return isFinite(n) && n > 0 ? n.toFixed(2) + '×' : '—'; }
+
+  function compute() {
+    var P = Math.max(0, toNum($('price').value));
+    var cogs = Math.max(0, toNum($('cogs').value));
+    var ship = Math.max(0, toNum($('ship').value));
+    var feePct = Math.max(0, toNum($('feePct').value));
+    var feeFixed = Math.max(0, toNum($('feeFixed').value));
+    var r = Math.min(100, Math.max(0, toNum($('returnRate').value))) / 100;
+    var h = Math.max(0, toNum($('returnCost').value));
+    var target = Math.min(100, Math.max(0, toNum($('targetMargin').value))) / 100;
+    var curRoas = Math.max(0, toNum($('currentRoas').value));
+    var cvr = Math.min(100, Math.max(0, toNum($('cvr').value))) / 100;
+    var orders = Math.max(0, toNum($('orders').value));
+
+    var fee = P * feePct / 100 + feeFixed;
+    var keep = P - cogs - ship - fee;
+    var contrib = (1 - r) * keep - r * (ship + h);
+    var beRoas = contrib > 0 ? P / contrib : NaN;
+    var targetContrib = contrib - target * P;
+    var targetRoas = targetContrib > 0 ? P / targetContrib : NaN;
+    var maxCpa = contrib;
+    var targetCpa = targetContrib;
+    var maxCpc = maxCpa * cvr;
+    var targetCpc = targetCpa * cvr;
+    var cm = P > 0 ? contrib / P : 0;
+    var profitNow = curRoas > 0 ? contrib - P / curRoas : NaN;
+    var profitNowMargin = P > 0 && isFinite(profitNow) ? profitNow / P : NaN;
+    var monthlyProfit = isFinite(profitNow) ? profitNow * orders : NaN;
+
+    return { P: P, cogs: cogs, ship: ship, feePct: feePct, feeFixed: feeFixed, fee: fee, r: r, h: h, target: target,
+      curRoas: curRoas, cvr: cvr, orders: orders, keep: keep, contrib: contrib, beRoas: beRoas,
+      targetContrib: targetContrib, targetRoas: targetRoas, maxCpa: maxCpa, targetCpa: targetCpa,
+      maxCpc: maxCpc, targetCpc: targetCpc, cm: cm, profitNow: profitNow, profitNowMargin: profitNowMargin,
+      monthlyProfit: monthlyProfit };
+  }
+
+  var last = null;
+  function render() {
+    var x = compute();
+    last = x;
+    $('heroVal').textContent = roasTxt(x.beRoas);
+    if (isFinite(x.beRoas)) {
+      $('heroSub').innerHTML = 'At a <b>' + money(x.P) + '</b> sale price and <b>' + money(x.contrib) + '</b> expected contribution per order, every <b>$1</b> of ad spend must return <b>' + x.beRoas.toFixed(2) + '</b> in revenue just to break even.';
+    } else {
+      $('heroSub').innerHTML = 'Your variable costs meet or exceed the sale price, so no ROAS can break even. Raise the price or cut costs.';
+    }
+
+    $('tTargetRoas').textContent = roasTxt(x.targetRoas);
+    $('tMaxCpa').textContent = money(x.maxCpa);
+    $('tTargetCpa').textContent = money(x.targetCpa);
+    $('tMaxCpc').textContent = money(x.maxCpc);
+    $('tCm').textContent = pct(x.cm * 100);
+    $('tContrib').textContent = money(x.contrib);
+    $('tProfitNow').textContent = isFinite(x.profitNow) ? money(x.profitNow) : '—';
+
+    if (isFinite(x.profitNow)) {
+      var sign = x.profitNow >= 0 ? 'profit' : 'loss';
+      $('profitNote').innerHTML = 'At ROAS <b>' + x.curRoas.toFixed(2) + '×</b> you make a <b>' + money(Math.abs(x.profitNow)) + '</b> ' + sign + ' per order (' + pct(x.profitNowMargin * 100) + ' margin)' + (x.orders > 0 ? ' — about <b>' + money(x.monthlyProfit) + '</b> a month across ' + Math.round(x.orders) + ' orders after ad spend.' : '.');
+    } else {
+      $('profitNote').textContent = 'Enter your current ROAS to see profit per order at that level.';
+    }
+
+    var bd = '';
+    bd += '<tr><td>Sale price</td><td class="num">' + money(x.P) + '</td></tr>';
+    bd += '<tr><td>Product cost</td><td class="num">-' + money(x.cogs) + '</td></tr>';
+    bd += '<tr><td>Shipping cost</td><td class="num">-' + money(x.ship) + '</td></tr>';
+    bd += '<tr><td>Payment fee (' + x.feePct + '% + ' + money(x.feeFixed) + ')</td><td class="num">-' + money(x.fee) + '</td></tr>';
+    bd += '<tr class="total"><td>Contribution per kept order</td><td class="num">' + money(x.keep) + '</td></tr>';
+    var returnImpact = x.keep - x.contrib;
+    bd += '<tr><td>Returns at ' + (x.r * 100).toFixed(1).replace(/\.0$/, '') + '% (lost margin, shipping and handling)</td><td class="num">-' + money(returnImpact) + '</td></tr>';
+    bd += '<tr class="total"><td>Expected contribution per order placed (before ads)</td><td class="num">' + money(x.contrib) + '</td></tr>';
+    $('breakdownBody').innerHTML = bd;
+
+    var th = '';
+    th += '<tr><td><b>Break-even ROAS</b></td><td data-label="Formula">Sale price ÷ expected contribution</td><td class="num" data-label="Value"><b>' + roasTxt(x.beRoas) + '</b></td></tr>';
+    th += '<tr><td>Target ROAS at ' + (x.target * 100).toFixed(1).replace(/\.0$/, '') + '% net margin</td><td data-label="Formula">Sale price ÷ (contribution − target margin × price)</td><td class="num" data-label="Value">' + roasTxt(x.targetRoas) + '</td></tr>';
+    th += '<tr><td>Max CPA (break-even)</td><td data-label="Formula">Expected contribution per order</td><td class="num" data-label="Value">' + money(x.maxCpa) + '</td></tr>';
+    th += '<tr><td>Target CPA</td><td data-label="Formula">Contribution − target margin × price</td><td class="num" data-label="Value">' + money(x.targetCpa) + '</td></tr>';
+    th += '<tr><td>Max CPC (break-even)</td><td data-label="Formula">Max CPA × conversion rate</td><td class="num" data-label="Value">' + money(x.maxCpc) + '</td></tr>';
+    th += '<tr><td>Target max CPC</td><td data-label="Formula">Target CPA × conversion rate</td><td class="num" data-label="Value">' + money(x.targetCpc) + '</td></tr>';
+    $('threshBody').innerHTML = th;
+
+    var levels = [1.5, 2.0, 2.5, 3.0, 4.0, 5.0];
+    if (x.curRoas > 0 && !levels.some(function (v) { return Math.abs(v - x.curRoas) < 0.05; })) levels.push(x.curRoas);
+    levels.sort(function (a, b) { return a - b; });
+    var rb = '';
+    levels.forEach(function (lv) {
+      var prof = x.contrib - x.P / lv;
+      var mg = x.P > 0 ? prof / x.P * 100 : 0;
+      var isCur = x.curRoas > 0 && Math.abs(lv - x.curRoas) < 0.05;
+      var isBe = isFinite(x.beRoas) && Math.abs(lv - x.beRoas) < 0.045;
+      rb += '<tr' + (isCur ? ' class="hl"' : '') + '><td><b>' + lv.toFixed(2) + '×</b>' + (isCur ? ' <span class="badge">yours</span>' : '') + (isBe ? ' <span class="badge ok">break-even</span>' : '') + '</td><td class="num">' + money(prof) + '</td><td class="num">' + pct(mg) + '</td></tr>';
+    });
+    $('roasBody').innerHTML = rb;
+  }
+
+  function summaryText() {
+    if (!last) return '';
+    var x = last;
+    return ['Break-even ROAS (FreeToolBay, basis 2026-12-23)',
+      'Sale ' + money(x.P) + ', COGS ' + money(x.cogs) + ', shipping ' + money(x.ship) + ', fee ' + x.feePct + '% + ' + money(x.feeFixed) + ', returns ' + (x.r * 100) + '%, target margin ' + (x.target * 100) + '%',
+      'Break-even ROAS: ' + roasTxt(x.beRoas),
+      'Target ROAS: ' + roasTxt(x.targetRoas),
+      'Max CPA: ' + money(x.maxCpa) + ' · Target CPA: ' + money(x.targetCpa),
+      'Max CPC: ' + money(x.maxCpc) + ' · Target CPC: ' + money(x.targetCpc),
+      'Expected contribution per order: ' + money(x.contrib) + ' (' + pct(x.cm * 100) + ' of price)',
+      'Profit per order at ROAS ' + x.curRoas.toFixed(2) + '×: ' + (isFinite(x.profitNow) ? money(x.profitNow) : '—')
+    ].join('\n');
+  }
+
+  function copyText(txt, msgEl) {
+    var done = function () { msgEl.textContent = 'Copied to clipboard.'; setTimeout(function () { msgEl.textContent = ''; }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
+    } else { fallbackCopy(txt, done); }
+  }
+  function fallbackCopy(txt, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); done();
+    } catch (e) { /* ignore */ }
+  }
+
+  var DEFAULTS = { price: '59.00', cogs: '18.00', ship: '6.00', feePct: '2.9', feeFixed: '0.30', returnRate: '8', returnCost: '6.00', targetMargin: '15', currentRoas: '3.0', cvr: '2.5', orders: '300' };
+
+  function applyValues(v) {
+    Object.keys(v).forEach(function (k) { $(k).value = v[k]; });
+  }
+  function applyExample() {
+    applyValues(DEFAULTS);
+    $('exampleMsg').textContent = 'Example loaded: a $59 product with $18 cost, $6 shipping, 8% returns, a 15% target margin and a 3.0× current ROAS.';
+    render();
+  }
+  function reset() {
+    applyValues(DEFAULTS);
+    $('exampleMsg').textContent = 'Fills a $59 product with $18 cost, $6 shipping, 8% returns, a 15% target margin and a 3.0× current ROAS.';
+    render();
+  }
+
+  Object.keys(DEFAULTS).forEach(function (id) { $(id).addEventListener('input', render); });
+  $('exampleBtn').addEventListener('click', applyExample);
+  $('resetBtn').addEventListener('click', reset);
+  $('copyBtn').addEventListener('click', function () { copyText(summaryText(), $('copyMsg')); });
+  render();
+})();
+
+</script>
+</body>
+</html>

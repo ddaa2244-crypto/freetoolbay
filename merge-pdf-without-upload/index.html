@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge PDF Without Upload — Combine PDFs in Your Browser, Free | FreeToolBay</title>
+<meta name="description" content="Merge PDF files without uploading them. Combine multiple PDFs into one, reorder them, and download the result — 100% in your browser with pure JavaScript. No server, no signup, no limits.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/merge-pdf-without-upload/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="Merge PDF Without Upload — Combine PDFs in Your Browser, Free">
+<meta property="og:description" content="Combine multiple PDFs into one in your browser. Files never leave your device — no upload, no account, no daily limit.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/merge-pdf-without-upload/">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Merge PDF Without Upload",
+  "url": "https://ddaa2244-crypto.github.io/freetoolbay/merge-pdf-without-upload/",
+  "description": "Free browser-based PDF merger that combines multiple PDF files into one without uploading them to a server. Reorder files and download the merged PDF.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "dateModified": "2026-12-23",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "featureList": [
+    "Merge multiple PDFs into one file",
+    "Reorder or remove files before merging",
+    "All processing happens in the browser with pure JavaScript",
+    "No upload, no account, no daily limit"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "How do I merge PDFs without uploading them?", "acceptedAnswer": {"@type": "Answer", "text": "Choose two or more PDF files in this page. They are read directly by your browser, put them in the order you want, and press Merge PDFs. The combined PDF is built on your device and offered as a download, so the files never travel to a server."}},
+    {"@type": "Question", "name": "Is this PDF merger really free and unlimited?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no signup, no watermark, no file limit and no daily quota. The tool is a single HTML page with pure JavaScript, so there are no server costs and nothing to subscribe to."}},
+    {"@type": "Question", "name": "Can I reorder the PDFs before merging?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the up and down arrows next to each file to change the order. All pages of the first file come first, followed by all pages of the next file, and so on."}},
+    {"@type": "Question", "name": "Does merging reduce PDF quality or change my pages?", "acceptedAnswer": {"@type": "Answer", "text": "No. The merger copies each PDF's objects and page tree as they are — it does not rasterize or recompress pages. Text stays selectable and images keep their original compression. It writes a fresh standard PDF 1.4 file with a new cross-reference table."}},
+    {"@type": "Question", "name": "Why do some PDFs fail to merge?", "acceptedAnswer": {"@type": "Answer", "text": "Password-protected or encrypted PDFs cannot be merged until the protection is removed. Damaged files or PDFs that do not contain a readable page tree also fail. Standard PDFs (including PDFs with compressed object streams from modern browsers and office tools) are supported."}}
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --ink:#0f172a; --muted:#526075; --border:#dbe3ee;
+  --accent:#0b5fff; --accent-dark:#0846c4; --accent-soft:#eaf1ff;
+  --good:#0f7b3e; --good-bg:#e8f7ee; --bad:#b42318; --bad-bg:#fdecea; --warn:#8a5a00; --warn-bg:#fff4d6;
+  --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Liberation Sans","Noto Sans","Helvetica Neue",Arial,sans-serif}
+img{max-width:100%}
+a{color:var(--accent)}
+button,.btn{font:inherit;cursor:pointer}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+@media(max-width:480px){.wrap{padding:0 14px}}
+.site-header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.2px;color:var(--ink);text-decoration:none;min-height:44px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.header-tag{font-size:12.5px;color:var(--muted);display:none}
+@media(min-width:720px){.header-tag{display:block}}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:10px}
+.nav-link:hover{background:var(--accent-soft)}
+.hero{padding:16px 0 4px}
+@media(max-width:480px){.hero{padding:10px 0 2px}}
+.breadcrumb{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.breadcrumb a{color:var(--muted);text-decoration:none;display:inline-block;padding:8px 0;min-height:44px}
+h1{font-size:clamp(24px,4.4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+.lead{font-size:clamp(15px,2vw,18px);color:var(--muted);margin:0 0 10px;max-width:820px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;padding:0;list-style:none}
+.chip{font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent-dark);padding:5px 9px;border-radius:999px}
+.chip.gray{background:#eef1f6;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:12px 0}
+@media(max-width:480px){.card{padding:13px}}
+.card h2{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+.card h3{font-size:16px;margin:18px 0 8px}
+.howto{border-left:5px solid var(--accent)}
+.howto-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.howto-top h2{margin:0}
+.steps{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0 10px;padding:0;list-style:none;counter-reset:step}
+@media(min-width:760px){.steps{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}}
+.step{position:relative;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:9px 10px 9px 42px;font-size:13.5px;line-height:1.45}
+.step::before{counter-increment:step;content:counter(step) ".";position:absolute;left:7px;top:7px;width:27px;height:27px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-size:13.5px;margin-bottom:1px}
+.step-arrow{display:none;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:20px}
+@media(min-width:760px){.step-arrow{display:flex}}
+.example-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.example-note{font-size:12.5px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:11px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;line-height:1.2}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-secondary{background:#fff;color:var(--accent-dark);border-color:#b9cdff}
+.btn-secondary:hover{background:var(--accent-soft)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--border)}
+.btn-ghost:hover{background:#f1f5f9}
+.btn-small{min-height:44px;padding:6px 12px;font-size:13.5px;border-radius:10px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+label{font-weight:600;font-size:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+input[type=number],input[type=text],input[type=password],input[type=search],select,textarea{font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border:1px solid #c5d0e0;border-radius:10px;background:#fff;color:var(--ink);width:100%;max-width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+input[type=radio]{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin:2px 0 0}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:44px;height:44px;min-height:44px;flex:0 0 44px;margin:-10px -10px -10px -12px;border:0;padding:0;background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHJlY3QgeD0nMicgeT0nMicgd2lkdGg9JzIwJyBoZWlnaHQ9JzIwJyByeD0nNScgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjOGFhMGMwJyBzdHJva2Utd2lkdGg9JzInLz48L3N2Zz4=") center/24px 24px no-repeat;cursor:pointer}
+input[type=checkbox]:checked{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHJlY3QgeD0nMicgeT0nMicgd2lkdGg9JzIwJyBoZWlnaHQ9JzIwJyByeD0nNScgZmlsbD0nIzBiNWZmZicgc3Ryb2tlPScjMGI1ZmZmJyBzdHJva2Utd2lkdGg9JzInLz48cGF0aCBkPSdNNi41IDEyLjVsMy41IDMuNSA3LTgnIGZpbGw9J25vbmUnIHN0cm9rZT0nI2ZmZmZmZicgc3Ryb2tlLXdpZHRoPScyLjUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCcvPjwvc3ZnPg==")}
+.check{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;min-height:44px;padding:2px 0;cursor:pointer}
+.grid-2{display:grid;grid-template-columns:1fr;gap:14px}
+.grid-2>*{min-width:0}
+@media(min-width:720px){.grid-2{grid-template-columns:1fr 1fr}}
+.grid-3{display:grid;grid-template-columns:1fr;gap:12px}
+.grid-3>*{min-width:0}
+@media(min-width:720px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+pre.code{background:#0f172a;color:#e6edf7;border-radius:12px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:8px 0 0;white-space:pre;-webkit-overflow-scrolling:touch}
+.result-card{background:#f8fbff;border:1px solid #c8d9ff;border-radius:12px;padding:16px;margin-top:14px}
+.big-number{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.kpi-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+.kpi-grid>*{min-width:0}
+@media(min-width:560px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.kpi-grid.k3{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.kpi .k-label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.kpi .k-value{font-size:22px;font-weight:800;margin-top:2px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.badge.good{background:var(--good-bg);color:var(--good)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.neutral{background:#eef1f6;color:var(--muted)}
+.notice{font-size:13.5px;border-radius:10px;padding:10px 12px;background:var(--accent-soft);color:#123a8c;border:1px solid #c8d9ff;overflow-wrap:anywhere}
+.notice.warn{background:var(--warn-bg);color:var(--warn);border-color:#f1d58a}
+.notice.bad{background:var(--bad-bg);color:var(--bad);border-color:#f5c2bd}
+.notice.good{background:var(--good-bg);color:var(--good);border-color:#b8e3c8}
+.faq details{border:1px solid var(--border);border-radius:12px;margin:8px 0;background:#fff}
+.faq summary{min-height:48px;padding:12px 14px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--accent);font-weight:700;flex:0 0 auto}
+.faq details[open] summary::after{content:"–"}
+.faq .faq-a{padding:0 14px 14px;font-size:14.5px;color:#334155}
+footer{background:#fff;border-top:1px solid var(--border);margin-top:28px;padding:20px 0 28px;font-size:13px;color:var(--muted)}
+footer .footer-links{display:flex;flex-wrap:wrap;gap:2px 16px;margin-bottom:8px}
+footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hidden{display:none!important}
+
+.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #9fb6dc;border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:#f8fbff;min-height:150px}
+.dropzone:hover{background:#f1f6ff;border-color:var(--accent)}
+.dropzone.drag{background:#eaf1ff;border-color:var(--accent)}
+.dropzone .dz-title{font-weight:700;font-size:16px}
+.dropzone .dz-sub{font-size:13px;color:var(--muted)}
+.pdf-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pdf-item{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:#fff}
+.pdf-info{min-width:0;flex:1 1 180px}
+.pdf-name{font-weight:700;overflow-wrap:anywhere}
+.pdf-meta{font-size:12.5px;color:var(--muted)}
+.pdf-actions{display:flex;gap:6px;flex-wrap:wrap}
+.icon-btn{min-width:44px;min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--border);background:#fff;font-weight:700;font-size:14px}
+.icon-btn:hover:not([disabled]){background:#f1f5f9}
+.icon-btn[disabled]{opacity:.4;cursor:not-allowed}
+.order-num{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);font-size:12.5px;font-weight:800;margin-right:6px}
+.merged-list{margin:8px 0 0;padding-left:22px;font-size:14px}
+.merged-list li{margin-bottom:3px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>FreeToolBay</a>
+    <span class="header-tag">Free browser tools · No signup · Nothing uploaded</span>
+    <a class="nav-link" href="../">All tools</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">FreeToolBay</a> / File &amp; Data / Merge PDF Without Upload</nav>
+    <h1>Merge PDF Without Upload</h1>
+    <p class="lead">Combine multiple PDFs into one file right in your browser. Pick the files, set the order, press merge and download — nothing is uploaded to a server, with no account and no daily limit.</p>
+    <ul class="chips">
+      <li class="chip">100% in your browser</li>
+      <li class="chip">No upload · No signup</li>
+      <li class="chip gray">Pure JavaScript · No external library</li>
+    </ul>
+  </section>
+
+  <section class="card howto" aria-labelledby="howto-heading">
+    <div class="howto-top"><h2 id="howto-heading">How to use</h2></div>
+    <ol class="steps">
+      <li class="step"><b>Add your PDFs</b>Drop two or more PDF files into the box or press the button below. Files stay on your device.</li>
+      <li class="step-arrow" aria-hidden="true">→</li>
+      <li class="step"><b>Set the order</b>Use the arrows to set the order. Pages are merged in the order shown.</li>
+      <li class="step-arrow" aria-hidden="true">→</li>
+      <li class="step"><b>Merge and download</b>Press Merge PDFs, then download the combined PDF and check its page count.</li>
+    </ol>
+    <div class="example-row">
+      <button type="button" class="btn btn-secondary" id="tryExample">Try an example</button>
+      <span class="example-note">Creates three small demo PDFs (report, invoice, appendix) so you can try merging right away.</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="files-heading">
+    <h2 id="files-heading">Your PDF files</h2>
+    <label class="dropzone" id="dropzone" for="fileInput">
+      <span class="dz-title">Drop PDF files here or click to choose</span>
+      <span class="dz-sub">You can select several PDFs at once · processed locally · never uploaded</span>
+      <input type="file" id="fileInput" class="sr-only" accept="application/pdf,.pdf" multiple>
+    </label>
+    <div id="fileError" class="notice bad hidden" role="alert" style="margin-top:12px"></div>
+
+    <div id="listArea" class="hidden">
+      <div class="row" style="margin-top:14px;justify-content:space-between">
+        <strong id="fileCount">0 PDFs</strong>
+        <span class="small muted">Merged in the order below, top to bottom.</span>
+      </div>
+      <ul class="pdf-list" id="fileList"></ul>
+    </div>
+    <p class="small muted" id="emptyNote" style="margin:14px 0 0">No PDFs added yet. Add at least two files to merge.</p>
+
+    <div class="row" style="margin-top:16px">
+      <button type="button" class="btn btn-primary" id="mergeBtn" disabled>Merge PDFs</button>
+      <button type="button" class="btn btn-ghost" id="resetBtn">Clear all</button>
+    </div>
+
+    <div id="mergeNotice" class="notice bad hidden" role="alert" style="margin-top:14px"></div>
+
+    <div class="result-card hidden" id="mergeResult" aria-live="polite">
+      <h3 style="margin-top:0" id="mergedTitle">Merged PDF ready</h3>
+      <p class="small" id="mergedSummary" style="margin:0 0 4px"></p>
+      <ol class="merged-list" id="mergedList"></ol>
+      <div class="notice good" id="verifyText" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:14px">
+        <a class="btn btn-primary" id="downloadBtn" href="#" download="merged.pdf">Download merged PDF</a>
+        <button type="button" class="btn btn-ghost" id="startOverBtn">Start over</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="about-heading">
+    <h2 id="about-heading">How merging works in your browser</h2>
+    <p class="small">When you press Merge PDFs, this page reads each file's PDF objects, copies them into one new document, renumbers the internal references, and joins each file's page tree under a single new root. The result is written as a standard PDF 1.4 file with a new cross-reference table. Pages are copied as they are — text, vector graphics and images are not recompressed or rasterized, so quality is unchanged.</p>
+    <p class="small">The merger is pure JavaScript written for this page: it handles classic PDFs, cross-reference streams and compressed object streams (FlateDecode) used by modern browsers and office suites. Password-protected PDFs and damaged files are reported instead of failing silently. Everything happens in your browser's memory — no file, page or byte is sent to a server. Last reviewed 2026-12-23.</p>
+  </section>
+
+  <section class="card faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    <details>
+      <summary>How do I merge PDFs without uploading them?</summary>
+      <div class="faq-a">Choose two or more PDF files in this page. They are read directly by your browser, put them in the order you want, and press Merge PDFs. The combined PDF is built on your device and offered as a download, so the files never travel to a server.</div>
+    </details>
+    <details>
+      <summary>Is this PDF merger really free and unlimited?</summary>
+      <div class="faq-a">Yes. There is no signup, no watermark, no file limit and no daily quota. The tool is a single HTML page with pure JavaScript, so there are no server costs and nothing to subscribe to.</div>
+    </details>
+    <details>
+      <summary>Can I reorder the PDFs before merging?</summary>
+      <div class="faq-a">Yes. Use the up and down arrows next to each file to change the order. All pages of the first file come first, followed by all pages of the next file, and so on.</div>
+    </details>
+    <details>
+      <summary>Does merging reduce PDF quality or change my pages?</summary>
+      <div class="faq-a">No. The merger copies each PDF's objects and page tree as they are — it does not rasterize or recompress pages. Text stays selectable and images keep their original compression. It writes a fresh standard PDF 1.4 file with a new cross-reference table.</div>
+    </details>
+    <details>
+      <summary>Why do some PDFs fail to merge?</summary>
+      <div class="faq-a">Password-protected or encrypted PDFs cannot be merged until the protection is removed. Damaged files or PDFs that do not contain a readable page tree also fail. Standard PDFs (including PDFs with compressed object streams from modern browsers and office tools) are supported.</div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="basis-heading">
+    <h2 id="basis-heading">Basis and disclaimer</h2>
+    <p class="small">Reference basis: PDF 1.7 specification (ISO 32000-1), structures for cross-reference tables, cross-reference streams and object streams. Basis date: <strong>2026-12-23</strong>. This tool is provided as-is for combining ordinary PDFs. It does not support encrypted files, digital-signature preservation, bookmarks or form-field merging, or PDF portfolios. Keep a copy of your originals; no warranty is provided.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="../">FreeToolBay home</a>
+      <a href="#howto-heading">How to use</a>
+      <a href="#faq-heading">FAQ</a>
+    </div>
+    <p>FreeToolBay · Free browser tools for sellers, freelancers and creators. Everything runs on your device; nothing you enter is uploaded. Last reviewed 2026-12-23.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var files = [];
+  var nextId = 1;
+  var mergedUrl = null;
+
+  function fmtBytes(n){ return n.toLocaleString("en-US") + " bytes"; }
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  function latin1FromBytes(bytes){
+    var chunks = [], CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) chunks.push(String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + CH, bytes.length))));
+    return chunks.join("");
+  }
+  function bytesFromLatin1(str){
+    var a = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) a[i] = str.charCodeAt(i) & 0xFF;
+    return a;
+  }
+  function concatChunks(list){
+    var total = 0;
+    for (var i = 0; i < list.length; i++) total += list[i].length;
+    var out = new Uint8Array(total), off = 0;
+    for (var j = 0; j < list.length; j++) { out.set(list[j], off); off += list[j].length; }
+    return out;
+  }
+
+  async function inflateBytes(input, raw){
+    var ds = new DecompressionStream(raw ? "deflate-raw" : "deflate");
+    var stream = new Blob([input]).stream().pipeThrough(ds);
+    var ab = await new Response(stream).arrayBuffer();
+    return new Uint8Array(ab);
+  }
+  async function inflateFlate(stream){
+    try { return await inflateBytes(stream, false); }
+    catch (e) { return await inflateBytes(stream, true); }
+  }
+
+  function resolveIndirectInt(S, num){
+    try {
+      var re = new RegExp("(?:^|[^0-9])" + num + "\\s+\\d+\\s+obj\\b([\\s\\S]{0,80}?)endobj");
+      var m = re.exec(S);
+      if (m) { var t = m[1].trim(); if (/^\d+$/.test(t)) return parseInt(t, 10); }
+    } catch (e) {}
+    return null;
+  }
+
+  function scanObjects(S, bytes){
+    var objects = new Map();
+    var re = /(\d+)\s+(\d+)\s+obj\b/g;
+    var pos = 0;
+    while (true) {
+      re.lastIndex = pos;
+      var m = re.exec(S);
+      if (!m) break;
+      var num = parseInt(m[1], 10), gen = parseInt(m[2], 10);
+      var after = m.index + m[0].length;
+      var e = S.indexOf("endobj", after);
+      if (e === -1) break;
+      var sIdx = -1, from = after;
+      while (true) {
+        var cand = S.indexOf("stream", from);
+        if (cand === -1 || cand > e) break;
+        var pre = S.slice(after, cand).replace(/\s+$/, "");
+        var nxt = S.charAt(cand + 6);
+        if (/>>$/.test(pre) && (nxt === "\n" || nxt === "\r")) { sIdx = cand; break; }
+        from = cand + 6;
+      }
+      if (sIdx === -1) {
+        objects.set(num, {num: num, gen: gen, dictText: S.slice(after, e).trim(), stream: null});
+        pos = e + 6;
+        continue;
+      }
+      var dictText = S.slice(after, sIdx).trim();
+      var ds = sIdx + 6;
+      if (S.charAt(ds) === "\r") { ds++; if (S.charAt(ds) === "\n") ds++; }
+      else if (S.charAt(ds) === "\n") ds++;
+      var lenVal = null;
+      var lref = /\/Length\s+(\d+)\s+\d+\s+R\b/.exec(dictText);
+      if (lref) lenVal = resolveIndirectInt(S, parseInt(lref[1], 10));
+      else { var lm = /\/Length\s+(\d+)\b/.exec(dictText); if (lm) lenVal = parseInt(lm[1], 10); }
+      var dataEnd = -1;
+      if (lenVal != null && lenVal >= 0 && ds + lenVal <= bytes.length) {
+        var tail = S.slice(ds + lenVal, Math.min(ds + lenVal + 40, S.length));
+        if (tail.indexOf("endstream") !== -1) dataEnd = ds + lenVal;
+      }
+      if (dataEnd === -1) {
+        var es = S.indexOf("endstream", ds);
+        if (es === -1) es = bytes.length;
+        dataEnd = es;
+        if (dataEnd > ds && S.charAt(dataEnd - 1) === "\n") dataEnd--;
+        if (dataEnd > ds && S.charAt(dataEnd - 1) === "\r") dataEnd--;
+      }
+      var streamBytes = bytes.subarray(ds, dataEnd);
+      var afterStream = S.indexOf("endstream", dataEnd);
+      var eo = afterStream === -1 ? e : S.indexOf("endobj", afterStream);
+      if (eo === -1) eo = e;
+      objects.set(num, {num: num, gen: gen, dictText: dictText, stream: streamBytes});
+      pos = eo + 6;
+    }
+    return objects;
+  }
+
+  async function expandObjStms(objects){
+    var list = [];
+    objects.forEach(function(o){ if (o.stream && /\/Type\s*\/ObjStm\b/.test(o.dictText)) list.push(o); });
+    for (var k = 0; k < list.length; k++) {
+      var os = list[k];
+      try {
+        if (!/FlateDecode/.test(os.dictText)) continue;
+        var fa = /\/Filter\s*\[([^\]]*)\]/.exec(os.dictText);
+        if (fa && !/FlateDecode/.test(fa[1])) continue;
+        var raw = await inflateFlate(os.stream);
+        var ds = latin1FromBytes(raw);
+        var firstM = /\/First\s+(\d+)/.exec(os.dictText), nM = /\/N\s+(\d+)/.exec(os.dictText);
+        if (!firstM || !nM) continue;
+        var first = parseInt(firstM[1], 10), n = parseInt(nM[1], 10);
+        var header = ds.slice(0, first).trim().split(/\s+/).map(Number);
+        if (header.length < n * 2) continue;
+        for (var i = 0; i < n; i++) {
+          var onum = header[i * 2], off = header[i * 2 + 1];
+          if (!(onum > 0) || !isFinite(off)) continue;
+          var start = first + off;
+          var end = i + 1 < n ? first + header[(i + 1) * 2 + 1] : ds.length;
+          if (end < start) end = ds.length;
+          if (!objects.has(onum)) objects.set(onum, {num: onum, gen: 0, dictText: ds.slice(start, end).trim(), stream: null});
+        }
+      } catch (e) { /* leave object stream unexpanded */ }
+    }
+  }
+
+  function parseKids(dict){
+    var m = /\/Kids\s*\[([\s\S]*?)\]/.exec(dict);
+    if (!m) return [];
+    var out = [], re = /(\d+)\s+\d+\s+R/g, mm;
+    while ((mm = re.exec(m[1]))) out.push(parseInt(mm[1], 10));
+    return out;
+  }
+  function countPages(pagesRoot, objects){
+    var m = /\/Count\s+(\d+)/.exec(pagesRoot.dictText);
+    if (m) { var c = parseInt(m[1], 10); if (c > 0) return c; }
+    var seen = {}, count = 0, stack = [pagesRoot];
+    while (stack.length) {
+      var o = stack.pop();
+      if (!o || seen[o.num]) continue;
+      seen[o.num] = true;
+      if (/\/Type\s*\/Page\b/.test(o.dictText) && !/\/Type\s*\/Pages\b/.test(o.dictText)) { count++; continue; }
+      var kids = parseKids(o.dictText);
+      for (var i = kids.length - 1; i >= 0; i--) { var k = objects.get(kids[i]); if (k) stack.push(k); }
+    }
+    return count;
+  }
+
+  async function parsePdf(bytes){
+    if (!bytes || bytes.length < 8) throw new Error("not_pdf");
+    var S = latin1FromBytes(bytes);
+    if (S.slice(0, 1024).indexOf("%PDF-") === -1) throw new Error("not_pdf");
+    var objects = scanObjects(S, bytes);
+    var encrypted = false;
+    objects.forEach(function(o){ if (!o.stream && /\/Encrypt\b/.test(o.dictText)) encrypted = true; });
+    objects.forEach(function(o){ if (o.stream && /\/Type\s*\/XRef\b/.test(o.dictText) && /\/Encrypt\b/.test(o.dictText)) encrypted = true; });
+    if (encrypted) throw new Error("encrypted");
+    var ti = S.lastIndexOf("trailer");
+    if (ti !== -1 && /\/Encrypt\b/.test(S.slice(ti, ti + 2500))) throw new Error("encrypted");
+    await expandObjStms(objects);
+
+    var catalog = null;
+    objects.forEach(function(o){ if (/\/Type\s*\/Catalog\b/.test(o.dictText)) catalog = o; });
+    var pagesRoot = null;
+    if (catalog) {
+      var pm = /\/Pages\s+(\d+)\s+\d+\s+R/.exec(catalog.dictText);
+      if (pm) pagesRoot = objects.get(parseInt(pm[1], 10)) || null;
+    }
+    if (!pagesRoot) {
+      var cands = [];
+      objects.forEach(function(o){ if (/\/Type\s*\/Pages\b/.test(o.dictText)) cands.push(o); });
+      for (var i = 0; i < cands.length; i++) {
+        if (!/\/Parent\s+\d+\s+\d+\s+R/.test(cands[i].dictText)) { pagesRoot = cands[i]; break; }
+      }
+      if (!pagesRoot && cands.length) pagesRoot = cands[0];
+    }
+    if (!pagesRoot) throw new Error("no_pages");
+    var pageCount = countPages(pagesRoot, objects);
+    if (!(pageCount > 0)) throw new Error("no_pages");
+    return {objects: objects, pagesRoot: pagesRoot, catalog: catalog, pageCount: pageCount};
+  }
+
+  function appendDictEntry(dict, entry){
+    var t = dict.replace(/\s+$/, "");
+    var idx = t.lastIndexOf(">>");
+    if (idx === -1) return dict;
+    return t.slice(0, idx) + " " + entry + " " + t.slice(idx);
+  }
+
+  async function mergePdfEntries(entries){
+    var docs = [];
+    for (var i = 0; i < entries.length; i++) {
+      var parsed;
+      try { parsed = await parsePdf(entries[i].bytes); }
+      catch (e) {
+        var code = e && e.message === "encrypted" ? "ENCRYPTED:" : e && e.message === "no_pages" ? "NO_PAGES:" : "BAD:";
+        throw new Error(code + entries[i].name);
+      }
+      docs.push({name: entries[i].name, parsed: parsed});
+    }
+    var nextNum = 3;
+    var docMaps = [], kept = [];
+    for (var d = 0; d < docs.length; d++) {
+      var objs = docs[d].parsed.objects;
+      var map = new Map();
+      var nums = Array.from(objs.keys()).sort(function(a, b){ return a - b; });
+      for (var j = 0; j < nums.length; j++) {
+        var n = nums[j], o = objs.get(n);
+        if (!o) continue;
+        if (/\/Type\s*\/Catalog\b/.test(o.dictText)) continue;
+        if (/\/Type\s*\/XRef\b/.test(o.dictText)) continue;
+        if (/\/Type\s*\/ObjStm\b/.test(o.dictText)) continue;
+        if (/\/Linearized\b/.test(o.dictText)) continue;
+        map.set(n, nextNum++);
+        kept.push({docIndex: d, obj: o, newNum: map.get(n)});
+      }
+      docMaps.push(map);
+    }
+    var rootKids = [], totalPages = 0;
+    for (var d2 = 0; d2 < docs.length; d2++) {
+      var rn = docMaps[d2].get(docs[d2].parsed.pagesRoot.num);
+      if (rn === undefined) throw new Error("BAD:" + docs[d2].name);
+      rootKids.push(rn + " 0 R");
+      totalPages += docs[d2].parsed.pageCount;
+    }
+    if (totalPages < 1) throw new Error("no_pages");
+
+    var chunks = [], offset = 0;
+    function push(u8){ chunks.push(u8); offset += u8.length; }
+    function pushStr(s){ push(bytesFromLatin1(s)); }
+    pushStr("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    var totalObjs = nextNum - 1;
+    var offsets = new Array(totalObjs + 1);
+    offsets[1] = offset;
+    pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    offsets[2] = offset;
+    pushStr("2 0 obj\n<< /Type /Pages /Kids [" + rootKids.join(" ") + "] /Count " + totalPages + " >>\nendobj\n");
+
+    for (var k = 0; k < kept.length; k++) {
+      var item = kept[k], o2 = item.obj, map2 = docMaps[item.docIndex];
+      var dict = o2.dictText;
+      if (o2.num === docs[item.docIndex].parsed.pagesRoot.num) {
+        dict = dict.replace(/\/Parent\s+\d+\s+\d+\s+R/g, "");
+        dict = appendDictEntry(dict, "/Parent 2 0 R");
+      }
+      dict = dict.replace(/(\d+)\s+(\d+)\s+R\b/g, function(all, a){
+        var oldN = parseInt(a, 10);
+        var nn = map2.get(oldN);
+        return nn !== undefined ? (nn + " 0 R") : "null";
+      });
+      offsets[item.newNum] = offset;
+      pushStr(item.newNum + " 0 obj\n");
+      if (o2.stream) {
+        dict = dict.replace(/\/Length\s+\d+\s+\d+\s+R\b/, "/Length " + o2.stream.length);
+        dict = dict.replace(/\/Length\s+\d+\b/, "/Length " + o2.stream.length);
+        pushStr(dict + "\nstream\n");
+        push(o2.stream);
+        pushStr("\nendstream\nendobj\n");
+      } else {
+        pushStr(dict + "\nendobj\n");
+      }
+    }
+    var xrefPos = offset;
+    var xref = "xref\n0 " + (totalObjs + 1) + "\n0000000000 65535 f \n";
+    for (var x = 1; x <= totalObjs; x++) {
+      xref += ("0000000000" + (offsets[x] || 0)).slice(-10) + " 00000 n \n";
+    }
+    xref += "trailer\n<< /Size " + (totalObjs + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n";
+    pushStr(xref);
+    return {
+      bytes: concatChunks(chunks),
+      pageCount: totalPages,
+      sources: docs.map(function(dd){ return {name: dd.name, pages: dd.parsed.pageCount}; })
+    };
+  }
+
+  /* ---------- sample PDF generator (used by Try an example) ---------- */
+  function escPdf(s){ return String(s).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)"); }
+  function buildSamplePdf(title, pagesLines){
+    var objects = {}, pageRefs = [], next = 4;
+    for (var p = 0; p < pagesLines.length; p++) {
+      var pageNum = next++, contentNum = next++;
+      var content = "BT\n/F1 22 Tf\n72 716 Td\n(" + escPdf(title) + ") Tj\n/F1 12 Tf\n0 -34 Td\n";
+      for (var l = 0; l < pagesLines[p].length; l++) content += "(" + escPdf(pagesLines[p][l]) + ") Tj\n0 -22 Td\n";
+      content += "/F1 9 Tf\n0 -30 Td\n(FreeToolBay sample PDF - generated in your browser) Tj\nET\n";
+      objects[pageNum] = {dict: "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents " + contentNum + " 0 R >>"};
+      objects[contentNum] = {dict: "<< /Length " + content.length + " >>", streamStr: content};
+      pageRefs.push(pageNum + " 0 R");
+    }
+    objects[1] = {dict: "<< /Type /Catalog /Pages 2 0 R >>"};
+    objects[2] = {dict: "<< /Type /Pages /Kids [" + pageRefs.join(" ") + "] /Count " + pagesLines.length + " >>"};
+    objects[3] = {dict: "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"};
+    var out = "%PDF-1.4\n%\xE2\xE3\xCF\xD3\n";
+    var offsets = {}, maxNum = 0;
+    for (var key in objects) maxNum = Math.max(maxNum, parseInt(key, 10));
+    for (var n = 1; n <= maxNum; n++) {
+      var o = objects[n];
+      if (!o) continue;
+      offsets[n] = out.length;
+      out += n + " 0 obj\n" + o.dict + "\n";
+      if (o.streamStr != null) out += "stream\n" + o.streamStr + "\nendstream\n";
+      out += "endobj\n";
+    }
+    var xrefPos = out.length;
+    out += "xref\n0 " + (maxNum + 1) + "\n0000000000 65535 f \n";
+    for (var x = 1; x <= maxNum; x++) out += ("0000000000" + (offsets[x] || 0)).slice(-10) + " 00000 n \n";
+    out += "trailer\n<< /Size " + (maxNum + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF\n";
+    return bytesFromLatin1(out);
+  }
+
+  /* ---------- UI ---------- */
+  function showNotice(msg){
+    var el = $("mergeNotice");
+    if (!msg) { el.classList.add("hidden"); el.textContent = ""; return; }
+    el.textContent = msg; el.classList.remove("hidden");
+  }
+  function updateButtons(){
+    $("mergeBtn").disabled = files.length < 2;
+  }
+  function renderList(){
+    var ul = $("fileList");
+    if (files.length === 0) {
+      $("listArea").classList.add("hidden");
+      $("emptyNote").classList.remove("hidden");
+      ul.innerHTML = "";
+      $("fileCount").textContent = "0 PDFs";
+      updateButtons();
+      return;
+    }
+    $("listArea").classList.remove("hidden");
+    $("emptyNote").classList.add("hidden");
+    var totalPages = 0;
+    for (var i = 0; i < files.length; i++) totalPages += files[i].pageCount || 0;
+    $("fileCount").textContent = files.length + " PDF" + (files.length === 1 ? "" : "s") + (totalPages > 0 ? " · " + totalPages + " page" + (totalPages === 1 ? "" : "s") : "");
+    var html = "";
+    for (var j = 0; j < files.length; j++) {
+      var f = files[j];
+      var meta = f.pageCount != null ? (f.pageCount + " page" + (f.pageCount === 1 ? "" : "s")) : (f.status || "Reading…");
+      meta += " · " + fmtBytes(f.bytes.length);
+      if (f.error) meta += " · " + f.error;
+      html += '<li class="pdf-item" data-id="' + f.id + '">'
+        + '<div class="pdf-info"><div class="pdf-name"><span class="order-num">' + (j + 1) + '</span>' + esc(f.name) + '</div><div class="pdf-meta">' + esc(meta) + "</div></div>"
+        + '<div class="pdf-actions">'
+        + '<button type="button" class="icon-btn" data-act="up" aria-label="Move up"' + (j === 0 ? " disabled" : "") + ">↑</button>"
+        + '<button type="button" class="icon-btn" data-act="down" aria-label="Move down"' + (j === files.length - 1 ? " disabled" : "") + ">↓</button>"
+        + '<button type="button" class="icon-btn" data-act="remove" aria-label="Remove file">Remove</button>'
+        + "</div></li>";
+    }
+    ul.innerHTML = html;
+    updateButtons();
+  }
+
+  async function addFile(bytes, name, knownPages){
+    showNotice("");
+    $("mergeResult").classList.add("hidden");
+    var entry = {id: nextId++, name: name, bytes: bytes, pageCount: knownPages != null ? knownPages : null, status: "Reading…", error: ""};
+    files.push(entry);
+    renderList();
+    if (knownPages != null) return entry;
+    try {
+      var parsed = await parsePdf(bytes);
+      entry.pageCount = parsed.pageCount;
+      entry.status = "";
+    } catch (e) {
+      entry.pageCount = null;
+      entry.status = "Could not read";
+      if (e && e.message === "encrypted") entry.error = "encrypted — remove the password first";
+      else if (e && e.message === "not_pdf") entry.error = "not a valid PDF";
+      else entry.error = "could not read the page tree";
+    }
+    // entry may have been removed while parsing
+    if (files.indexOf(entry) !== -1) renderList();
+    return entry;
+  }
+
+  function handleFiles(fileList){
+    var arr = [];
+    for (var i = 0; i < fileList.length; i++) arr.push(fileList[i]);
+    if (arr.length === 0) return;
+    arr.forEach(function(f){
+      var reader = new FileReader();
+      reader.onload = function(){
+        var bytes = new Uint8Array(reader.result);
+        var S = latin1FromBytes(bytes.subarray(0, Math.min(bytes.length, 1024)));
+        if (S.indexOf("%PDF-") === -1) {
+          showNotice("\u201c" + f.name + "\u201d is not a PDF file. Please choose PDF documents.");
+          return;
+        }
+        addFile(bytes, f.name, null);
+      };
+      reader.onerror = function(){ showNotice("Could not read \u201c" + f.name + "\u201d. Please try again."); };
+      reader.readAsArrayBuffer(f);
+    });
+  }
+
+  $("fileInput").addEventListener("change", function(e){
+    if (e.target.files) handleFiles(e.target.files);
+    e.target.value = "";
+  });
+  var dz = $("dropzone");
+  ["dragenter", "dragover"].forEach(function(ev){
+    dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add("drag"); });
+  });
+  ["dragleave", "drop"].forEach(function(ev){
+    dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove("drag"); });
+  });
+  dz.addEventListener("drop", function(e){
+    if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files);
+  });
+
+  $("fileList").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-act]");
+    if (!btn) return;
+    var li = btn.closest("li[data-id]");
+    if (!li) return;
+    var id = parseInt(li.getAttribute("data-id"), 10);
+    var idx = -1;
+    for (var i = 0; i < files.length; i++) if (files[i].id === id) { idx = i; break; }
+    if (idx === -1) return;
+    var act = btn.getAttribute("data-act");
+    if (act === "up" && idx > 0) { var t = files[idx - 1]; files[idx - 1] = files[idx]; files[idx] = t; }
+    else if (act === "down" && idx < files.length - 1) { var t2 = files[idx + 1]; files[idx + 1] = files[idx]; files[idx] = t2; }
+    else if (act === "remove") { files.splice(idx, 1); }
+    $("mergeResult").classList.add("hidden");
+    renderList();
+  });
+
+  $("resetBtn").addEventListener("click", function(){
+    files = [];
+    showNotice("");
+    $("mergeResult").classList.add("hidden");
+    renderList();
+  });
+  $("startOverBtn").addEventListener("click", function(){
+    files = [];
+    showNotice("");
+    $("mergeResult").classList.add("hidden");
+    renderList();
+  });
+
+  async function runMerge(){
+    if (files.length < 2) return;
+    showNotice("");
+    $("mergeResult").classList.add("hidden");
+    var btn = $("mergeBtn");
+    btn.disabled = true;
+    btn.textContent = "Merging…";
+    try {
+      var res = await mergePdfEntries(files.map(function(f){ return {name: f.name, bytes: f.bytes}; }));
+      var verifyText = "";
+      try {
+        var chk = await parsePdf(res.bytes);
+        if (chk.pageCount === res.pageCount) verifyText = "Verified: the merged file was re-read in your browser and contains " + chk.pageCount + " pages.";
+        else verifyText = "Warning: the merged file re-read with " + chk.pageCount + " pages instead of " + res.pageCount + ". Please check the download.";
+      } catch (ve) {
+        verifyText = "Warning: the merged file could not be re-read for verification.";
+      }
+      $("mergedTitle").textContent = "Merged PDF ready — " + res.sources.length + " files, " + res.pageCount + " pages";
+      var outSize = fmtBytes(res.bytes.length);
+      $("mergedSummary").textContent = "Combined " + res.sources.length + " PDFs into one file (" + outSize + "). Pages appear in the order listed below.";
+      var listHtml = "";
+      for (var i = 0; i < res.sources.length; i++) {
+        listHtml += "<li>" + esc(res.sources[i].name) + " — " + res.sources[i].pages + " page" + (res.sources[i].pages === 1 ? "" : "s") + "</li>";
+      }
+      $("mergedList").innerHTML = listHtml;
+      $("verifyText").textContent = verifyText;
+      $("verifyText").className = verifyText.indexOf("Warning") === 0 ? "notice warn" : "notice good";
+      if (mergedUrl) URL.revokeObjectURL(mergedUrl);
+      mergedUrl = URL.createObjectURL(new Blob([res.bytes], {type: "application/pdf"}));
+      $("downloadBtn").href = mergedUrl;
+      $("downloadBtn").download = "merged.pdf";
+      $("mergeResult").classList.remove("hidden");
+      $("mergeResult").scrollIntoView({behavior: "smooth", block: "nearest"});
+    } catch (err) {
+      var msg = err && err.message ? err.message : "";
+      if (msg.indexOf("ENCRYPTED:") === 0) showNotice("\u201c" + msg.slice(10) + "\u201d is encrypted or password-protected. Remove its password first, then add it again.");
+      else if (msg.indexOf("NO_PAGES:") === 0) showNotice("Could not find any pages in \u201c" + msg.slice(9) + "\u201d. It may be damaged or use an unsupported format.");
+      else if (msg.indexOf("BAD:") === 0) showNotice("Could not read \u201c" + msg.slice(4) + "\u201d as a valid PDF. Try a different file.");
+      else showNotice("Merge failed: " + (msg || "unknown error") + ". Check that every file is a valid, unencrypted PDF.");
+    } finally {
+      btn.textContent = "Merge PDFs";
+      updateButtons();
+    }
+  }
+  $("mergeBtn").addEventListener("click", runMerge);
+
+  $("tryExample").addEventListener("click", function(){
+    files = [];
+    showNotice("");
+    $("mergeResult").classList.add("hidden");
+    var a = buildSamplePdf("Quarterly Report 2026", [
+      ["Prepared for: Northwind Retail", "Revenue: $128,400", "Units sold: 1,942", "Return rate: 2.1%"],
+      ["Regional highlights", "West: $52,100", "Midwest: $31,800", "East: $44,500"]
+    ]);
+    var b = buildSamplePdf("Invoice #1042", [
+      ["Bill to: Harbor Supply Co.", "5 x Canvas Tote Bag ... $60.00", "2 x Wool Beanie ....... $38.00", "Shipping ............... $9.50", "Total due: $107.50"]
+    ]);
+    var c = buildSamplePdf("Appendix - Notes", [
+      ["All figures are unaudited sample data.", "Generated for testing the browser PDF merger.", "No customer information is included."]
+    ]);
+    addFile(a, "sample-quarterly-report.pdf", 2);
+    addFile(b, "sample-invoice-1042.pdf", 1);
+    addFile(c, "sample-appendix.pdf", 1);
+    renderList();
+    $("files-heading").scrollIntoView({behavior: "smooth", block: "start"});
+  });
+
+  renderList();
+})();
+</script>
+</body>
+</html>

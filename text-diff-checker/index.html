@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Diff Checker — Compare Two Texts Line by Line or Word by Word | FreeToolBay</title>
+<meta name="description" content="Free online text diff checker. Paste two versions of any text and see added, removed and changed lines or words highlighted instantly, with similarity and change statistics. Runs in your browser, nothing uploaded.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/text-diff-checker/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="Text Diff Checker — Compare Two Texts Line by Line or Word by Word">
+<meta property="og:description" content="Paste two versions of any text and see every added, removed or changed line highlighted instantly. Free, private and unlimited.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/text-diff-checker/">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Text Diff Checker",
+  "url": "https://ddaa2244-crypto.github.io/freetoolbay/text-diff-checker/",
+  "description": "Free browser-based text diff checker: compare two texts line by line or word by word with added and removed highlights, similarity score and change statistics.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "dateModified": "2026-12-23",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "featureList": [
+    "Line-by-line comparison",
+    "Word-by-word comparison",
+    "Inline word highlights on changed lines",
+    "Similarity score and added/removed statistics",
+    "Ignore case and extra whitespace options"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is this text diff checker free and private?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The comparison runs entirely in your browser with JavaScript. Neither text is uploaded, saved or sent to a server, and there is no signup or usage limit."}},
+    {"@type": "Question", "name": "What is the difference between line comparison and word comparison?", "acceptedAnswer": {"@type": "Answer", "text": "Line by line compares the two texts as a list of lines and shows which lines were added, removed or changed, with changed words highlighted inside paired lines. Word by word compares the texts as a single stream of words and marks each added or removed word inline."}},
+    {"@type": "Question", "name": "How is the similarity score calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Similarity is 1 minus the number of added and removed units divided by the total units on both sides, shown as a percentage. Identical texts score 100% and texts with nothing in common score 0%."}},
+    {"@type": "Question", "name": "Is there a size limit for the comparison?", "acceptedAnswer": {"@type": "Answer", "text": "The in-browser comparison is comfortable up to about 2,000 lines per side, or about 2,000 words per side in word mode. Very large inputs show a message instead of freezing the page."}}
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --ink:#0f172a; --muted:#526075; --border:#dbe3ee;
+  --accent:#0b5fff; --accent-dark:#0846c4; --accent-soft:#eaf1ff;
+  --good:#0f7b3e; --good-bg:#e8f7ee; --bad:#b42318; --bad-bg:#fdecea; --warn:#8a5a00; --warn-bg:#fff4d6;
+  --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Liberation Sans","Noto Sans","Helvetica Neue",Arial,sans-serif}
+img{max-width:100%}
+a{color:var(--accent)}
+button,.btn{font:inherit;cursor:pointer}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+@media(max-width:480px){.wrap{padding:0 14px}}
+.site-header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.2px;color:var(--ink);text-decoration:none;min-height:44px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.header-tag{font-size:12.5px;color:var(--muted);display:none}
+@media(min-width:720px){.header-tag{display:block}}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:10px}
+.nav-link:hover{background:var(--accent-soft)}
+.hero{padding:16px 0 4px}
+@media(max-width:480px){.hero{padding:10px 0 2px}}
+.breadcrumb{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.breadcrumb a{color:var(--muted);text-decoration:none;display:inline-block;padding:8px 0;min-height:44px}
+h1{font-size:clamp(24px,4.4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+.lead{font-size:clamp(15px,2vw,18px);color:var(--muted);margin:0 0 10px;max-width:820px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;padding:0;list-style:none}
+.chip{font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent-dark);padding:5px 9px;border-radius:999px}
+.chip.gray{background:#eef1f6;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:12px 0}
+@media(max-width:480px){.card{padding:13px}}
+.card h2{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+.card h3{font-size:16px;margin:18px 0 8px}
+.howto{border-left:5px solid var(--accent)}
+.howto-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.howto-top h2{margin:0}
+.steps{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0 10px;padding:0;list-style:none;counter-reset:step}
+@media(min-width:760px){.steps{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}}
+.step{position:relative;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:9px 10px 9px 42px;font-size:13.5px;line-height:1.45}
+.step::before{counter-increment:step;content:counter(step) ".";position:absolute;left:7px;top:7px;width:27px;height:27px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-size:13.5px;margin-bottom:1px}
+.step-arrow{display:none;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:20px}
+@media(min-width:760px){.step-arrow{display:flex}}
+.example-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.example-note{font-size:12.5px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:11px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;line-height:1.2}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-secondary{background:#fff;color:var(--accent-dark);border-color:#b9cdff}
+.btn-secondary:hover{background:var(--accent-soft)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--border)}
+.btn-ghost:hover{background:#f1f5f9}
+.btn-small{min-height:44px;padding:6px 12px;font-size:13.5px;border-radius:10px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+label{font-weight:600;font-size:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+input[type=number],input[type=text],input[type=password],input[type=search],select,textarea{font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border:1px solid #c5d0e0;border-radius:10px;background:#fff;color:var(--ink);width:100%;max-width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+input[type=radio]{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin:2px 0 0}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:44px;height:44px;min-height:44px;flex:0 0 44px;margin:-10px -10px -10px -12px;border:0;padding:0;background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHJlY3QgeD0nMicgeT0nMicgd2lkdGg9JzIwJyBoZWlnaHQ9JzIwJyByeD0nNScgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjOGFhMGMwJyBzdHJva2Utd2lkdGg9JzInLz48L3N2Zz4=") center/24px 24px no-repeat;cursor:pointer}
+input[type=checkbox]:checked{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHJlY3QgeD0nMicgeT0nMicgd2lkdGg9JzIwJyBoZWlnaHQ9JzIwJyByeD0nNScgZmlsbD0nIzBiNWZmZicgc3Ryb2tlPScjMGI1ZmZmJyBzdHJva2Utd2lkdGg9JzInLz48cGF0aCBkPSdNNi41IDEyLjVsMy41IDMuNSA3LTgnIGZpbGw9J25vbmUnIHN0cm9rZT0nI2ZmZmZmZicgc3Ryb2tlLXdpZHRoPScyLjUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCcvPjwvc3ZnPg==")}
+.check{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;min-height:44px;padding:2px 0;cursor:pointer}
+.grid-2{display:grid;grid-template-columns:1fr;gap:14px}
+.grid-2>*{min-width:0}
+@media(min-width:720px){.grid-2{grid-template-columns:1fr 1fr}}
+.grid-3{display:grid;grid-template-columns:1fr;gap:12px}
+.grid-3>*{min-width:0}
+@media(min-width:720px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+pre.code{background:#0f172a;color:#e6edf7;border-radius:12px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:8px 0 0;white-space:pre;-webkit-overflow-scrolling:touch}
+.result-card{background:#f8fbff;border:1px solid #c8d9ff;border-radius:12px;padding:16px;margin-top:14px}
+.big-number{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.kpi-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+.kpi-grid>*{min-width:0}
+@media(min-width:560px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.kpi-grid.k3{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.kpi .k-label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.kpi .k-value{font-size:22px;font-weight:800;margin-top:2px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.badge.good{background:var(--good-bg);color:var(--good)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.neutral{background:#eef1f6;color:var(--muted)}
+.notice{font-size:13.5px;border-radius:10px;padding:10px 12px;background:var(--accent-soft);color:#123a8c;border:1px solid #c8d9ff;overflow-wrap:anywhere}
+.notice.warn{background:var(--warn-bg);color:var(--warn);border-color:#f1d58a}
+.notice.bad{background:var(--bad-bg);color:var(--bad);border-color:#f5c2bd}
+.notice.good{background:var(--good-bg);color:var(--good);border-color:#b8e3c8}
+.faq details{border:1px solid var(--border);border-radius:12px;margin:8px 0;background:#fff}
+.faq summary{min-height:48px;padding:12px 14px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--accent);font-weight:700;flex:0 0 auto}
+.faq details[open] summary::after{content:"–"}
+.faq .faq-a{padding:0 14px 14px;font-size:14.5px;color:#334155}
+footer{background:#fff;border-top:1px solid var(--border);margin-top:28px;padding:20px 0 28px;font-size:13px;color:var(--muted)}
+footer .footer-links{display:flex;flex-wrap:wrap;gap:2px 16px;margin-bottom:8px}
+footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hidden{display:none!important}
+
+.editor-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.editor-grid>*{min-width:0}
+@media(min-width:820px){.editor-grid{grid-template-columns:1fr 1fr}}
+.pane-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.pane-head label{margin:0}
+.pane-count{font-size:12px;color:var(--muted);white-space:nowrap}
+textarea.diff-input{min-height:220px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;line-height:1.5}
+.options-row{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-top:12px}
+.options-row .field{min-width:190px;flex:0 1 auto}
+.diff-box{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#fff;margin-top:12px}
+.diff-line{display:grid;grid-template-columns:38px 38px 18px 1fr;gap:6px;padding:2px 8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.55;border-bottom:1px solid #eef2f7}
+@media(min-width:520px){.diff-line{grid-template-columns:46px 46px 22px 1fr;font-size:13.5px}}
+.diff-line .ln{color:#8794a7;text-align:right;user-select:none;font-size:12px;padding-top:2px}
+.diff-line .sg{font-weight:800;text-align:center;user-select:none}
+.diff-line .tx{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.dl-add{background:#e8f7ee}
+.dl-add .sg{color:var(--good)}
+.dl-del{background:#fdecea}
+.dl-del .sg{color:var(--bad)}
+.dl-eq .sg{color:transparent}
+del.d-w{background:#f6b3ab;color:#6f130c;text-decoration:line-through;border-radius:3px;padding:0 1px}
+ins.i-w{background:#a9e0bd;color:#0a4b25;text-decoration:none;border-radius:3px;padding:0 1px}
+.word-view{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.7;padding:14px;background:#fff;border:1px solid var(--border);border-radius:12px;margin-top:12px}
+.word-view del.d-w{text-decoration:line-through}
+.stats-note{font-size:13px;color:var(--muted);margin-top:10px}
+.diff-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.legend-swatch{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.sw-add{background:#e8f7ee;border:1px solid #b8e3c8}
+.sw-del{background:#fdecea;border:1px solid #f5c2bd}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>FreeToolBay</a>
+    <span class="header-tag">Free browser tools · No signup · Nothing uploaded</span>
+    <a class="nav-link" href="../">All tools</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">FreeToolBay</a> / File &amp; Data / Text Diff Checker</nav>
+    <h1>Text Diff Checker</h1>
+    <p class="lead">Paste two versions of any text and see every added, removed or changed line instantly — line by line or word by word, with inline highlights and a similarity score.</p>
+    <ul class="chips">
+      <li class="chip">100% in your browser</li>
+      <li class="chip">Free · No signup</li>
+      <li class="chip gray">No upload · Unlimited comparisons</li>
+    </ul>
+  </section>
+
+  <section class="card howto" aria-labelledby="howto-heading">
+    <div class="howto-top"><h2 id="howto-heading">How to use</h2></div>
+    <ol class="steps">
+      <li class="step"><b>Paste the original</b>Paste your first version into the Original box on the left.</li>
+      <li class="step-arrow" aria-hidden="true">→</li>
+      <li class="step"><b>Paste the new version</b>Put the changed text into the Modified box, then pick line or word mode.</li>
+      <li class="step-arrow" aria-hidden="true">→</li>
+      <li class="step"><b>Read the differences</b>Added lines are green, removed lines are red, and changed words are highlighted inside each line.</li>
+    </ol>
+    <div class="example-row">
+      <button type="button" class="btn btn-secondary" id="tryExample">Try an example</button>
+      <span class="example-note">Loads two versions of a short return policy so you can see line and word highlights right away.</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Compare two texts</h2>
+    <div class="editor-grid">
+      <div>
+        <div class="pane-head">
+          <label for="textA">Original text</label>
+          <span class="pane-count" id="countA">0 lines · 0 chars</span>
+        </div>
+        <textarea id="textA" class="diff-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste the original version here…" aria-describedby="countA"></textarea>
+      </div>
+      <div>
+        <div class="pane-head">
+          <label for="textB">Modified text</label>
+          <span class="pane-count" id="countB">0 lines · 0 chars</span>
+        </div>
+        <textarea id="textB" class="diff-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste the new version here…" aria-describedby="countB"></textarea>
+      </div>
+    </div>
+
+    <div class="options-row">
+      <div class="field">
+        <label for="mode">Compare mode</label>
+        <select id="mode">
+          <option value="lines">Line by line</option>
+          <option value="words">Word by word</option>
+        </select>
+      </div>
+      <label class="check"><input type="checkbox" id="ignoreWs"> Ignore extra whitespace</label>
+      <label class="check"><input type="checkbox" id="ignoreCase"> Ignore letter case</label>
+    </div>
+
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn btn-primary" id="compareBtn">Compare texts</button>
+      <button type="button" class="btn btn-ghost" id="swapBtn">Swap sides</button>
+      <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
+    </div>
+
+    <div id="diffStatus" class="notice warn hidden" style="margin-top:14px" role="status"></div>
+
+    <div id="results" class="hidden" aria-live="polite">
+      <div class="kpi-grid" style="margin-top:16px">
+        <div class="kpi"><div class="k-label">Similarity</div><div class="k-value" id="simVal">0%</div></div>
+        <div class="kpi"><div class="k-label" id="addLabel">Lines added</div><div class="k-value" id="addVal">0</div></div>
+        <div class="kpi"><div class="k-label" id="delLabel">Lines removed</div><div class="k-value" id="delVal">0</div></div>
+        <div class="kpi"><div class="k-label" id="eqLabel">Unchanged</div><div class="k-value" id="eqVal">0</div></div>
+      </div>
+      <p class="stats-note" id="diffSummary"></p>
+
+      <div id="lineDiff" class="diff-box"></div>
+      <div id="wordDiff" class="word-view hidden"></div>
+
+      <div class="diff-legend">
+        <span><span class="legend-swatch sw-add"></span>Added</span>
+        <span><span class="legend-swatch sw-del"></span>Removed</span>
+        <span>Changed words are marked inside paired lines with stronger highlights.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="about-heading">
+    <h2 id="about-heading">How the comparison works</h2>
+    <p class="small">This tool finds the longest common subsequence of the two texts inside your browser and turns it into a list of unchanged, removed and added units. In <strong>Line by line</strong> mode the units are lines, and paired removed/added lines are compared again word by word so you can see exactly which words changed. In <strong>Word by word</strong> mode the units are words and the result is shown as a single inline text.</p>
+    <p class="small">Nothing is uploaded: the diff is computed locally with JavaScript using the standard LCS algorithm. For very large inputs (over about 2,000 lines or words per side) the tool shows a message instead of slowing down your browser. Similarity is 1 minus added plus removed units divided by the total units on both sides. Last reviewed 2026-12-23.</p>
+  </section>
+
+  <section class="card faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    <details>
+      <summary>Is this text diff checker free and private?</summary>
+      <div class="faq-a">Yes. The comparison runs entirely in your browser with JavaScript. Neither text is uploaded, saved or sent to a server, and there is no signup or usage limit.</div>
+    </details>
+    <details>
+      <summary>What is the difference between line comparison and word comparison?</summary>
+      <div class="faq-a">Line by line compares the two texts as a list of lines and shows which lines were added, removed or changed, with changed words highlighted inside paired lines. Word by word compares the texts as a single stream of words and marks each added or removed word inline.</div>
+    </details>
+    <details>
+      <summary>How is the similarity score calculated?</summary>
+      <div class="faq-a">Similarity is 1 minus the number of added and removed units divided by the total units on both sides, shown as a percentage. Identical texts score 100% and texts with nothing in common score 0%.</div>
+    </details>
+    <details>
+      <summary>Is there a size limit for the comparison?</summary>
+      <div class="faq-a">The in-browser comparison is comfortable up to about 2,000 lines per side, or about 2,000 words per side in word mode. Very large inputs show a message instead of freezing the page.</div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="basis-heading">
+    <h2 id="basis-heading">Basis and disclaimer</h2>
+    <p class="small">Algorithm: longest common subsequence (LCS) with word-level refinement for changed lines. Reference date: <strong>2026-12-23</strong>. Provided as a free utility for reviewing differences between two texts. It is not a legal or records-management tool; always review changes yourself before publishing or relying on a result. No warranty is provided.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="../">FreeToolBay home</a>
+      <a href="#howto-heading">How to use</a>
+      <a href="#faq-heading">FAQ</a>
+    </div>
+    <p>FreeToolBay · Free browser tools for sellers, freelancers and creators. Everything runs on your device; nothing you enter is uploaded. Last reviewed 2026-12-23.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  var MAX_CELLS = 4000000;
+
+  function diffSeq(a, b, keyFn){
+    var n = a.length, m = b.length;
+    var start = 0;
+    while (start < n && start < m && keyFn(a[start]) === keyFn(b[start])) start++;
+    var endA = n, endB = m;
+    while (endA > start && endB > start && keyFn(a[endA - 1]) === keyFn(b[endB - 1])) { endA--; endB--; }
+    var ops = [];
+    for (var p = 0; p < start; p++) ops.push({t:"=", a:p, b:p});
+    var na = endA - start, nb = endB - start;
+    if (na > 0 && nb > 0 && na * nb > MAX_CELLS) throw new Error("too_large");
+    if (na === 0) {
+      for (var j0 = 0; j0 < nb; j0++) ops.push({t:"+", b:start + j0});
+    } else if (nb === 0) {
+      for (var i0 = 0; i0 < na; i0++) ops.push({t:"-", a:start + i0});
+    } else {
+      var w = nb + 1;
+      var dp = new Uint32Array((na + 1) * w);
+      for (var ii = na - 1; ii >= 0; ii--) {
+        var ka = keyFn(a[start + ii]);
+        for (var jj = nb - 1; jj >= 0; jj--) {
+          if (ka === keyFn(b[start + jj])) dp[ii * w + jj] = dp[(ii + 1) * w + jj + 1] + 1;
+          else {
+            var x1 = dp[(ii + 1) * w + jj], x2 = dp[ii * w + jj + 1];
+            dp[ii * w + jj] = x1 >= x2 ? x1 : x2;
+          }
+        }
+      }
+      var x = 0, y = 0;
+      while (x < na && y < nb) {
+        if (keyFn(a[start + x]) === keyFn(b[start + y])) { ops.push({t:"=", a:start + x, b:start + y}); x++; y++; }
+        else if (dp[(x + 1) * w + y] >= dp[x * w + y + 1]) { ops.push({t:"-", a:start + x}); x++; }
+        else { ops.push({t:"+", b:start + y}); y++; }
+      }
+      while (x < na) { ops.push({t:"-", a:start + x}); x++; }
+      while (y < nb) { ops.push({t:"+", b:start + y}); y++; }
+    }
+    for (var e = 0; e < n - endA; e++) ops.push({t:"=", a:endA + e, b:endB + e});
+    return ops;
+  }
+
+  function getOpts(){
+    return { ignoreWs: $("ignoreWs").checked, ignoreCase: $("ignoreCase").checked };
+  }
+  function lineKey(s, o){
+    var v = s;
+    if (o.ignoreWs) v = v.replace(/\s+/g, " ").trim();
+    if (o.ignoreCase) v = v.toLowerCase();
+    return v;
+  }
+  function tokenKey(s, o){
+    if (o.ignoreWs && /^\s+$/.test(s)) return " ";
+    var v = s;
+    if (o.ignoreCase) v = v.toLowerCase();
+    return v;
+  }
+  function splitTokens(s){
+    var raw = s.split(/(\s+)/);
+    var out = [];
+    for (var i = 0; i < raw.length; i++) if (raw[i] !== "") out.push(raw[i]);
+    return out;
+  }
+  function splitLines(s){
+    if (s === "") return [];
+    var v = s.replace(/\r\n?/g, "\n").replace(/\n$/, "");
+    return v.split("\n");
+  }
+
+  function inlineDiff(a, b, o){
+    var ta = splitTokens(a), tb = splitTokens(b);
+    var ops = diffSeq(ta, tb, function(s){ return tokenKey(s, o); });
+    var ha = "", hb = "";
+    for (var i = 0; i < ops.length; i++) {
+      var op = ops[i];
+      if (op.t === "=") { var e = esc(ta[op.a]); ha += e; hb += e; }
+      else if (op.t === "-") { ha += '<del class="d-w">' + esc(ta[op.a]) + "</del>"; }
+      else { hb += '<ins class="i-w">' + esc(tb[op.b]) + "</ins>"; }
+    }
+    return {a: ha, b: hb};
+  }
+
+  function lineRow(lnA, lnB, sign, cls, html){
+    return '<div class="diff-line ' + cls + '"><span class="ln">' + (lnA == null ? "" : lnA) + '</span><span class="ln">' + (lnB == null ? "" : lnB) + '</span><span class="sg">' + sign + '</span><span class="tx">' + (html === "" ? "&nbsp;" : html) + "</span></div>";
+  }
+
+  function renderLines(linesA, linesB, o){
+    var ops = diffSeq(linesA, linesB, function(s){ return lineKey(s, o); });
+    var html = "", add = 0, del = 0, eq = 0;
+    var i = 0;
+    while (i < ops.length) {
+      if (ops[i].t === "=") {
+        html += lineRow(ops[i].a + 1, ops[i].b + 1, "", "dl-eq", esc(linesA[ops[i].a]));
+        eq++; i++;
+        continue;
+      }
+      var dels = [], adds = [];
+      while (i < ops.length && ops[i].t !== "=") {
+        if (ops[i].t === "-") { dels.push(ops[i].a); del++; }
+        else { adds.push(ops[i].b); add++; }
+        i++;
+      }
+      var pairs = Math.min(dels.length, adds.length);
+      for (var k = 0; k < pairs; k++) {
+        var id = inlineDiff(linesA[dels[k]], linesB[adds[k]], o);
+        html += lineRow(dels[k] + 1, "", "−", "dl-del", id.a);
+        html += lineRow("", adds[k] + 1, "+", "dl-add", id.b);
+      }
+      for (var d = pairs; d < dels.length; d++) html += lineRow(dels[d] + 1, "", "−", "dl-del", esc(linesA[dels[d]]));
+      for (var a = pairs; a < adds.length; a++) html += lineRow("", adds[a] + 1, "+", "dl-add", esc(linesB[adds[a]]));
+    }
+    return {html: html, add: add, del: del, eq: eq, totalA: linesA.length, totalB: linesB.length};
+  }
+
+  function renderWords(textA, textB, o){
+    var ta = splitTokens(textA), tb = splitTokens(textB);
+    var ops = diffSeq(ta, tb, function(s){ return tokenKey(s, o); });
+    var html = "", add = 0, del = 0, eq = 0;
+    for (var i = 0; i < ops.length; i++) {
+      var op = ops[i];
+      if (op.t === "=") { html += esc(ta[op.a]); eq++; }
+      else if (op.t === "-") { html += '<del class="d-w">' + esc(ta[op.a]) + "</del>"; if (!/^\s+$/.test(ta[op.a])) del++; }
+      else { html += '<ins class="i-w">' + esc(tb[op.b]) + "</ins>"; if (!/^\s+$/.test(tb[op.b])) add++; }
+    }
+    var wordsA = ta.filter(function(s){ return !/^\s+$/.test(s); }).length;
+    var wordsB = tb.filter(function(s){ return !/^\s+$/.test(s); }).length;
+    return {html: html, add: add, del: del, eq: eq, totalA: wordsA, totalB: wordsB};
+  }
+
+  function updateCounts(){
+    var la = splitLines($("textA").value).length, lb = splitLines($("textB").value).length;
+    $("countA").textContent = la + (la === 1 ? " line · " : " lines · ") + $("textA").value.length + " chars";
+    $("countB").textContent = lb + (lb === 1 ? " line · " : " lines · ") + $("textB").value.length + " chars";
+  }
+
+  function showStatus(msg){
+    var el = $("diffStatus");
+    if (msg) { el.textContent = msg; el.classList.remove("hidden"); }
+    else { el.textContent = ""; el.classList.add("hidden"); }
+  }
+
+  function compare(){
+    updateCounts();
+    var textA = $("textA").value, textB = $("textB").value;
+    if (textA === "" && textB === "") {
+      $("results").classList.add("hidden");
+      showStatus("Paste the original text and the modified text above, or press Try an example.");
+      return;
+    }
+    var o = getOpts();
+    var mode = $("mode").value;
+    try {
+      if (mode === "words") {
+        var rw = renderWords(textA, textB, o);
+        var totalW = rw.totalA + rw.totalB;
+        var simW = totalW === 0 ? 100 : Math.max(0, Math.min(100, (1 - (rw.add + rw.del) / totalW) * 100));
+        $("simVal").textContent = simW.toFixed(1) + "%";
+        $("addLabel").textContent = "Words added"; $("addVal").textContent = rw.add;
+        $("delLabel").textContent = "Words removed"; $("delVal").textContent = rw.del;
+        $("eqLabel").textContent = "Words unchanged"; $("eqVal").textContent = rw.eq;
+        $("diffSummary").textContent = rw.add + " word" + (rw.add === 1 ? "" : "s") + " added, " + rw.del + " removed, " + rw.eq + " unchanged. " + rw.totalA + " words in the original, " + rw.totalB + " in the modified text.";
+        $("wordDiff").innerHTML = rw.html || '<span class="muted">(empty)</span>';
+        $("wordDiff").classList.remove("hidden");
+        $("lineDiff").classList.add("hidden");
+      } else {
+        var la = splitLines(textA), lb = splitLines(textB);
+        var rl = renderLines(la, lb, o);
+        var totalL = rl.totalA + rl.totalB;
+        var simL = totalL === 0 ? 100 : Math.max(0, Math.min(100, (1 - (rl.add + rl.del) / totalL) * 100));
+        $("simVal").textContent = simL.toFixed(1) + "%";
+        $("addLabel").textContent = "Lines added"; $("addVal").textContent = rl.add;
+        $("delLabel").textContent = "Lines removed"; $("delVal").textContent = rl.del;
+        $("eqLabel").textContent = "Lines unchanged"; $("eqVal").textContent = rl.eq;
+        $("diffSummary").textContent = rl.add + " line" + (rl.add === 1 ? "" : "s") + " added, " + rl.del + " removed, " + rl.eq + " unchanged. " + rl.totalA + " lines in the original, " + rl.totalB + " in the modified text. Changed lines are compared word by word.";
+        $("lineDiff").innerHTML = rl.html || '<div class="diff-line dl-eq"><span class="ln"></span><span class="ln"></span><span class="sg"></span><span class="tx">(no lines)</span></div>';
+        $("lineDiff").classList.remove("hidden");
+        $("wordDiff").classList.add("hidden");
+      }
+      $("results").classList.remove("hidden");
+      showStatus("");
+    } catch (err) {
+      $("results").classList.add("hidden");
+      if (err && err.message === "too_large") showStatus("These texts are too large for a detailed comparison in the browser. Try Line by line mode for large documents, or compare smaller sections (limit about 2,000 units per side).");
+      else showStatus("Could not compare these texts. Please check the input and try again.");
+    }
+  }
+
+  var timer = null;
+  function schedule(){
+    updateCounts();
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(compare, 250);
+  }
+  $("textA").addEventListener("input", schedule);
+  $("textB").addEventListener("input", schedule);
+  $("mode").addEventListener("change", compare);
+  $("ignoreWs").addEventListener("change", compare);
+  $("ignoreCase").addEventListener("change", compare);
+  $("compareBtn").addEventListener("click", compare);
+  $("swapBtn").addEventListener("click", function(){
+    var t = $("textA").value; $("textA").value = $("textB").value; $("textB").value = t;
+    compare();
+  });
+  $("clearBtn").addEventListener("click", function(){
+    $("textA").value = ""; $("textB").value = ""; updateCounts();
+    $("results").classList.add("hidden");
+    showStatus("Paste the original text and the modified text above, or press Try an example.");
+  });
+  $("tryExample").addEventListener("click", function(){
+    $("mode").value = "lines";
+    $("ignoreWs").checked = false;
+    $("ignoreCase").checked = false;
+    $("textA").value = "Return Policy\nWe accept returns within 14 days of delivery.\nItems must be unused and in original packaging.\nRefunds are issued to the original payment method within 5 business days.\nShipping costs are non-refundable.\nContact support@example.com to start a return.";
+    $("textB").value = "Return Policy\nWe accept returns within 30 days of delivery.\nItems must be unused and in original packaging with tags attached.\nRefunds are issued to the original payment method within 5 business days.\nShipping costs are non-refundable, except for defective items.\nContact returns@example.com to start a return.";
+    compare();
+    $("results").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+  updateCounts();
+})();
+</script>
+</body>
+</html>

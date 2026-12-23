@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRHTVW77CN');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI API Token Cost Calculator 2026 — LLM Cost per Request and per Month (with Prompt Caching)</title>
+<meta name="description" content="Compare AI API costs across OpenAI, Anthropic and Google models. Enter tokens per request and monthly requests to see cost per request, per month and per year, with prompt caching. List prices checked 2026-12-23.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/ai-api-token-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="AI API Token Cost Calculator 2026 — LLM Cost per Request and per Month (with Prompt Caching)">
+<meta property="og:description" content="Compare AI API costs across OpenAI, Anthropic and Google models. Enter tokens per request and monthly requests to see cost per request, per month and per year, with prompt caching. List prices checked 2026-12-23.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/ai-api-token-cost-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23184b84'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI API Token Cost Calculator 2026","url":"https://ddaa2244-crypto.github.io/freetoolbay/ai-api-token-cost-calculator/","description":"Compare AI API costs across OpenAI, Anthropic and Google models. Enter tokens per request and monthly requests to see cost per request, per month and per year, with prompt caching. List prices checked 2026-12-23.","inLanguage":"en","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser (desktop, tablet, mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["15 models from OpenAI, Anthropic and Google plus a custom-rate option","Cost per request, per month and per year from input and output token counts","Prompt caching option with a cached-input share and cache-saving figure","Full comparison table sorted by monthly cost with difference vs your selected model","Copy summary button and 100% client-side processing"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate the cost of an AI API request?","acceptedAnswer":{"@type":"Answer","text":"Multiply the input tokens by the model's input price per million tokens and divide by 1,000,000; do the same for output tokens at the output price; then add the two. If part of the input is read from the prompt cache, price that share at the cached-input rate. Multiply the result by your monthly request count for the monthly bill."}},{"@type":"Question","name":"What is prompt caching and how much does it save?","acceptedAnswer":{"@type":"Answer","text":"Prompt caching stores a repeated prompt prefix (for example a long system prompt or reference document) so later requests can read it at a much lower cached-input price. On December 2026 list prices cached input is typically 10% of the standard input price (OpenAI and Google) and as low as 2.5–5% on some Anthropic flagships. Writing to the cache can cost a premium, so the saving is largest when many requests read the same cached prefix."}},{"@type":"Question","name":"Which LLM is cheapest per request in December 2026?","acceptedAnswer":{"@type":"Answer","text":"At list prices the budget tier is led by GPT-6 Luna ($0.10 input / $0.50 output per million tokens), Claude Haiku 5.5 ($0.10 / $0.50) and Gemini 3.1 Flash-Lite ($0.25 / $1.50), with Gemini 3.8 Flash at an introductory $0.75 / $3.75 through 2026-12-31. The comparison table recalculates the monthly cost for your exact input and output token mix."}},{"@type":"Question","name":"Do these prices include batch, thinking tokens or long context?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator uses standard on-demand list prices for short prompts. Batch APIs are often about 50% cheaper, priority or fast tiers cost more, prompts above a model's long-context threshold (200K–272K tokens) are billed at higher rates, and reasoning or thinking tokens are usually charged at the output rate — include them in your output token count."}},{"@type":"Question","name":"Why is my provider invoice different from this estimate?","acceptedAnswer":{"@type":"Answer","text":"Typical differences come from cache writes and cache storage, retries and failed calls, minimum charges and taxes, volume or enterprise discounts, tool-call fees (search, code execution), audio or image tokens priced differently from text, and price changes after 2026-12-23. Use the estimate as a planning number and confirm on the provider's pricing page."}},{"@type":"Question","name":"Is my prompt or token data sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator only does arithmetic on the token counts and prices you type — nothing is uploaded, logged or sent to any API provider. The page runs entirely in your browser."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FreeToolBay","item":"https://ddaa2244-crypto.github.io/freetoolbay/"},{"@type":"ListItem","position":2,"name":"AI API Token Cost Calculator 2026","item":"https://ddaa2244-crypto.github.io/freetoolbay/ai-api-token-cost-calculator/"}]}</script>
+<style>
+:root{--bg:#f2f4f7;--surface:#fff;--line:#dce1e8;--line-soft:#eaeef2;--text:#18202b;--muted:#586473;--faint:#7a8492;--brand:#184b84;--brand-dark:#123a68;--brand-soft:#eaf1f9;--ok:#0c6b4f;--ok-soft:#e7f3ee;--warn:#8a5100;--warn-soft:#fcf1e1;--bad:#a52c22;--bad-soft:#faeceb;--radius:14px;--shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","FreeSans","Noto Sans",sans-serif;font-size:16px;line-height:1.6;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9cc2ee;outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap-narrow{max-width:780px;margin:0 auto;padding:0 18px}
+.site-head{background:var(--surface);border-bottom:1px solid var(--line)}
+.site-head .in{max-width:960px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--text);white-space:nowrap;flex:0 0 auto;min-height:44px}
+.brand:hover{text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.site-nav{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;font-size:14px;font-weight:600;color:var(--muted);border-radius:8px}
+.site-nav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.tool-head{padding:24px 0 4px}
+.crumbs{font-size:13px;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.crumbs a{color:var(--muted);font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.crumbs span{color:var(--faint);padding:0 2px}
+.tool-head h1{margin-top:4px;font-size:clamp(25px,4.6vw,33px);line-height:1.27;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.tool-head .lead{margin-top:8px;color:var(--muted);font-size:15.5px;max-width:720px}
+.tool-head .basis-line{margin-top:10px;font-size:13px;color:var(--faint)}
+
+.howto{margin-top:16px;background:var(--surface);border:1px solid #bcd3ea;border-left:5px solid var(--brand);border-radius:var(--radius);padding:16px 18px 14px;box-shadow:var(--shadow)}
+.howto-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.howto-title{font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-dark)}
+.howto-flow{font-size:12.5px;font-weight:800;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.howto-lead{margin-top:8px;font-size:15px;font-weight:700;line-height:1.5;color:var(--text)}
+.howto-lead b{color:var(--brand-dark)}
+.howto ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:howto}
+.howto li{position:relative;padding-left:36px;font-size:14.5px;line-height:1.55;color:#2b3644}
+.howto li::before{content:counter(howto);counter-increment:howto;position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.howto li b{color:var(--text)}
+.howto-foot{margin-top:14px;padding-top:12px;border-top:1px dashed #cfdceb;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.howto-foot .hint{font-size:13px;color:var(--muted)}
+
+.panel{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.panel h2{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.panel + .panel{margin-top:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>label,.field>.label{font-size:13.5px;font-weight:700;color:#374151}
+.field .hint{font-size:12.5px;color:var(--faint);line-height:1.45}
+.input,.select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+.input:focus,.select:focus{border-color:var(--brand)}
+.input-wrap{position:relative}
+.input-wrap .unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint);pointer-events:none}
+.input-wrap .input{padding-right:44px}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field-row+.field-row,.field+.field,.field-row+.field,.field+.field-row{margin-top:12px}
+.field-row.tight{margin-top:0}
+
+.seg{display:inline-flex;background:#edf0f4;border-radius:10px;padding:3px;gap:2px;width:100%}
+.seg button{flex:1 1 0;min-height:44px;border:0;background:transparent;border-radius:8px;font-size:14px;font-weight:700;color:var(--muted);padding:0 8px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-dark);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;font-weight:600;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--brand);flex:0 0 auto}
+
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--brand-dark);text-decoration:none}
+.btn.secondary{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn.secondary:hover{background:var(--brand-soft)}
+.btn.small{min-height:44px;padding:0 12px;font-size:13.5px}
+.btn.add{width:100%;margin-top:10px;border-style:dashed;background:#f7fafd;color:var(--brand-dark);border-color:#b9c7d8}
+.btn.add:hover{background:var(--brand-soft)}
+.btn.rm{background:#fff;color:var(--bad);border-color:#e6c4c1;font-size:13px;padding:0 12px}
+.btn.rm:hover{background:var(--bad-soft)}
+.link-btn{background:none;border:0;padding:0;color:var(--brand);text-decoration:underline;min-height:44px;font-size:14px}
+
+.result-hero{margin-top:16px;background:#13273f;color:#fff;border-radius:var(--radius);padding:20px 18px}
+.result-hero .k{font-size:13.5px;color:rgba(255,255,255,.78);font-weight:600}
+.result-hero .fig{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;margin-top:2px}
+.result-hero .fig b{font-size:clamp(32px,8vw,42px);line-height:1.15;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.result-hero .fig .u{font-size:20px;font-weight:700;color:rgba(255,255,255,.8)}
+.result-hero .sub{margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.8)}
+.result-hero .sub b{color:#fff}
+.result-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.result-tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.result-tiles>div{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 11px;min-width:0}
+.result-tiles span{display:block;font-size:12px;color:rgba(255,255,255,.78)}
+.result-tiles b{display:block;margin-top:2px;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:#f7f9fb;border:1px solid var(--line-soft);border-radius:12px;padding:12px;min-width:0}
+.tile span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.tile b{display:block;margin-top:2px;font-size:clamp(18px,4.4vw,22px);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile.hl{background:var(--brand-soft);border-color:#c9dcf0}
+.tile.hl b{color:var(--brand-dark)}
+
+table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tbl th,table.tbl td{padding:10px 2px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+table.tbl th{font-size:12.5px;color:var(--faint);font-weight:700;white-space:nowrap}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td .sm{display:block;font-size:12px;color:var(--faint);line-height:1.4;white-space:normal}
+table.tbl tr.total td{font-weight:800;border-top:2px solid var(--line)}
+table.tbl tr.hl td{background:#f5f9fd}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tbl-scroll table.tbl{min-width:520px}
+.tbl-scroll.narrow table.tbl{min-width:0}
+.tbl-scroll.narrow table.tbl th{white-space:normal}
+
+.note{margin-top:14px;background:#f7f9fb;border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--text)}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li+li{margin-top:3px}
+.note.warn{background:var(--warn-soft);border-color:#f0dcbe;color:#6b4a16}
+.note.ok{background:var(--ok-soft);border-color:#c6dfd2;color:#174b3d}
+.note a,.faq .a a,.site-foot a{color:var(--brand)}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;background:var(--brand-soft);color:var(--brand-dark);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.gray{background:#eef0f3;color:var(--muted)}
+
+.faq{margin-top:14px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.faq details+details{margin-top:8px}
+.faq summary{min-height:50px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";display:inline-flex;width:22px;height:22px;flex:0 0 auto;align-items:center;justify-content:center;border-radius:6px;background:var(--brand-soft);color:var(--brand-dark);font-size:12px;font-weight:800}
+.faq details[open] summary{border-bottom:1px solid var(--line-soft)}
+.faq .a{padding:12px 0 16px;font-size:14.5px;color:var(--muted);line-height:1.7}
+.faq .a b{color:var(--text)}
+
+.other-tools{margin-top:30px}
+.other-tools h2{font-size:17px;font-weight:800;margin-bottom:10px}
+.other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.other-grid a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;min-height:44px}
+.other-grid a:hover{border-color:#b9d1ea;background:#fbfdff}
+.other-grid b{display:block;font-size:14.5px;color:var(--text)}
+.other-grid span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+.site-foot{margin-top:36px;padding:22px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;line-height:1.7}
+.site-foot .in{max-width:960px;margin:0 auto;padding:0 18px}
+.site-foot a{color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px 14px;margin-bottom:8px;font-size:13px;font-weight:600}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px}
+
+.bar-row{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) minmax(70px,auto);align-items:center;gap:10px;margin-top:10px}
+.bar-row .nm{font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.bar-row .val{font-size:13.5px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-thick{height:16px;border-radius:999px;background:#e8ecf1;overflow:hidden}
+.bar-thick i{display:block;height:100%;border-radius:999px;background:var(--brand)}
+.bar-thick i.best{background:var(--ok)}
+.bar-thick i.worst{background:#c0473c}
+.rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);font-size:12.5px;font-weight:800;margin-right:6px;flex:0 0 auto}
+.rank-badge.first{background:var(--ok);color:#fff}
+
+.tool-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr) minmax(0,1.25fr) minmax(0,.62fr) minmax(0,.62fr) auto;gap:8px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tool-row+.tool-row{margin-top:8px}
+.tool-row .field>label{font-size:12px;font-weight:700;color:#4b5563}
+.tool-row .input,.tool-row .select{min-height:46px;padding:8px 9px;font-size:15px;border-radius:9px}
+.tool-row .rm{min-height:46px;padding:0 11px}
+.stack-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.stack-head h2{margin-bottom:0}
+.stack-head .hint{font-size:12.5px;color:var(--faint)}
+.step-arrow{color:var(--faint);font-weight:700;padding:0 2px}
+.check-inline{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:#374151;cursor:pointer}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+@media (max-width:700px){
+  .field-row,.field-row.three{grid-template-columns:1fr 1fr}
+  .field-row.three>:first-child{grid-column:1/-1}
+  .result-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .result-tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .result-tiles b{font-size:13.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+  .tiles3{gap:8px}
+  .tile{padding:10px}
+  .site-nav a{padding:0 7px;font-size:13px}
+  .panel{padding:15px}
+  .howto{padding:14px 14px 12px}
+  .howto-lead{font-size:15px}
+  .howto li{font-size:14px}
+  .howto-foot .btn{width:100%}
+  .tool-row{grid-template-columns:1fr 1fr;gap:8px}
+  .tool-row .field.name{grid-column:1/-1}
+  .tool-row .rm{grid-column:1/-1;width:100%}
+  .bar-row{grid-template-columns:minmax(84px,120px) minmax(0,1fr) minmax(64px,auto);gap:8px}
+}
+@media (max-width:620px){
+  .site-nav a.opt{display:none}
+  .brand{font-size:17px}
+}
+@media (max-width:560px){
+  .tbl-scroll.responsive table.tbl{min-width:0}
+  .tbl-scroll.responsive thead{display:none}
+  .tbl-scroll.responsive table.tbl,.tbl-scroll.responsive tbody,.tbl-scroll.responsive tr,.tbl-scroll.responsive td{display:block;width:100%}
+  .tbl-scroll.responsive tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .tbl-scroll.responsive tr:last-child{margin-bottom:0}
+  .tbl-scroll.responsive td{border:0;padding:3px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:right;white-space:normal}
+  .tbl-scroll.responsive td:first-child{display:block;text-align:left;padding:0 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line-soft)}
+  .tbl-scroll.responsive td[data-label]::before{content:attr(data-label);font-size:12px;color:var(--muted);font-weight:700;text-align:left;flex:0 0 auto}
+  .tbl-scroll.responsive td.num{white-space:normal}
+  .tbl-scroll.responsive tr.total{border-color:#bcd3ea;background:#f5f9fd}
+  .tbl-scroll.responsive tr.total td{border:0}
+  .tbl-scroll.responsive tr.hl{background:#f5f9fd}
+}
+@media (max-width:480px){
+  .tool-head{padding-top:12px}
+  .tool-head h1{font-size:22px;line-height:1.22}
+  .tool-head .lead{font-size:14.5px;line-height:1.5;margin-top:6px}
+  .tool-head .basis-line{font-size:12px;margin-top:6px}
+  .howto{margin-top:12px;padding:12px 12px 10px}
+  .howto-lead{font-size:14px;margin-top:6px}
+  .howto ol{margin-top:8px;gap:6px}
+  .howto li{font-size:13.5px;padding-left:31px;line-height:1.45}
+  .howto li::before{width:23px;height:23px;font-size:12px;top:1px}
+  .howto-foot{margin-top:10px;padding-top:10px}
+  .howto-foot .btn{min-height:44px}
+  .result-tiles{grid-template-columns:1fr}
+  .result-tiles>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .result-tiles span{display:inline;white-space:normal}
+  .result-tiles b{display:inline;font-size:16px;white-space:nowrap;overflow:visible;text-overflow:clip}
+  .tiles3{grid-template-columns:1fr}
+  .field-row,.field-row.three{grid-template-columns:1fr}
+  .field-row.three>:first-child{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">F</span>FreeToolBay</a>
+    <nav class="site-nav" aria-label="Free tools">
+      <a href="../">All tools</a>
+      <a href="../etsy-fee-calculator/" class="opt">Etsy fees</a>
+      <a href="../stripe-fee-calculator/" class="opt">Stripe fees</a>
+      <a href="../marketplace-payout-comparison-calculator/" class="opt">Payouts</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-narrow">
+  <div class="tool-head">
+    <p class="crumbs"><a href="../">FreeToolBay</a><span>/</span>Developer &amp; AI</p>
+    <h1>AI API Token Cost Calculator — Cost per Request and per Month Across Major LLMs</h1>
+    <p class="lead">Enter requests per month and average input and output tokens, turn on prompt caching if you use it, and compare 15 models from OpenAI, Anthropic and Google at December 2026 list prices.</p>
+    <p class="basis-line">LLM list prices checked 2026-12-23 · USD per 1M tokens, standard tier · inputs stay in your browser</p>
+  </div>
+
+  <section class="howto" aria-labelledby="howtoTitle">
+    <div class="howto-top">
+      <h2 class="howto-title" id="howtoTitle">How to use</h2>
+      <span class="howto-flow" aria-hidden="true">1 → 2 → 3</span>
+    </div>
+    <p class="howto-lead">One question: <b>what will my AI API bill be — and which model is cheapest for my tokens?</b></p>
+    <ol>
+        <li>Pick a <b>model</b> (or Custom to enter your own rates) and enter <b>requests per month</b> plus <b>input and output tokens</b> per request.</li>
+        <li>If you use <b>prompt caching</b>, tick the box and set the <b>cached input share</b>.</li>
+        <li>Read <b>cost per request, per month and per year</b> — and compare all models in the table.</li>
+    </ol>
+    <div class="howto-foot">
+      <button type="button" class="btn" id="exampleBtn">Try an example</button>
+      <span class="hint" id="exampleMsg">Fills 50,000 GPT-6.2 Sol requests with 60% cached input.</span>
+    </div>
+  </section>
+
+
+  <section class="panel" aria-label="Token usage inputs">
+    <h2>Your API usage</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="modelSel">Model</label>
+        <select class="select" id="modelSel">
+          <optgroup label="OpenAI">
+            <option value="gpt-6.3-astra">GPT-6.3 Astra — $8.00 / $40.00</option>
+            <option value="gpt-6.2-sol">GPT-6.2 Sol — $2.00 / $10.00</option>
+            <option value="gpt-6.1-terra">GPT-6.1 Terra — $1.00 / $5.00</option>
+            <option value="gpt-6-luna">GPT-6 Luna — $0.10 / $0.50</option>
+            <option value="gpt-5.6-sol">GPT-5.6 Sol — $5.00 / $30.00</option>
+            <option value="gpt-5.4-mini">GPT-5.4 mini — $0.75 / $4.50</option>
+          </optgroup>
+          <optgroup label="Anthropic">
+            <option value="claude-fable-5.2">Claude Fable 5.2 — $8.00 / $40.00</option>
+            <option value="claude-opus-5.5">Claude Opus 5.5 — $4.00 / $20.00</option>
+            <option value="claude-sonnet-5.5" selected>Claude Sonnet 5.5 — $2.00 / $10.00</option>
+            <option value="claude-haiku-5.5">Claude Haiku 5.5 — $0.10 / $0.50</option>
+          </optgroup>
+          <optgroup label="Google">
+            <option value="gemini-4-carbon">Gemini 4 Carbon — $4.00 / $20.00</option>
+            <option value="gemini-4-neon">Gemini 4 Neon — $3.00 / $15.00</option>
+            <option value="gemini-4-hydrogen">Gemini 4 Hydrogen — $1.50 / $7.50</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash — $0.75 / $3.75</option>
+            <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite — $0.25 / $1.50</option>
+          </optgroup>
+          <optgroup label="Your own rates">
+            <option value="custom">Custom model — enter rates below</option>
+          </optgroup>
+        </select>
+        <span class="hint">Prices shown are input / output per million tokens (standard tier, list price).</span>
+      </div>
+      <div class="field">
+        <label for="requests">Requests per month</label>
+        <div class="input-wrap"><input class="input" id="requests" type="text" inputmode="numeric" autocomplete="off" value="50000"><span class="unit">req</span></div>
+        <span class="hint">Total API calls in a month, including retries if you want a buffer.</span>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="inTok">Input tokens per request</label>
+        <div class="input-wrap"><input class="input" id="inTok" type="text" inputmode="numeric" autocomplete="off" value="2000"><span class="unit">tokens</span></div>
+        <span class="hint">System prompt, chat history, retrieved context and the user message.</span>
+      </div>
+      <div class="field">
+        <label for="outTok">Output tokens per request</label>
+        <div class="input-wrap"><input class="input" id="outTok" type="text" inputmode="numeric" autocomplete="off" value="500"><span class="unit">tokens</span></div>
+        <span class="hint">The model's reply, including reasoning tokens where they are billed as output.</span>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="cacheShare">Cached input share %</label>
+        <div class="input-wrap"><input class="input" id="cacheShare" type="text" inputmode="decimal" autocomplete="off" value="60"><span class="unit">%</span></div>
+        <span class="hint">Share of input tokens read from the prompt cache instead of being processed fresh.</span>
+      </div>
+      <div class="field">
+        <span class="label">Prompt caching</span>
+        <label class="check"><input type="checkbox" id="cacheOn"><span>Apply the cached-input rate to the share above</span></label>
+        <span class="hint">Leave off to compare standard list prices without caching.</span>
+      </div>
+    </div>
+    <div class="field-row three" style="margin-top:12px">
+      <div class="field">
+        <label for="custIn">Custom input $ / 1M</label>
+        <input class="input" id="custIn" type="text" inputmode="decimal" autocomplete="off" value="" placeholder="e.g. 1.50">
+      </div>
+      <div class="field">
+        <label for="custCached">Custom cached $ / 1M</label>
+        <input class="input" id="custCached" type="text" inputmode="decimal" autocomplete="off" value="" placeholder="e.g. 0.15">
+      </div>
+      <div class="field">
+        <label for="custOut">Custom output $ / 1M</label>
+        <input class="input" id="custOut" type="text" inputmode="decimal" autocomplete="off" value="" placeholder="e.g. 6.00">
+      </div>
+    </div>
+    <p class="hint" style="margin-top:8px;font-size:12.5px;color:var(--faint)">Custom rates are used only when Model is set to Custom model. If you leave cached price blank, the input price is used.</p>
+    <div class="btn-row">
+      <button type="button" class="btn secondary small" id="copyBtn">Copy summary</button>
+      <button type="button" class="btn secondary small" id="resetBtn">Reset</button>
+      <span class="hint" id="copyMsg" style="align-self:center;font-size:13px;color:var(--ok);font-weight:700" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Cost results">
+    <h2>Your estimated API cost</h2>
+    <div class="result-hero" aria-live="polite">
+      <div class="k" id="heroK">Estimated monthly cost — Claude Sonnet 5.5</div>
+      <div class="fig"><b id="heroVal">$0.00</b></div>
+      <div class="sub" id="heroSub"></div>
+      <div class="result-tiles four">
+        <div><span>Cost per request</span><b id="tPerReq">$0.0000</b></div>
+        <div><span>Annual cost</span><b id="tAnnual">$0.00</b></div>
+        <div><span>Cache saving / month</span><b id="tCacheSave">$0.00</b></div>
+        <div><span id="cheapLabel">Cheapest model / month</span><b id="tCheapest">$0.00</b></div>
+      </div>
+    </div>
+    <div class="tbl-scroll narrow" style="margin-top:14px">
+      <table class="tbl">
+        <thead><tr><th>Cost line (selected model)</th><th class="num">Per request</th><th class="num">Per month</th></tr></thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Model comparison">
+    <h2>All models at your token usage</h2>
+    <div class="tbl-scroll responsive">
+      <table class="tbl">
+        <thead><tr><th>Model</th><th class="num">Input / 1M</th><th class="num">Cached / 1M</th><th class="num">Output / 1M</th><th class="num">Per request</th><th class="num">Monthly</th><th class="num">vs selected</th></tr></thead>
+        <tbody id="compareBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:10px;font-size:12.5px;color:var(--faint)">Sorted from cheapest to most expensive for your usage. All rows use the same requests, token counts and caching setting. USD per million tokens, standard tier, list prices checked 2026-12-23.</p>
+  </section>
+
+
+  <section class="panel" aria-label="Assumptions and sources">
+    <h2>Assumptions, sources and disclaimer</h2>
+    
+    <div class="note">
+      <b>Formulas and assumptions (list prices checked 2026-12-23)</b>
+      <ul>
+        <li><b>Cost per request</b> = uncached input tokens × input price ÷ 1,000,000 + cached input tokens × cached-input price ÷ 1,000,000 + output tokens × output price ÷ 1,000,000. <b>Monthly cost</b> = cost per request × requests per month; annual = 12 × monthly.</li>
+        <li><b>Prompt caching:</b> the calculator applies the cached-input rate to the share you enter. It does not model cache-write premiums (for example 1.25× input for a 5-minute Anthropic cache write, or 2× for 1 hour; OpenAI charges a separate 30-minute or 12-hour cache write rate on some models) or cache storage fees. If you mostly write cache rather than read it, your bill will be a little higher.</li>
+        <li><b>Standard tier only:</b> batch API discounts (often 50% off), priority or fast tiers, long-context premiums above 200K–272K input tokens, reasoning-token rules and volume or negotiated rates are not included. Thinking and reasoning tokens are usually billed at the output rate, so include them in output tokens.</li>
+        <li><b>Model tiers and date-sensitive prices:</b> Gemini 3.8 Flash is at an introductory $0.75 / $3.75 through 2026-12-31 and is listed to double on 2027-01-01. Claude Haiku 5.5 has a higher rate for prompts over 100K tokens — the figure here is the up-to-100K rate. Confirm the current price on the provider's page before committing.</li>
+        <li><b>Rounding:</b> per-request costs are shown to four decimal places and monthly costs to the cent.</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <b>Sources checked on 2026-12-23</b>
+      <ul>
+        <li><a href="https://developers.openai.com/api/docs/pricing" rel="noopener" target="_blank">OpenAI API — Pricing</a> — GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna, GPT-5.6 Sol, GPT-5.4 mini list prices.</li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/pricing" rel="noopener" target="_blank">Anthropic — Claude pricing</a> — Claude Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 input, cached-input and output prices.</li>
+<li><a href="https://ai.google.dev/gemini-api/docs/pricing" rel="noopener" target="_blank">Google — Gemini Developer API pricing</a> — Gemini 4 Carbon, Neon, Hydrogen, Gemini 3.8 Flash and Gemini 3.1 Flash-Lite list prices.</li>
+<li><a href="https://cloud.google.com/vertex-ai/generative-ai/pricing" rel="noopener" target="_blank">Google Cloud — Vertex AI generative AI pricing</a> — cross-check of Gemini paid-tier list prices and prompted caching rates.</li>
+      </ul>
+      <p style="margin-top:8px">Rates and list prices change without notice. Confirm current figures with the provider before you rely on a result. This page is an independent calculator and is not affiliated with or endorsed by any marketplace, API provider, podcast network or payment processor named.</p>
+    </div>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <div class="section-head" style="margin-top:26px;margin-bottom:4px"><h2 style="font-size:20px;font-weight:800">Frequently asked questions</h2></div>
+    <div class="faq">
+    <details><summary>How do you calculate the cost of an AI API request?</summary><div class="a">Multiply the input tokens by the model's input price per million tokens and divide by 1,000,000; do the same for output tokens at the output price; then add the two. If part of the input is read from the prompt cache, price that share at the cached-input rate. Multiply the result by your monthly request count for the monthly bill.</div></details>
+    <details><summary>What is prompt caching and how much does it save?</summary><div class="a">Prompt caching stores a repeated prompt prefix (for example a long system prompt or reference document) so later requests can read it at a much lower cached-input price. On December 2026 list prices cached input is typically 10% of the standard input price (OpenAI and Google) and as low as 2.5–5% on some Anthropic flagships. Writing to the cache can cost a premium, so the saving is largest when many requests read the same cached prefix.</div></details>
+    <details><summary>Which LLM is cheapest per request in December 2026?</summary><div class="a">At list prices the budget tier is led by GPT-6 Luna ($0.10 input / $0.50 output per million tokens), Claude Haiku 5.5 ($0.10 / $0.50) and Gemini 3.1 Flash-Lite ($0.25 / $1.50), with Gemini 3.8 Flash at an introductory $0.75 / $3.75 through 2026-12-31. The comparison table recalculates the monthly cost for your exact input and output token mix.</div></details>
+    <details><summary>Do these prices include batch, thinking tokens or long context?</summary><div class="a">No. The calculator uses standard on-demand list prices for short prompts. Batch APIs are often about 50% cheaper, priority or fast tiers cost more, prompts above a model's long-context threshold (200K–272K tokens) are billed at higher rates, and reasoning or thinking tokens are usually charged at the output rate — include them in your output token count.</div></details>
+    <details><summary>Why is my provider invoice different from this estimate?</summary><div class="a">Typical differences come from cache writes and cache storage, retries and failed calls, minimum charges and taxes, volume or enterprise discounts, tool-call fees (search, code execution), audio or image tokens priced differently from text, and price changes after 2026-12-23. Use the estimate as a planning number and confirm on the provider's pricing page.</div></details>
+    <details><summary>Is my prompt or token data sent anywhere?</summary><div class="a">No. The calculator only does arithmetic on the token counts and prices you type — nothing is uploaded, logged or sent to any API provider. The page runs entirely in your browser.</div></details>
+    </div>
+  </section>
+
+  <section class="other-tools" aria-label="More free tools">
+    <h2>More free tools on FreeToolBay</h2>
+    <div class="other-grid">
+      <a href="../saas-stack-cost-calculator/"><b>SaaS Stack Cost Calculator</b><span>Monthly and annual software spend</span></a>
+      <a href="../break-even-roas-calculator/"><b>Break-Even ROAS Calculator</b><span>Max CPA and target ROAS</span></a>
+      <a href="../csv-to-json-converter/"><b>CSV to JSON Converter</b><span>Convert CSV in your browser</span></a>
+      <a href="../text-diff-checker/"><b>Text Diff Checker</b><span>Compare two versions of text</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div class="foot-links"><a href="../">All tools</a><a href="../etsy-fee-calculator/">Etsy Fee Calculator</a><a href="../stripe-fee-calculator/">Stripe Fee Calculator</a><a href="../youtube-sponsorship-rate-calculator/">YouTube Sponsorship Rate Calculator</a></div>
+    <p>FreeToolBay — free calculators that run in your browser. List prices are USD per million tokens, standard tier, checked 2026-12-23 and can change at any time; confirm on each provider's pricing page. Independent tool, not affiliated with any provider named.</p>
+    <p style="margin-top:6px">Numbers are estimates for planning only and are not financial, tax, legal or accounting advice. Basis date: 2026-12-23. Nothing you type leaves this page.</p>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function toNum(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(/[$,\s%]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function money(n, d) {
+    var digits = d == null ? 2 : d;
+    var f = Math.pow(10, digits);
+    var n2 = Math.round((n + Number.EPSILON) * f) / f;
+    if (n2 === 0) n2 = 0;
+    var v = Math.abs(n2).toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    return (n2 < 0 ? '-$' : '$') + v;
+  }
+  function moneySmart(n) {
+    if (n === 0) return '$0.00';
+    if (Math.abs(n) < 0.01) return '<$0.01';
+    return money(n, 2);
+  }
+
+  var MODELS = [
+    { id: 'gpt-6.3-astra', name: 'GPT-6.3 Astra', provider: 'OpenAI', in: 8.00, cached: 0.40, out: 40.00 },
+    { id: 'gpt-6.2-sol', name: 'GPT-6.2 Sol', provider: 'OpenAI', in: 2.00, cached: 0.10, out: 10.00 },
+    { id: 'gpt-6.1-terra', name: 'GPT-6.1 Terra', provider: 'OpenAI', in: 1.00, cached: 0.05, out: 5.00 },
+    { id: 'gpt-6-luna', name: 'GPT-6 Luna', provider: 'OpenAI', in: 0.10, cached: 0.01, out: 0.50 },
+    { id: 'gpt-5.6-sol', name: 'GPT-5.6 Sol', provider: 'OpenAI', in: 5.00, cached: 0.50, out: 30.00 },
+    { id: 'gpt-5.4-mini', name: 'GPT-5.4 mini', provider: 'OpenAI', in: 0.75, cached: 0.07, out: 4.50 },
+    { id: 'claude-fable-5.2', name: 'Claude Fable 5.2', provider: 'Anthropic', in: 8.00, cached: 0.20, out: 40.00 },
+    { id: 'claude-opus-5.5', name: 'Claude Opus 5.5', provider: 'Anthropic', in: 4.00, cached: 0.20, out: 20.00 },
+    { id: 'claude-sonnet-5.5', name: 'Claude Sonnet 5.5', provider: 'Anthropic', in: 2.00, cached: 0.10, out: 10.00 },
+    { id: 'claude-haiku-5.5', name: 'Claude Haiku 5.5', provider: 'Anthropic', in: 0.10, cached: 0.01, out: 0.50 },
+    { id: 'gemini-4-carbon', name: 'Gemini 4 Carbon', provider: 'Google', in: 4.00, cached: 0.20, out: 20.00 },
+    { id: 'gemini-4-neon', name: 'Gemini 4 Neon', provider: 'Google', in: 3.00, cached: 0.15, out: 15.00 },
+    { id: 'gemini-4-hydrogen', name: 'Gemini 4 Hydrogen', provider: 'Google', in: 1.50, cached: 0.075, out: 7.50 },
+    { id: 'gemini-3.8-flash', name: 'Gemini 3.8 Flash', provider: 'Google', in: 0.75, cached: 0.075, out: 3.75 },
+    { id: 'gemini-3.1-flash-lite', name: 'Gemini 3.1 Flash-Lite', provider: 'Google', in: 0.25, cached: 0.03, out: 1.50 }
+  ];
+
+  function getCustom() {
+    var ci = Math.max(0, toNum($('custIn').value));
+    var cc = $('custCached').value === '' ? ci : Math.max(0, toNum($('custCached').value));
+    var co = Math.max(0, toNum($('custOut').value));
+    return { id: 'custom', name: 'Custom model', provider: 'Custom', in: ci, cached: cc, out: co };
+  }
+  function allModels(selectedId) {
+    var list = MODELS.slice();
+    if (selectedId === 'custom' || $('custIn').value !== '' || $('custOut').value !== '') list.push(getCustom());
+    return list;
+  }
+
+  function costFor(m, req, inTok, outTok, cacheOn, share) {
+    var c = cacheOn ? Math.min(1, Math.max(0, share)) : 0;
+    var uncachedCost = inTok * (1 - c) * m.in / 1e6;
+    var cachedCost = inTok * c * m.cached / 1e6;
+    var outCost = outTok * m.out / 1e6;
+    var per = uncachedCost + cachedCost + outCost;
+    var noCachePer = inTok * m.in / 1e6 + outTok * m.out / 1e6;
+    return { per: per, monthly: per * req, annual: per * req * 12, uncachedCost: uncachedCost, cachedCost: cachedCost, outCost: outCost, noCacheMonthly: noCachePer * req };
+  }
+
+  function compute() {
+    var sel = $('modelSel').value;
+    var req = Math.max(0, toNum($('requests').value));
+    var inTok = Math.max(0, toNum($('inTok').value));
+    var outTok = Math.max(0, toNum($('outTok').value));
+    var cacheOn = $('cacheOn').checked;
+    var share = Math.min(100, Math.max(0, toNum($('cacheShare').value))) / 100;
+    var models = allModels(sel);
+    var rows = models.map(function (m) {
+      var c = costFor(m, req, inTok, outTok, cacheOn, share);
+      return { m: m, c: c };
+    });
+    var selRow = null;
+    rows.forEach(function (r) { if (r.m.id === sel) selRow = r; });
+    if (!selRow) selRow = { m: getCustom(), c: costFor(getCustom(), req, inTok, outTok, cacheOn, share) };
+    var sorted = rows.slice().sort(function (a, b) { return a.c.monthly - b.c.monthly; });
+    return { sel: selRow, rows: rows, sorted: sorted, req: req, inTok: inTok, outTok: outTok, cacheOn: cacheOn, share: share };
+  }
+
+  var last = null;
+  function render() {
+    var x = compute();
+    last = x;
+    var s = x.sel, c = s.c;
+    $('heroK').textContent = 'Estimated monthly cost — ' + s.m.name + (s.m.id === 'custom' ? ' (your rates)' : '');
+    $('heroVal').textContent = moneySmart(c.monthly);
+    var cacheNote = x.cacheOn && x.share > 0 ? ' · <b>' + Math.round(x.share * 100) + '%</b> of input tokens cached' : ' · no caching';
+    var cheapest = x.sorted[0];
+    $('heroSub').innerHTML = '≈ <b>' + money(c.per, 4) + '</b> per request × <b>' + Math.round(x.req).toLocaleString('en-US') + '</b> requests a month · <b>' + money(c.annual, 2) + '</b> a year · ' + Math.round(x.inTok).toLocaleString('en-US') + ' input + ' + Math.round(x.outTok).toLocaleString('en-US') + ' output tokens' + cacheNote + ' · Cheapest: <b>' + cheapest.m.name + '</b> at <b>' + moneySmart(cheapest.c.monthly) + '</b>/mo.';
+
+    $('tPerReq').textContent = money(c.per, 4);
+    $('tAnnual').textContent = moneySmart(c.annual);
+    $('tCacheSave').textContent = moneySmart(c.noCacheMonthly - c.monthly);
+    $('tCheapest').textContent = moneySmart(cheapest.c.monthly);
+
+    var bd = '';
+    bd += '<tr><td>Input tokens, not cached <span class="sm">' + Math.round(x.inTok * (x.cacheOn ? (1 - x.share) : 1)).toLocaleString('en-US') + ' tokens × ' + money(s.m.in, 2) + ' / 1M</span></td><td class="num">' + money(c.uncachedCost, 4) + '</td><td class="num">' + money(c.uncachedCost * x.req, 2) + '</td></tr>';
+    bd += '<tr><td>Input tokens, cached <span class="sm">' + Math.round(x.inTok * (x.cacheOn ? x.share : 0)).toLocaleString('en-US') + ' tokens × ' + money(s.m.cached, 2) + ' / 1M</span></td><td class="num">' + money(c.cachedCost, 4) + '</td><td class="num">' + money(c.cachedCost * x.req, 2) + '</td></tr>';
+    bd += '<tr><td>Output tokens <span class="sm">' + Math.round(x.outTok).toLocaleString('en-US') + ' tokens × ' + money(s.m.out, 2) + ' / 1M</span></td><td class="num">' + money(c.outCost, 4) + '</td><td class="num">' + money(c.outCost * x.req, 2) + '</td></tr>';
+    bd += '<tr class="total"><td>Total</td><td class="num">' + money(c.per, 4) + '</td><td class="num">' + money(c.monthly, 2) + '</td></tr>';
+    $('breakdownBody').innerHTML = bd;
+
+    var body = '';
+    x.sorted.forEach(function (r) {
+      var isSel = r.m.id === x.sel.m.id;
+      var vs = isSel ? '—' : (x.sel.c.monthly > 0 ? ((r.c.monthly / x.sel.c.monthly - 1) * 100) : 0);
+      var vsTxt = isSel ? '—' : (vs <= -0.5 ? '<span class="badge ok">' + vs.toFixed(0) + '%</span>' : (vs >= 0.5 ? '<span class="badge gray">+' + vs.toFixed(0) + '%</span>' : 'same'));
+      body += '<tr' + (isSel ? ' class="hl"' : '') + '>' +
+        '<td><b>' + r.m.name + '</b><span class="sm">' + r.m.provider + (r === x.sorted[0] && x.sorted.length > 1 ? ' · cheapest' : '') + (isSel ? ' · selected' : '') + '</span></td>' +
+        '<td class="num" data-label="Input / 1M">' + money(r.m.in, 2) + '</td>' +
+        '<td class="num" data-label="Cached / 1M">' + money(r.m.cached, 3).replace(/0$/, '') + '</td>' +
+        '<td class="num" data-label="Output / 1M">' + money(r.m.out, 2) + '</td>' +
+        '<td class="num" data-label="Per request">' + money(r.c.per, 4) + '</td>' +
+        '<td class="num" data-label="Monthly"><b>' + moneySmart(r.c.monthly) + '</b></td>' +
+        '<td class="num" data-label="vs selected">' + vsTxt + '</td></tr>';
+    });
+    $('compareBody').innerHTML = body;
+  }
+
+  function summaryText() {
+    if (!last) return '';
+    var x = last, s = x.sel, c = s.c;
+    return ['AI API token cost estimate (FreeToolBay, list prices checked 2026-12-23)',
+      'Model: ' + s.m.name + ' · ' + Math.round(x.req).toLocaleString('en-US') + ' requests/mo · ' + Math.round(x.inTok) + ' input + ' + Math.round(x.outTok) + ' output tokens/request' + (x.cacheOn ? ' · ' + Math.round(x.share * 100) + '% cached input' : ' · no caching'),
+      'Cost per request: ' + money(c.per, 4),
+      'Monthly: ' + money(c.monthly, 2) + ' · Annual: ' + money(c.annual, 2),
+      'Cheapest at this usage: ' + x.sorted[0].m.name + ' at ' + money(x.sorted[0].c.monthly, 2) + '/mo'
+    ].join('\n');
+  }
+
+  function copyText(txt, msgEl) {
+    var done = function () { msgEl.textContent = 'Copied to clipboard.'; setTimeout(function () { msgEl.textContent = ''; }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
+    } else { fallbackCopy(txt, done); }
+  }
+  function fallbackCopy(txt, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); done();
+    } catch (e) { /* ignore */ }
+  }
+
+  var DEFAULTS = { modelSel: 'claude-sonnet-5.5', requests: '50000', inTok: '2000', outTok: '500', cacheShare: '60', cacheOn: false, custIn: '', custCached: '', custOut: '' };
+  function applyValues(v) {
+    Object.keys(v).forEach(function (k) { if (k === 'cacheOn') $(k).checked = v[k]; else $(k).value = v[k]; });
+  }
+  function applyExample() {
+    applyValues({ modelSel: 'gpt-6.2-sol', requests: '50000', inTok: '2000', outTok: '500', cacheShare: '60', cacheOn: true, custIn: '', custCached: '', custOut: '' });
+    $('exampleMsg').textContent = 'Example loaded: 50,000 GPT-6.2 Sol requests a month at 2,000 input and 500 output tokens, with 60% of input tokens read from cache.';
+    render();
+  }
+  function reset() {
+    applyValues(DEFAULTS);
+    $('exampleMsg').textContent = 'Fills 50,000 requests a month at 2,000 input and 500 output tokens on Claude Sonnet 5.5, with caching off.';
+    render();
+  }
+
+  ['modelSel', 'requests', 'inTok', 'outTok', 'cacheShare', 'cacheOn', 'custIn', 'custCached', 'custOut'].forEach(function (id) {
+    $(id).addEventListener(id === 'modelSel' || id === 'cacheOn' ? 'change' : 'input', render);
+  });
+  $('exampleBtn').addEventListener('click', applyExample);
+  $('resetBtn').addEventListener('click', reset);
+  $('copyBtn').addEventListener('click', function () { copyText(summaryText(), $('copyMsg')); });
+  render();
+})();
+
+</script>
+</body>
+</html>

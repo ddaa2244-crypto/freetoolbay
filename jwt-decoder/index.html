@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JWT Decoder &amp; Inspector — Decode Header, Payload and Expiry in Your Browser | FreeToolBay</title>
+<meta name="description" content="Free JWT decoder and inspector. Paste a JSON Web Token to decode its header, payload and signature, read exp, iat and nbf times in plain English, and verify HS256/HS384/HS512 signatures locally. Nothing is sent to a server.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/jwt-decoder/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="JWT Decoder &amp; Inspector — Decode Header, Payload and Expiry in Your Browser">
+<meta property="og:description" content="Paste a JWT to decode the header, payload and signature and see expiry times in plain English. 100% local in your browser.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/jwt-decoder/">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "JWT Decoder & Inspector",
+  "url": "https://ddaa2244-crypto.github.io/freetoolbay/jwt-decoder/",
+  "description": "Free browser-based JWT decoder: decode header, payload and signature, read exp/iat/nbf expiry times, and verify HMAC signatures locally.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "dateModified": "2026-12-23",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "featureList": [
+    "Decode JWT header, payload and signature separately",
+    "Plain-English exp, iat and nbf time checks",
+    "Local HS256, HS384 and HS512 signature verification",
+    "100% client-side processing with no upload"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is this JWT decoder safe to use with real tokens?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Decoding and signature verification run entirely in your browser with JavaScript and Web Crypto. The token and any secret you type are never sent to a server or stored. Still treat tokens like passwords and avoid pasting production tokens on shared devices."}},
+    {"@type": "Question", "name": "What do exp, iat and nbf mean in a JWT?", "acceptedAnswer": {"@type": "Answer", "text": "exp is the expiration time: the token should not be accepted after it. nbf is not before: the token should not be accepted before it. iat is issued at: when the token was created. All three are Unix timestamps in seconds, and this tool converts them to readable dates compared with your device clock."}},
+    {"@type": "Question", "name": "Does decoding a JWT verify its signature?", "acceptedAnswer": {"@type": "Answer", "text": "No. Decoding only reveals the header and payload, which are Base64Url encoded, not encrypted. To verify an HS256, HS384 or HS512 signature, enter the shared secret in the signature section and this tool checks it locally. RS, PS and ES signatures need a public key and are not verified here."}},
+    {"@type": "Question", "name": "Is a JWT encrypted?", "acceptedAnswer": {"@type": "Answer", "text": "No. A signed JWT (three dot-separated parts) only encodes its header and payload as Base64Url text, so anyone who has the token can read them. An encrypted JWT uses five parts (JWE) and is a different format that this tool does not decrypt."}},
+    {"@type": "Question", "name": "Which algorithms can this tool verify?", "acceptedAnswer": {"@type": "Answer", "text": "Local signature verification supports HMAC algorithms HS256, HS384 and HS512 with a shared secret. The decoder itself reads the header of any three-part JWT regardless of the algorithm listed."}}
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --ink:#0f172a; --muted:#526075; --border:#dbe3ee;
+  --accent:#0b5fff; --accent-dark:#0846c4; --accent-soft:#eaf1ff;
+  --good:#0f7b3e; --good-bg:#e8f7ee; --bad:#b42318; --bad-bg:#fdecea; --warn:#8a5a00; --warn-bg:#fff4d6;
+  --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Liberation Sans","Noto Sans","Helvetica Neue",Arial,sans-serif}
+img{max-width:100%}
+a{color:var(--accent)}
+button,.btn{font:inherit;cursor:pointer}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+@media(max-width:480px){.wrap{padding:0 14px}}
+.site-header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.2px;color:var(--ink);text-decoration:none;min-height:44px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.header-tag{font-size:12.5px;color:var(--muted);display:none}
+@media(min-width:720px){.header-tag{display:block}}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:10px}
+.nav-link:hover{background:var(--accent-soft)}
+.hero{padding:16px 0 4px}
+@media(max-width:480px){.hero{padding:10px 0 2px}}
+.breadcrumb{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.breadcrumb a{color:var(--muted);text-decoration:none;display:inline-block;padding:8px 0;min-height:44px}
+h1{font-size:clamp(24px,4.4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+.lead{font-size:clamp(15px,2vw,18px);color:var(--muted);margin:0 0 10px;max-width:820px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;padding:0;list-style:none}
+.chip{font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent-dark);padding:5px 9px;border-radius:999px}
+.chip.gray{background:#eef1f6;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:12px 0}
+@media(max-width:480px){.card{padding:13px}}
+.card h2{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+.card h3{font-size:16px;margin:18px 0 8px}
+.howto{border-left:5px solid var(--accent)}
+.howto-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.howto-top h2{margin:0}
+.steps{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0 10px;padding:0;list-style:none;counter-reset:step}
+@media(min-width:760px){.steps{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}}
+.step{position:relative;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:9px 10px 9px 42px;font-size:13.5px;line-height:1.45}
+.step::before{counter-increment:step;content:counter(step) ".";position:absolute;left:7px;top:7px;width:27px;height:27px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-size:13.5px;margin-bottom:1px}
+.step-arrow{display:none;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:20px}
+@media(min-width:760px){.step-arrow{display:flex}}
+.example-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.example-note{font-size:12.5px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:11px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;line-height:1.2}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-secondary{background:#fff;color:var(--accent-dark);border-color:#b9cdff}
+.btn-secondary:hover{background:var(--accent-soft)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--border)}
+.btn-ghost:hover{background:#f1f5f9}
+.btn-small{min-height:44px;padding:6px 12px;font-size:13.5px;border-radius:10px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+label{font-weight:600;font-size:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+input[type=number],input[type=text],input[type=password],input[type=search],select,textarea{font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border:1px solid #c5d0e0;border-radius:10px;background:#fff;color:var(--ink);width:100%;max-width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+input[type=radio]{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin:2px 0 0}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:44px;height:44px;min-height:44px;flex:0 0 44px;margin:-10px -10px -10px -12px;border:0;padding:0;background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHJlY3QgeD0nMicgeT0nMicgd2lkdGg9JzIwJyBoZWlnaHQ9JzIwJyByeD0nNScgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjOGFhMGMwJyBzdHJva2Utd2lkdGg9JzInLz48L3N2Zz4=") center/24px 24px no-repeat;cursor:pointer}
+input[type=checkbox]:checked{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHJlY3QgeD0nMicgeT0nMicgd2lkdGg9JzIwJyBoZWlnaHQ9JzIwJyByeD0nNScgZmlsbD0nIzBiNWZmZicgc3Ryb2tlPScjMGI1ZmZmJyBzdHJva2Utd2lkdGg9JzInLz48cGF0aCBkPSdNNi41IDEyLjVsMy41IDMuNSA3LTgnIGZpbGw9J25vbmUnIHN0cm9rZT0nI2ZmZmZmZicgc3Ryb2tlLXdpZHRoPScyLjUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCcvPjwvc3ZnPg==")}
+.check{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;min-height:44px;padding:2px 0;cursor:pointer}
+.grid-2{display:grid;grid-template-columns:1fr;gap:14px}
+.grid-2>*{min-width:0}
+@media(min-width:720px){.grid-2{grid-template-columns:1fr 1fr}}
+.grid-3{display:grid;grid-template-columns:1fr;gap:12px}
+.grid-3>*{min-width:0}
+@media(min-width:720px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+pre.code{background:#0f172a;color:#e6edf7;border-radius:12px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:8px 0 0;white-space:pre;-webkit-overflow-scrolling:touch}
+.result-card{background:#f8fbff;border:1px solid #c8d9ff;border-radius:12px;padding:16px;margin-top:14px}
+.big-number{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.kpi-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+.kpi-grid>*{min-width:0}
+@media(min-width:560px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.kpi-grid.k3{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.kpi .k-label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.kpi .k-value{font-size:22px;font-weight:800;margin-top:2px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.badge.good{background:var(--good-bg);color:var(--good)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.neutral{background:#eef1f6;color:var(--muted)}
+.notice{font-size:13.5px;border-radius:10px;padding:10px 12px;background:var(--accent-soft);color:#123a8c;border:1px solid #c8d9ff;overflow-wrap:anywhere}
+.notice.warn{background:var(--warn-bg);color:var(--warn);border-color:#f1d58a}
+.notice.bad{background:var(--bad-bg);color:var(--bad);border-color:#f5c2bd}
+.notice.good{background:var(--good-bg);color:var(--good);border-color:#b8e3c8}
+.faq details{border:1px solid var(--border);border-radius:12px;margin:8px 0;background:#fff}
+.faq summary{min-height:48px;padding:12px 14px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--accent);font-weight:700;flex:0 0 auto}
+.faq details[open] summary::after{content:"–"}
+.faq .faq-a{padding:0 14px 14px;font-size:14.5px;color:#334155}
+footer{background:#fff;border-top:1px solid var(--border);margin-top:28px;padding:20px 0 28px;font-size:13px;color:var(--muted)}
+footer .footer-links{display:flex;flex-wrap:wrap;gap:2px 16px;margin-bottom:8px}
+footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hidden{display:none!important}
+
+#jwtInput{min-height:120px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;word-break:break-all}
+.json-panel{min-width:0}
+.json-panel h3{margin:0 0 4px}
+pre.code{max-height:280px;overflow:auto}
+.sig-seg{background:#f1f5f9;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all;overflow-wrap:anywhere}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.claim-val{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;word-break:break-word}
+.verify-box{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:10px}
+.verify-row{display:grid;grid-template-columns:1fr;gap:10px;align-items:end}
+@media(min-width:620px){.verify-row{grid-template-columns:1fr auto}}
+@media(max-width:640px){
+  .claims-table thead{display:none}
+  .claims-table,.claims-table tbody,.claims-table tr,.claims-table td{display:block;width:100%}
+  .claims-table tr{border-bottom:1px solid var(--border);padding:9px 0}
+  .claims-table td{border:none;padding:2px 0}
+  .claims-table td::before{content:attr(data-label);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700;margin-bottom:1px}
+  .claims-table td:first-child{font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>FreeToolBay</a>
+    <span class="header-tag">Free browser tools · No signup · Nothing uploaded</span>
+    <a class="nav-link" href="../">All tools</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">FreeToolBay</a> / File &amp; Data / JWT Decoder</nav>
+    <h1>JWT Decoder &amp; Inspector</h1>
+    <p class="lead">Paste a JSON Web Token to decode its header, payload and signature separately, read <code>exp</code>, <code>iat</code> and <code>nbf</code> times in plain English, and verify an HMAC signature — all 100% locally in your browser.</p>
+    <ul class="chips">
+      <li class="chip">100% local processing</li>
+      <li class="chip">No signup</li>
+      <li class="chip gray">Token never leaves this page</li>
+      <li class="chip"><a href="../encrypt-decrypt-encoder/" style="color:inherit;text-decoration:none">Need encryption or hashing? Encrypt &amp; Encode →</a></li>
+    </ul>
+  </section>
+
+  <section class="card howto" aria-labelledby="howto-heading">
+    <div class="howto-top"><h2 id="howto-heading">How to use</h2></div>
+    <ol class="steps">
+      <li class="step"><b>Paste your JWT</b>Paste the token (with or without a "Bearer " prefix) into the box. It is decoded as you type.</li>
+      <li class="step-arrow" aria-hidden="true">→</li>
+      <li class="step"><b>Read header and payload</b>See each section as formatted JSON and the exp, iat and nbf claims as readable dates.</li>
+      <li class="step-arrow" aria-hidden="true">→</li>
+      <li class="step"><b>Check the signature</b>For HS256, HS384 or HS512, type the shared secret to verify the signature locally.</li>
+    </ol>
+    <div class="example-row">
+      <button type="button" class="btn btn-secondary" id="tryExample">Try an example</button>
+      <span class="example-note">Loads a demo HS256 token with name, role and expiry claims, plus the demo secret that signs it.</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="input-heading">
+    <h2 id="input-heading">Your token</h2>
+    <div class="field">
+      <label for="jwtInput">JSON Web Token</label>
+      <textarea id="jwtInput" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c" aria-describedby="inputHint"></textarea>
+      <span class="hint" id="inputHint">Decoded locally in your browser. The token is never sent to a server or saved.</span>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
+    </div>
+    <div id="jwtStatus" class="notice bad hidden" style="margin-top:14px" role="status"></div>
+  </section>
+
+  <section id="jwtResults" class="hidden" aria-live="polite">
+    <div class="card">
+      <div class="badge-row" id="summaryBadges"></div>
+      <div class="grid-2">
+        <div class="json-panel">
+          <h3>Header</h3>
+          <p class="small muted" style="margin:0">Algorithm and token type (Base64Url decoded, not encrypted).</p>
+          <pre class="code" id="headerJson"></pre>
+        </div>
+        <div class="json-panel">
+          <h3>Payload</h3>
+          <p class="small muted" style="margin:0">Claims and data carried by the token (Base64Url decoded, not encrypted).</p>
+          <pre class="code" id="payloadJson"></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Claims and time checks</h2>
+      <p class="small muted" style="margin-top:0">Times are compared with your device clock: <span id="deviceNow" class="mono"></span></p>
+      <div class="table-wrap">
+        <table class="claims-table">
+          <thead><tr><th scope="col">Claim</th><th scope="col">Value</th><th scope="col">Meaning / status</th></tr></thead>
+          <tbody id="claimsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Signature</h2>
+      <p class="small" style="margin-top:0">The signature is the third dot-separated part of the token. Decoding does not prove it is valid — verify it with the key or secret below.</p>
+      <div class="field">
+        <span class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.03em">Signature segment (Base64Url)</span>
+        <div class="sig-seg" id="sigSeg"></div>
+      </div>
+      <p class="small muted" id="sigBytes" style="margin:8px 0 0;word-break:break-all"></p>
+
+      <div class="verify-box">
+        <h3 style="margin-top:0">Verify signature locally</h3>
+        <div class="verify-row">
+          <div class="field">
+            <label for="secretInput">HMAC secret (HS256 / HS384 / HS512 only)</label>
+            <input type="password" id="secretInput" autocomplete="off" spellcheck="false" placeholder="Enter the shared secret to check the signature">
+            <span class="hint">Used only in this page's memory for the check. Never sent anywhere.</span>
+          </div>
+          <button type="button" class="btn btn-primary" id="verifyBtn">Verify signature</button>
+        </div>
+        <div id="verifyResult" class="notice hidden" style="margin-top:12px" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="about-heading">
+    <h2 id="about-heading">What a JWT contains</h2>
+    <p class="small">A JSON Web Token (JWT) is three Base64Url-encoded parts joined by dots: <strong>header.payload.signature</strong>. The header names the signing algorithm (for example HS256 or RS256). The payload holds claims such as <code>sub</code> (subject), <code>iss</code> (issuer), <code>aud</code> (audience), and the time claims <code>exp</code> (expiration), <code>nbf</code> (not before) and <code>iat</code> (issued at), all in Unix seconds. The signature is computed over the first two parts with a secret or private key.</p>
+    <p class="small"><strong>Base64Url is not encryption.</strong> Anyone holding the token can read the header and payload. Keep secrets out of the payload and use HTTPS. Local signature verification here uses the Web Crypto API and supports HMAC (HS256, HS384, HS512); RS, PS and ES tokens are decoded but their signatures need a public key and are not verified by this tool.</p>
+    <p class="small">References: RFC 7519 (JSON Web Token) and RFC 7515 (JSON Web Signature). Last reviewed 2026-12-23.</p>
+  </section>
+
+  <section class="card faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    <details>
+      <summary>Is this JWT decoder safe to use with real tokens?</summary>
+      <div class="faq-a">Yes. Decoding and signature verification run entirely in your browser with JavaScript and Web Crypto. The token and any secret you type are never sent to a server or stored. Still treat tokens like passwords and avoid pasting production tokens on shared devices.</div>
+    </details>
+    <details>
+      <summary>What do exp, iat and nbf mean in a JWT?</summary>
+      <div class="faq-a">exp is the expiration time: the token should not be accepted after it. nbf is not before: the token should not be accepted before it. iat is issued at: when the token was created. All three are Unix timestamps in seconds, and this tool converts them to readable dates compared with your device clock.</div>
+    </details>
+    <details>
+      <summary>Does decoding a JWT verify its signature?</summary>
+      <div class="faq-a">No. Decoding only reveals the header and payload, which are Base64Url encoded, not encrypted. To verify an HS256, HS384 or HS512 signature, enter the shared secret in the signature section and this tool checks it locally. RS, PS and ES signatures need a public key and are not verified here.</div>
+    </details>
+    <details>
+      <summary>Is a JWT encrypted?</summary>
+      <div class="faq-a">No. A signed JWT (three dot-separated parts) only encodes its header and payload as Base64Url text, so anyone who has the token can read them. An encrypted JWT uses five parts (JWE) and is a different format that this tool does not decrypt.</div>
+    </details>
+    <details>
+      <summary>Which algorithms can this tool verify?</summary>
+      <div class="faq-a">Local signature verification supports HMAC algorithms HS256, HS384 and HS512 with a shared secret. The decoder itself reads the header of any three-part JWT regardless of the algorithm listed.</div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="basis-heading">
+    <h2 id="basis-heading">Basis and disclaimer</h2>
+    <p class="small">Reference basis: RFC 7519 (JWT), RFC 7515 (JWS) and the Web Crypto API. Reviewed 2026-12-23. This tool is provided as-is for inspecting and debugging tokens. Time checks depend on your device clock. It does not validate trust in an issuer or key and is not a substitute for server-side authorization checks. No warranty is provided.</p>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading">Need to encrypt, hash or encode too?</h2>
+    <p class="small">This page only decodes JWTs and verifies HMAC signatures. For AES-GCM, AES-CBC, ChaCha20-Poly1305 and RSA-OAEP encryption, Base64/URL/Hex/Punycode encoding, SHA-256/SHA3/MD5 hashes, HMAC and local file encryption, use the free all-in-one <a href="../encrypt-decrypt-encoder/"><strong>Encrypt, Decrypt &amp; Encode tool</strong></a>. It also opens a JWT to show the header and payload — all in your browser.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="../">FreeToolBay home</a>
+      <a href="../encrypt-decrypt-encoder/">Encrypt &amp; Encode tool</a>
+      <a href="#howto-heading">How to use</a>
+      <a href="#faq-heading">FAQ</a>
+    </div>
+    <p>FreeToolBay · Free browser tools for sellers, freelancers and creators. Everything runs on your device; nothing you enter is uploaded. Last reviewed 2026-12-23.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  var state = {header:null, payload:null, parts:null};
+  var verifySeq = 0;
+
+  function b64uToBytes(seg){
+    var s = String(seg).replace(/-/g, "+").replace(/_/g, "/");
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(s)) throw new Error("not base64url");
+    while (s.length % 4) s += "=";
+    var bin = atob(s);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+  function bytesToHex(bytes, max){
+    var n = Math.min(bytes.length, max || 64), out = "";
+    for (var i = 0; i < n; i++) out += ("0" + bytes[i].toString(16)).slice(-2);
+    return out + (bytes.length > n ? "…" : "");
+  }
+  function fmtDateTime(sec){
+    var d = new Date(sec * 1000);
+    if (isNaN(d.getTime())) return String(sec);
+    return d.toUTCString();
+  }
+  function fmtIso(sec){
+    var d = new Date(sec * 1000);
+    if (isNaN(d.getTime())) return "";
+    return d.toISOString();
+  }
+  function humanDelta(ms){
+    var abs = Math.abs(ms);
+    var units = [[86400000, "day"], [3600000, "hour"], [60000, "minute"], [1000, "second"]];
+    for (var i = 0; i < units.length; i++) {
+      if (abs >= units[i][0]) {
+        var v = Math.round(abs / units[i][0]);
+        return v + " " + units[i][1] + (v === 1 ? "" : "s");
+      }
+    }
+    return "less than a second";
+  }
+
+  var CLAIM_INFO = {
+    iss: "Issuer — who issued the token",
+    sub: "Subject — who or what the token is about",
+    aud: "Audience — the intended recipient(s)",
+    exp: "Expiration time — token should not be accepted after this",
+    nbf: "Not before — token should not be accepted before this",
+    iat: "Issued at — when the token was created",
+    jti: "JWT ID — unique identifier for the token"
+  };
+
+  function badge(text, cls){ return '<span class="badge ' + cls + '">' + esc(text) + "</span>"; }
+
+  function decodeToken(){
+    var raw = $("jwtInput").value.trim();
+    if (!raw) {
+      $("jwtResults").classList.add("hidden");
+      $("jwtStatus").classList.add("hidden");
+      state = {header:null, payload:null, parts:null};
+      return;
+    }
+    raw = raw.replace(/^Bearer\s+/i, "").replace(/\s+/g, "");
+    var parts = raw.split(".");
+    if (parts.length === 5) {
+      showError("This looks like an encrypted JWE with 5 parts. Only signed JWTs with 3 parts (header.payload.signature) are decoded here.");
+      return;
+    }
+    if (parts.length !== 3) {
+      showError("A JWT must have 3 dot-separated parts: header.payload.signature. Found " + parts.length + " part" + (parts.length === 1 ? "" : "s") + ".");
+      return;
+    }
+    if (!parts[0] || !parts[1]) {
+      showError("The header or payload segment is empty. A JWT needs all three parts: header.payload.signature.");
+      return;
+    }
+    var header, payload;
+    try {
+      header = JSON.parse(new TextDecoder().decode(b64uToBytes(parts[0])));
+    } catch (e) {
+      showError("Could not decode the header: it is not valid Base64Url-encoded JSON.");
+      return;
+    }
+    try {
+      payload = JSON.parse(new TextDecoder().decode(b64uToBytes(parts[1])));
+    } catch (e) {
+      showError("The header decoded, but the payload is not valid Base64Url-encoded JSON.");
+      return;
+    }
+    if (typeof header !== "object" || header === null || Array.isArray(header)) {
+      showError("The header must be a JSON object.");
+      return;
+    }
+    state = {header: header, payload: payload, parts: parts};
+    $("jwtStatus").classList.add("hidden");
+    renderResult();
+    runVerify();
+  }
+
+  function showError(msg){
+    var el = $("jwtStatus");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    $("jwtResults").classList.add("hidden");
+    state = {header:null, payload:null, parts:null};
+  }
+
+  function renderResult(){
+    var header = state.header, payload = state.payload, parts = state.parts;
+    var now = Date.now();
+    $("headerJson").textContent = JSON.stringify(header, null, 2);
+    $("payloadJson").textContent = typeof payload === "object" && payload !== null ? JSON.stringify(payload, null, 2) : String(payload);
+    $("deviceNow").textContent = new Date(now).toUTCString() + " (your device clock)";
+
+    // summary badges
+    var badges = "";
+    badges += badge("alg: " + (header.alg || "not set"), "neutral");
+    if (header.typ) badges += badge("typ: " + header.typ, "neutral");
+    var p = payload || {};
+    if (typeof p.exp === "number") {
+      if (now >= p.exp * 1000) badges += badge("Expired " + humanDelta(now - p.exp * 1000) + " ago", "bad");
+      else badges += badge("Valid — expires in " + humanDelta(p.exp * 1000 - now), "good");
+    } else badges += badge("No exp claim", "warn");
+    if (typeof p.nbf === "number" && now < p.nbf * 1000) badges += badge("Not yet valid — starts in " + humanDelta(p.nbf * 1000 - now), "warn");
+    $("summaryBadges").innerHTML = badges;
+
+    // claims table
+    var rows = "";
+    if (typeof payload !== "object" || payload === null) {
+      rows = '<tr><td colspan="3">Payload is not a JSON object: ' + esc(String(payload)) + "</td></tr>";
+    } else {
+      var keys = Object.keys(payload);
+      if (keys.length === 0) rows = '<tr><td colspan="3">The payload has no claims.</td></tr>';
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i], v = payload[k];
+        var valHtml = typeof v === "object" && v !== null ? esc(JSON.stringify(v)) : esc(String(v));
+        var meaning = CLAIM_INFO[k] ? esc(CLAIM_INFO[k]) : "Custom claim";
+        var note = "";
+        if ((k === "exp" || k === "iat" || k === "nbf") && typeof v === "number") {
+          note = "<br>" + esc(fmtDateTime(v)) + " · " + esc(fmtIso(v));
+          if (k === "exp") {
+            if (now >= v * 1000) note += ' <span class="badge bad">Expired ' + esc(humanDelta(now - v * 1000)) + " ago</span>";
+            else note += ' <span class="badge good">Valid for ' + esc(humanDelta(v * 1000 - now)) + "</span>";
+          } else if (k === "nbf") {
+            if (now < v * 1000) note += ' <span class="badge warn">Not yet valid — in ' + esc(humanDelta(v * 1000 - now)) + "</span>";
+            else note += ' <span class="badge good">Active since ' + esc(humanDelta(now - v * 1000)) + " ago</span>";
+          } else if (k === "iat") {
+            note += ' <span class="badge neutral">Issued ' + esc(humanDelta(now - v * 1000)) + " ago</span>";
+          }
+        }
+        rows += '<tr><td data-label="Claim"><strong>' + esc(k) + "</strong></td><td data-label=\"Value\" class=\"claim-val\">" + valHtml + "</td><td data-label=\"Meaning / status\">" + meaning + note + "</td></tr>";
+      }
+    }
+    $("claimsBody").innerHTML = rows;
+
+    // signature segment
+    $("sigSeg").textContent = parts[2] || "(no signature segment)";
+    try {
+      var sigBytes = b64uToBytes(parts[2] || "");
+      $("sigBytes").textContent = "Signature length: " + sigBytes.length + " bytes. Hex preview: " + bytesToHex(sigBytes, 32);
+    } catch (e) {
+      $("sigBytes").textContent = "The signature segment is not valid Base64Url.";
+    }
+    $("jwtResults").classList.remove("hidden");
+  }
+
+  function setVerifyNotice(kind, msg){
+    var el = $("verifyResult");
+    el.className = "notice" + (kind ? " " + kind : "");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+  }
+
+  async function runVerify(){
+    var seq = ++verifySeq;
+    if (!state.header || !state.parts) return;
+    var alg = state.header.alg || "";
+    var secret = $("secretInput").value;
+    if (!secret) {
+      setVerifyNotice("", "Enter the HMAC secret above to verify the signature locally. Until then the signature is shown but not checked.");
+      return;
+    }
+    var hashName = {HS256:"SHA-256", HS384:"SHA-384", HS512:"SHA-512"}[alg];
+    if (alg === "none") {
+      setVerifyNotice("warn", "alg \"none\" means the token is unsigned. Never accept an unsigned token in production.");
+      return;
+    }
+    if (!hashName) {
+      if (/^(RS|PS|ES|EdDSA)/i.test(alg)) {
+        setVerifyNotice("warn", "This token uses alg \"" + alg + "\". Local verification here supports HMAC (HS256, HS384, HS512) only, so the signature was not verified. Header and payload are still decoded.");
+      } else {
+        setVerifyNotice("warn", "Unknown or unsupported algorithm \"" + alg + "\". Signature verification supports HS256, HS384 and HS512.");
+      }
+      return;
+    }
+    if (!window.crypto || !window.crypto.subtle) {
+      setVerifyNotice("warn", "The Web Crypto API is not available in this browser context, so the signature cannot be verified locally.");
+      return;
+    }
+    try {
+      var enc = new TextEncoder();
+      var key = await crypto.subtle.importKey("raw", enc.encode(secret), {name:"HMAC", hash:hashName}, false, ["verify"]);
+      var sig = b64uToBytes(state.parts[2]);
+      var data = enc.encode(state.parts[0] + "." + state.parts[1]);
+      var ok = await crypto.subtle.verify("HMAC", key, sig, data);
+      if (seq !== verifySeq) return;
+      if (ok) setVerifyNotice("good", "Signature matches. The HMAC " + alg + " signature is valid for the secret you entered — the token was not changed after signing.");
+      else setVerifyNotice("bad", "Signature does not match this secret. Either the secret is wrong, the algorithm differs, or the token was modified.");
+    } catch (e) {
+      if (seq !== verifySeq) return;
+      setVerifyNotice("bad", "Could not verify the signature: the signature segment or secret could not be processed.");
+    }
+  }
+
+  var timer = null;
+  $("jwtInput").addEventListener("input", function(){
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(decodeToken, 200);
+  });
+  $("secretInput").addEventListener("input", function(){
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(runVerify, 300);
+  });
+  $("verifyBtn").addEventListener("click", runVerify);
+  $("clearBtn").addEventListener("click", function(){
+    $("jwtInput").value = "";
+    $("secretInput").value = "";
+    $("jwtStatus").classList.add("hidden");
+    $("jwtResults").classList.add("hidden");
+    state = {header:null, payload:null, parts:null};
+  });
+  $("tryExample").addEventListener("click", function(){
+    $("jwtInput").value = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2F1dGguZXhhbXBsZS5jb20iLCJzdWIiOiJ1c2VyXzEwNDIiLCJuYW1lIjoiQWxleCBNb3JnYW4iLCJyb2xlIjoiZWRpdG9yIiwiYXVkIjoiZnJlZXRvb2xiYXktZGVtbyIsImlhdCI6MTc5NzU1MjAwMCwibmJmIjoxNzk3NTUyMDAwLCJleHAiOjE3OTk5NzEyMDB9.G4h4l6aVU15yYdmbdRoeSPL5A1jp8Z-n8bptrLrQdEI";
+    $("secretInput").value = "freetoolbay-demo-secret";
+    decodeToken();
+    $("jwtResults").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+})();
+</script>
+</body>
+</html>

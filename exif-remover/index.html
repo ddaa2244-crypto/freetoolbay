@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXIF Metadata Remover — Remove GPS &amp; Camera Data from Photos in Your Browser | FreeToolBay</title>
+<meta name="description" content="Free EXIF remover. See the GPS location, camera and date metadata hidden in a JPEG, PNG or WebP photo, then remove it and download a clean copy. 100% in your browser, no upload, no library.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/exif-remover/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="EXIF Metadata Remover — Remove GPS &amp; Camera Data from Photos">
+<meta property="og:description" content="See the GPS location and camera metadata in your photo, then strip it and download a clean copy. Files stay on your device.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/exif-remover/">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HRHTVW77CN');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "EXIF Metadata Remover",
+  "url": "https://ddaa2244-crypto.github.io/freetoolbay/exif-remover/",
+  "description": "Free browser-based EXIF remover: inspect GPS, camera and date metadata in JPEG, PNG and WebP images, strip it, and download a clean copy without uploading the file.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any modern web browser",
+  "browserRequirements": "Requires JavaScript",
+  "inLanguage": "en",
+  "dateModified": "2026-12-23",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+  "featureList": [
+    "Detect and display EXIF, GPS, XMP and text metadata",
+    "Strip metadata from JPEG, PNG and WebP in the browser",
+    "Optional ICC color profile preservation",
+    "Local download with no upload"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What metadata does a photo contain?", "acceptedAnswer": {"@type": "Answer", "text": "Photos can carry EXIF data such as camera make and model, lens, exposure settings, the date the picture was taken and often GPS latitude and longitude. JPEGs may also hold XMP, IPTC and comments, PNGs can hold text chunks, and WebP files can hold EXIF or XMP chunks. This tool lists what it finds before removing it."}},
+    {"@type": "Question", "name": "Does removing EXIF reduce image quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. For JPEG, PNG and WebP this tool removes metadata segments at the byte level without re-encoding the image, so pixels are unchanged. Only unfamiliar formats fall back to a canvas re-encode, which is noted on screen."}},
+    {"@type": "Question", "name": "Is my photo uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. The file is read and cleaned entirely in your browser with JavaScript. Nothing is uploaded, stored or sent anywhere, and the tool works with no external library or CDN."}},
+    {"@type": "Question", "name": "Is the color profile removed too?", "acceptedAnswer": {"@type": "Answer", "text": "You choose. By default the embedded ICC color profile is kept so colors display the same as before, and all personal metadata such as EXIF, GPS, camera details, XMP, comments and timestamps is removed. Untick the box to remove the ICC profile as well."}},
+    {"@type": "Question", "name": "Should I remove location data before sharing photos?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Photos taken with a phone often include GPS coordinates that reveal your home or where the picture was taken. Removing metadata before posting or sending a photo protects your privacy and is a good habit for marketplace listings, social media and email."}}
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f6f8fb; --card:#ffffff; --ink:#0f172a; --muted:#526075; --border:#dbe3ee;
+  --accent:#0b5fff; --accent-dark:#0846c4; --accent-soft:#eaf1ff;
+  --good:#0f7b3e; --good-bg:#e8f7ee; --bad:#b42318; --bad-bg:#fdecea; --warn:#8a5a00; --warn-bg:#fff4d6;
+  --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Liberation Sans","Noto Sans","Helvetica Neue",Arial,sans-serif}
+img{max-width:100%}
+a{color:var(--accent)}
+button,.btn{font:inherit;cursor:pointer}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+@media(max-width:480px){.wrap{padding:0 14px}}
+.site-header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.2px;color:var(--ink);text-decoration:none;min-height:44px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+.header-tag{font-size:12.5px;color:var(--muted);display:none}
+@media(min-width:720px){.header-tag{display:block}}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;border-radius:10px}
+.nav-link:hover{background:var(--accent-soft)}
+.hero{padding:16px 0 4px}
+@media(max-width:480px){.hero{padding:10px 0 2px}}
+.breadcrumb{font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.breadcrumb a{color:var(--muted);text-decoration:none;display:inline-block;padding:8px 0;min-height:44px}
+h1{font-size:clamp(24px,4.4vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px}
+.lead{font-size:clamp(15px,2vw,18px);color:var(--muted);margin:0 0 10px;max-width:820px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px;padding:0;list-style:none}
+.chip{font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent-dark);padding:5px 9px;border-radius:999px}
+.chip.gray{background:#eef1f6;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin:12px 0}
+@media(max-width:480px){.card{padding:13px}}
+.card h2{font-size:19px;margin:0 0 8px;letter-spacing:-.01em}
+.card h3{font-size:16px;margin:18px 0 8px}
+.howto{border-left:5px solid var(--accent)}
+.howto-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.howto-top h2{margin:0}
+.steps{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0 10px;padding:0;list-style:none;counter-reset:step}
+@media(min-width:760px){.steps{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}}
+.step{position:relative;background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:9px 10px 9px 42px;font-size:13.5px;line-height:1.45}
+.step::before{counter-increment:step;content:counter(step) ".";position:absolute;left:7px;top:7px;width:27px;height:27px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.step b{display:block;font-size:13.5px;margin-bottom:1px}
+.step-arrow{display:none;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:20px}
+@media(min-width:760px){.step-arrow{display:flex}}
+.example-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.example-note{font-size:12.5px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:11px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;line-height:1.2}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.btn-secondary{background:#fff;color:var(--accent-dark);border-color:#b9cdff}
+.btn-secondary:hover{background:var(--accent-soft)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--border)}
+.btn-ghost:hover{background:#f1f5f9}
+.btn-small{min-height:44px;padding:6px 12px;font-size:13.5px;border-radius:10px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+label{font-weight:600;font-size:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+input[type=number],input[type=text],input[type=password],input[type=search],select,textarea{font:inherit;font-size:16px;min-height:46px;padding:10px 12px;border:1px solid #c5d0e0;border-radius:10px;background:#fff;color:var(--ink);width:100%;max-width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+input[type=radio]{width:20px;height:20px;accent-color:var(--accent);flex:0 0 auto;margin:2px 0 0}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:44px;height:44px;min-height:44px;flex:0 0 44px;margin:-10px -10px -10px -12px;border:0;padding:0;background:transparent url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHJlY3QgeD0nMicgeT0nMicgd2lkdGg9JzIwJyBoZWlnaHQ9JzIwJyByeD0nNScgZmlsbD0nI2ZmZmZmZicgc3Ryb2tlPScjOGFhMGMwJyBzdHJva2Utd2lkdGg9JzInLz48L3N2Zz4=") center/24px 24px no-repeat;cursor:pointer}
+input[type=checkbox]:checked{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAyNCAyNCc+PHJlY3QgeD0nMicgeT0nMicgd2lkdGg9JzIwJyBoZWlnaHQ9JzIwJyByeD0nNScgZmlsbD0nIzBiNWZmZicgc3Ryb2tlPScjMGI1ZmZmJyBzdHJva2Utd2lkdGg9JzInLz48cGF0aCBkPSdNNi41IDEyLjVsMy41IDMuNSA3LTgnIGZpbGw9J25vbmUnIHN0cm9rZT0nI2ZmZmZmZicgc3Ryb2tlLXdpZHRoPScyLjUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCcvPjwvc3ZnPg==")}
+.check{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14.5px;min-height:44px;padding:2px 0;cursor:pointer}
+.grid-2{display:grid;grid-template-columns:1fr;gap:14px}
+.grid-2>*{min-width:0}
+@media(min-width:720px){.grid-2{grid-template-columns:1fr 1fr}}
+.grid-3{display:grid;grid-template-columns:1fr;gap:12px}
+.grid-3>*{min-width:0}
+@media(min-width:720px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+pre.code{background:#0f172a;color:#e6edf7;border-radius:12px;padding:14px;overflow-x:auto;font-size:13px;line-height:1.5;margin:8px 0 0;white-space:pre;-webkit-overflow-scrolling:touch}
+.result-card{background:#f8fbff;border:1px solid #c8d9ff;border-radius:12px;padding:16px;margin-top:14px}
+.big-number{font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.kpi-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:12px 0}
+.kpi-grid>*{min-width:0}
+@media(min-width:560px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.kpi-grid.k3{grid-template-columns:repeat(3,1fr)}}
+.kpi{background:#fff;border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.kpi .k-label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.kpi .k-value{font-size:22px;font-weight:800;margin-top:2px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:anywhere}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);font-weight:700}
+td.num,th.num{text-align:right;white-space:nowrap}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.badge.good{background:var(--good-bg);color:var(--good)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.neutral{background:#eef1f6;color:var(--muted)}
+.notice{font-size:13.5px;border-radius:10px;padding:10px 12px;background:var(--accent-soft);color:#123a8c;border:1px solid #c8d9ff;overflow-wrap:anywhere}
+.notice.warn{background:var(--warn-bg);color:var(--warn);border-color:#f1d58a}
+.notice.bad{background:var(--bad-bg);color:var(--bad);border-color:#f5c2bd}
+.notice.good{background:var(--good-bg);color:var(--good);border-color:#b8e3c8}
+.faq details{border:1px solid var(--border);border-radius:12px;margin:8px 0;background:#fff}
+.faq summary{min-height:48px;padding:12px 14px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:15.5px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--accent);font-weight:700;flex:0 0 auto}
+.faq details[open] summary::after{content:"–"}
+.faq .faq-a{padding:0 14px 14px;font-size:14.5px;color:#334155}
+footer{background:#fff;border-top:1px solid var(--border);margin-top:28px;padding:20px 0 28px;font-size:13px;color:var(--muted)}
+footer .footer-links{display:flex;flex-wrap:wrap;gap:2px 16px;margin-bottom:8px}
+footer a{color:var(--muted);display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hidden{display:none!important}
+
+.dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #9fb6dc;border-radius:14px;padding:26px 16px;text-align:center;cursor:pointer;background:#f8fbff;min-height:150px;transition:background .15s,border-color .15s}
+.dropzone:hover{background:#f1f6ff;border-color:var(--accent)}
+.dropzone.drag{background:#eaf1ff;border-color:var(--accent)}
+.dropzone .dz-title{font-weight:700;font-size:16px}
+.dropzone .dz-sub{font-size:13px;color:var(--muted)}
+.file-meta{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin-top:14px}
+.file-meta img{width:150px;max-height:150px;object-fit:contain;border-radius:10px;border:1px solid var(--border);background:#fff}
+.file-meta .file-text{flex:1 1 200px;min-width:0}
+.file-name{font-weight:700;overflow-wrap:anywhere}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.meta-table td:first-child{font-weight:600;width:38%}
+.strip-result{margin-top:16px}
+.size-line{font-size:13px;color:var(--muted);margin:4px 0 12px}
+.removed-list{margin:8px 0 0;padding-left:20px;font-size:13.5px}
+.removed-list li{margin-bottom:2px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../"><span class="dot" aria-hidden="true"></span>FreeToolBay</a>
+    <span class="header-tag">Free browser tools · No signup · Nothing uploaded</span>
+    <a class="nav-link" href="../">All tools</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../">FreeToolBay</a> / File &amp; Data / EXIF Remover</nav>
+    <h1>EXIF Metadata Remover</h1>
+    <p class="lead">See the GPS location, camera details and date hidden inside your photo — then remove all of it and download a clean copy. JPEG, PNG and WebP are cleaned at the byte level, 100% in your browser.</p>
+    <ul class="chips">
+      <li class="chip">100% in your browser</li>
+      <li class="chip">No upload · No signup</li>
+      <li class="chip gray">No re-encoding · Pixels unchanged</li>
+    </ul>
+  </section>
+
+  <section class="card howto" aria-labelledby="howto-heading">
+    <div class="howto-top"><h2 id="howto-heading">How to use</h2></div>
+    <ol class="steps">
+      <li class="step"><b>Choose a photo</b>Drop a JPEG, PNG or WebP image here or press the button below. The file stays on your device.</li>
+      <li class="step-arrow" aria-hidden="true">→</li>
+      <li class="step"><b>Review what is hidden</b>See any GPS coordinates, camera model, lens and date found in the file.</li>
+      <li class="step-arrow" aria-hidden="true">→</li>
+      <li class="step"><b>Remove and download</b>Press Remove metadata, then download the cleaned copy at the same quality.</li>
+    </ol>
+    <div class="example-row">
+      <button type="button" class="btn btn-secondary" id="tryExample">Try an example</button>
+      <span class="example-note">Loads a demo JPEG with camera details and GPS coordinates (Seoul) to detect and remove.</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="upload-heading">
+    <h2 id="upload-heading">Inspect a photo</h2>
+    <label class="dropzone" id="dropzone" for="fileInput">
+      <span class="dz-title">Drop a photo here or click to choose a file</span>
+      <span class="dz-sub">JPEG, PNG or WebP · processed locally · never uploaded</span>
+      <input type="file" id="fileInput" class="sr-only" accept="image/jpeg,image/png,image/webp,image/*">
+    </label>
+    <div class="notice hidden" id="fileError" role="alert" style="margin-top:12px"></div>
+
+    <div class="file-meta hidden" id="fileMeta">
+      <img id="previewImg" alt="Preview of the selected photo">
+      <div class="file-text">
+        <div class="file-name" id="fileName"></div>
+        <div class="size-line" id="fileSize"></div>
+        <div class="badge-row" id="metaBadges"></div>
+        <div class="table-wrap">
+          <table class="meta-table">
+            <thead><tr><th scope="col">Metadata found</th><th scope="col">Value</th></tr></thead>
+            <tbody id="metaTable"></tbody>
+          </table>
+        </div>
+        <p class="small muted hidden" id="noMeta" style="margin:8px 0 0">No EXIF, GPS or other metadata was found in this image.</p>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:16px">
+      <label class="check"><input type="checkbox" id="keepIcc" checked> Keep the embedded ICC color profile (recommended for accurate colors)</label>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <button type="button" class="btn btn-primary" id="stripBtn" disabled>Remove metadata</button>
+      <button type="button" class="btn btn-ghost" id="resetBtn">Clear</button>
+    </div>
+
+    <div class="result-card strip-result hidden" id="stripResult" aria-live="polite">
+      <h3 style="margin-top:0" id="resultTitle">Clean copy ready</h3>
+      <p class="small" id="resultSummary" style="margin:0 0 6px"></p>
+      <ul class="removed-list" id="removedList"></ul>
+      <div class="notice good" id="verifyNote" style="margin-top:12px"></div>
+      <div class="row" style="margin-top:14px">
+        <a class="btn btn-primary" id="downloadBtn" href="#" download>Download clean photo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="about-heading">
+    <h2 id="about-heading">What gets removed</h2>
+    <p class="small"><strong>JPEG:</strong> the EXIF block (camera make and model, lens, exposure, date taken, orientation, GPS coordinates and altitude), XMP metadata, IPTC/Photoshop blocks, embedded thumbnails (JFXX), extra APPn segments and comment segments. The JFIF header, Adobe color-transform marker and all image data (quantization tables, Huffman tables, frame and scan data) are copied byte for byte, so the picture is not recompressed.</p>
+    <p class="small"><strong>PNG:</strong> text chunks (<code>tEXt</code>, <code>zTXt</code>, <code>iTXt</code>), the <code>eXIf</code> chunk and the <code>tIME</code> timestamp. <strong>WebP:</strong> the <code>EXIF</code> and <code>XMP </code> chunks. The embedded ICC color profile is kept by default and can be removed by unticking the option.</p>
+    <p class="small">After cleaning, the tool scans the output file again and reports how many metadata segments remain. Other image formats (for example GIF) are re-encoded through a canvas, which removes all metadata but may change the format or animation; the result says so. Reference: EXIF 2.3 specification, PNG specification (W3C), WebP container specification. Last reviewed 2026-12-23.</p>
+  </section>
+
+  <section class="card faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently asked questions</h2>
+    <details>
+      <summary>What metadata does a photo contain?</summary>
+      <div class="faq-a">Photos can carry EXIF data such as camera make and model, lens, exposure settings, the date the picture was taken and often GPS latitude and longitude. JPEGs may also hold XMP, IPTC and comments, PNGs can hold text chunks, and WebP files can hold EXIF or XMP chunks. This tool lists what it finds before removing it.</div>
+    </details>
+    <details>
+      <summary>Does removing EXIF reduce image quality?</summary>
+      <div class="faq-a">No. For JPEG, PNG and WebP this tool removes metadata segments at the byte level without re-encoding the image, so pixels are unchanged. Only unfamiliar formats fall back to a canvas re-encode, which is noted on screen.</div>
+    </details>
+    <details>
+      <summary>Is my photo uploaded to a server?</summary>
+      <div class="faq-a">No. The file is read and cleaned entirely in your browser with JavaScript. Nothing is uploaded, stored or sent anywhere, and the tool works with no external library or CDN.</div>
+    </details>
+    <details>
+      <summary>Is the color profile removed too?</summary>
+      <div class="faq-a">You choose. By default the embedded ICC color profile is kept so colors display the same as before, and all personal metadata such as EXIF, GPS, camera details, XMP, comments and timestamps is removed. Untick the box to remove the ICC profile as well.</div>
+    </details>
+    <details>
+      <summary>Should I remove location data before sharing photos?</summary>
+      <div class="faq-a">Yes. Photos taken with a phone often include GPS coordinates that reveal your home or where the picture was taken. Removing metadata before posting or sending a photo protects your privacy and is a good habit for marketplace listings, social media and email.</div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="basis-heading">
+    <h2 id="basis-heading">Basis and disclaimer</h2>
+    <p class="small">Basis date: <strong>2026-12-23</strong>. Formats and metadata structures follow the EXIF 2.3 specification, the W3C PNG specification and the WebP container specification. The tool is provided as-is for privacy cleanup. It does not guarantee removal of metadata stored in pixels or in formats other than JPEG, PNG and WebP beyond the canvas re-encode described above. Keep an original copy if you may need the metadata later. No warranty is provided.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-links">
+      <a href="../">FreeToolBay home</a>
+      <a href="#howto-heading">How to use</a>
+      <a href="#faq-heading">FAQ</a>
+    </div>
+    <p>FreeToolBay · Free browser tools for sellers, freelancers and creators. Everything runs on your device; nothing you enter is uploaded. Last reviewed 2026-12-23.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var SAMPLE_JPG_B64 = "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";
+  var current = null;
+  var cleanedUrl = null;
+  var previewUrl = null;
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function fmtBytes(n){ return n.toLocaleString("en-US") + " bytes"; }
+  function b64ToBytes(b64){
+    var bin = atob(b64);
+    var a = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    return a;
+  }
+  function asciiAt(bytes, start, n){ var s=""; for (var i=0;i<n && start+i<bytes.length;i++) s += String.fromCharCode(bytes[start+i]); return s; }
+  function u16be(b,o){ return (b[o]<<8) | b[o+1]; }
+  function u32be(b,o){ return ((b[o]<<24) | (b[o+1]<<16) | (b[o+2]<<8) | b[o+3]) >>> 0; }
+  function u32le(b,o){ return (b[o] | (b[o+1]<<8) | (b[o+2]<<16) | (b[o+3]<<24)) >>> 0; }
+  function startsWithStr(bytes, start, str){ for (var i=0;i<str.length;i++) if (bytes[start+i] !== str.charCodeAt(i)) return false; return true; }
+
+  function detectFormat(b){
+    if (b.length > 3 && b[0] === 0xFF && b[1] === 0xD8) return "jpeg";
+    if (b.length > 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4E && b[3] === 0x47) return "png";
+    if (b.length > 12 && startsWithStr(b, 0, "RIFF") && startsWithStr(b, 8, "WEBP")) return "webp";
+    return "other";
+  }
+
+  /* ---------- JPEG structure ---------- */
+  function parseJpeg(bytes){
+    if (bytes.length < 4 || bytes[0] !== 0xFF || bytes[1] !== 0xD8) throw new Error("Not a JPEG file.");
+    var segs = [], i = 2, scanStart = bytes.length;
+    while (i < bytes.length) {
+      if (bytes[i] !== 0xFF) { i++; continue; }
+      var marker = bytes[i + 1];
+      if (marker === 0xFF) { i++; continue; }
+      if (marker === 0x00) { i += 2; continue; }
+      if (marker === 0xD9) { segs.push({marker: 0xD9, start: i, end: i + 2, dataStart: i + 2, dataEnd: i + 2}); i += 2; break; }
+      if (marker === 0xD8 || marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) {
+        segs.push({marker: marker, start: i, end: i + 2, dataStart: i + 2, dataEnd: i + 2, standalone: true});
+        i += 2; continue;
+      }
+      if (i + 4 > bytes.length) break;
+      var len = u16be(bytes, i + 2);
+      if (len < 2 || i + 2 + len > bytes.length) break;
+      var seg = {marker: marker, start: i, end: i + 2 + len, dataStart: i + 4, dataEnd: i + 2 + len};
+      segs.push(seg);
+      i = i + 2 + len;
+      if (marker === 0xDA) { scanStart = i; break; }
+    }
+    return {segs: segs, scanStart: scanStart};
+  }
+
+  /* ---------- TIFF / EXIF parser ---------- */
+  function parseTiff(bytes, t0, t1){
+    var res = {fields: [], gps: null, make: "", model: ""};
+    if (t1 - t0 < 8) return res;
+    var le = bytes[t0] === 0x49 && bytes[t0 + 1] === 0x49;
+    var be = bytes[t0] === 0x4D && bytes[t0 + 1] === 0x4D;
+    if (!le && !be) return res;
+    function u16(o){ return le ? (bytes[o] | (bytes[o+1] << 8)) : ((bytes[o] << 8) | bytes[o+1]); }
+    function u32(o){ return le ? ((bytes[o] | (bytes[o+1] << 8) | (bytes[o+2] << 16) | (bytes[o+3] << 24)) >>> 0) : (((bytes[o] << 24) | (bytes[o+1] << 16) | (bytes[o+2] << 8) | bytes[o+3]) >>> 0); }
+    function s32(o){ var v = u32(o); return v > 0x7FFFFFFF ? v - 0x100000000 : v; }
+    if (u16(t0 + 2) !== 42) return res;
+    var ifd0 = t0 + u32(t0 + 4);
+    function ascii(o, n){ var s = ""; for (var i = 0; i < n && o + i < t1; i++) { var c = bytes[o + i]; if (c === 0) break; s += String.fromCharCode(c); } return s; }
+    var TYPE_SIZE = {1:1, 2:1, 3:2, 4:4, 5:8, 6:1, 7:1, 8:2, 9:4, 10:8, 11:4, 12:8};
+    function readEntries(off){
+      var list = [];
+      if (off < t0 || off + 2 > t1) return list;
+      var count = u16(off), p = off + 2;
+      if (count > 1000) return list;
+      for (var i = 0; i < count && p + 12 <= t1; i++, p += 12) {
+        var tag = u16(p), type = u16(p + 2), cnt = u32(p + 4);
+        var ts = TYPE_SIZE[type] || 1;
+        var total = ts * cnt;
+        var vo = p + 8;
+        var dataOff = total <= 4 ? vo : t0 + u32(vo);
+        list.push({tag: tag, type: type, count: cnt, total: total, dataOff: dataOff});
+      }
+      return list;
+    }
+    function valueStr(e){
+      if (e.type !== 2) return "";
+      if (e.total <= 4) return ascii(e.dataOff, e.total);
+      return ascii(e.dataOff, Math.min(e.total, 400));
+    }
+    function valueNum(e){
+      if (e.dataOff < t0 || e.dataOff + (TYPE_SIZE[e.type] || 1) > t1) return null;
+      if (e.type === 3) return u16(e.dataOff);
+      if (e.type === 4) return u32(e.dataOff);
+      if (e.type === 9) return s32(e.dataOff);
+      if (e.type === 1 || e.type === 7) return bytes[e.dataOff];
+      if (e.type === 5) { var d = u32(e.dataOff + 4); return d ? u32(e.dataOff) / d : 0; }
+      if (e.type === 10) { var dd = s32(e.dataOff + 4); return dd ? s32(e.dataOff) / dd : 0; }
+      return null;
+    }
+    function valueRationals(e){
+      var arr = [];
+      if (e.dataOff < t0 || e.dataOff + e.count * 8 > t1) return arr;
+      for (var i = 0; i < e.count; i++) {
+        var n = u32(e.dataOff + i * 8), d = u32(e.dataOff + i * 8 + 4);
+        arr.push(d ? n / d : 0);
+      }
+      return arr;
+    }
+    function find(entries, tag){ for (var i = 0; i < entries.length; i++) if (entries[i].tag === tag) return entries[i]; return null; }
+
+    var e0 = readEntries(ifd0);
+    if (!e0.length) return res;
+    var makeE = find(e0, 0x010F), modelE = find(e0, 0x0110), swE = find(e0, 0x0131), dtE = find(e0, 0x0132), artistE = find(e0, 0x013B);
+    if (makeE) { res.make = valueStr(makeE).trim(); if (res.make) res.fields.push({label: "Camera make", value: res.make}); }
+    if (modelE) { res.model = valueStr(modelE).trim(); if (res.model) res.fields.push({label: "Camera model", value: res.model}); }
+    if (swE) { var sw = valueStr(swE).trim(); if (sw) res.fields.push({label: "Software", value: sw}); }
+    if (dtE) { var dtv = valueStr(dtE).trim(); if (dtv) res.fields.push({label: "Date modified (EXIF)", value: dtv}); }
+    if (artistE) { var ar = valueStr(artistE).trim(); if (ar) res.fields.push({label: "Artist", value: ar}); }
+
+    var exifPtr = find(e0, 0x8769);
+    if (exifPtr) {
+      var eo = t0 + u32(exifPtr.dataOff), e1 = readEntries(eo);
+      var dto = find(e1, 0x9003); if (dto) { var v = valueStr(dto).trim(); if (v) res.fields.push({label: "Date taken", value: v}); }
+      var lens = find(e1, 0xA434); if (lens) { var v2 = valueStr(lens).trim(); if (v2) res.fields.push({label: "Lens", value: v2}); }
+      var expE = find(e1, 0x829A); if (expE) { var v3 = valueNum(expE); if (v3 != null && v3 > 0) res.fields.push({label: "Exposure time", value: v3 < 1 ? "1/" + Math.round(1 / v3) + " s" : v3 + " s"}); }
+      var fnE = find(e1, 0x829D); if (fnE) { var v4 = valueNum(fnE); if (v4 != null) res.fields.push({label: "Aperture", value: "f/" + (Math.round(v4 * 10) / 10)}); }
+      var isoE = find(e1, 0x8827); if (isoE) { var v5 = valueNum(isoE); if (v5 != null) res.fields.push({label: "ISO", value: String(v5)}); }
+      var flE = find(e1, 0x920A); if (flE) { var v6 = valueNum(flE); if (v6 != null) res.fields.push({label: "Focal length", value: (Math.round(v6 * 10) / 10) + " mm"}); }
+    }
+
+    var gpsPtr = find(e0, 0x8825);
+    if (gpsPtr) {
+      var go = t0 + u32(gpsPtr.dataOff), g = readEntries(go);
+      var latRefE = find(g, 1), latE = find(g, 2), lonRefE = find(g, 3), lonE = find(g, 4), altRefE = find(g, 5), altE = find(g, 6);
+      if (latE && lonE) {
+        var latR = latRefE ? valueStr(latRefE).trim().toUpperCase() : "N";
+        var lonR = lonRefE ? valueStr(lonRefE).trim().toUpperCase() : "E";
+        var la = valueRationals(latE), lo = valueRationals(lonE);
+        if (la.length >= 3 && lo.length >= 3) {
+          var lat = la[0] + la[1] / 60 + la[2] / 3600; if (latR === "S") lat = -lat;
+          var lon = lo[0] + lo[1] / 60 + lo[2] / 3600; if (lonR === "W") lon = -lon;
+          res.gps = {lat: lat, lon: lon};
+          res.fields.push({label: "GPS latitude", value: lat.toFixed(6) + " (" + latR + " " + la[0] + "° " + la[1] + "' " + la[2].toFixed(1) + '")'});
+          res.fields.push({label: "GPS longitude", value: lon.toFixed(6) + " (" + lonR + " " + lo[0] + "° " + lo[1] + "' " + lo[2].toFixed(1) + '")'});
+        }
+      }
+      if (altE) {
+        var alt = valueNum(altE);
+        if (alt != null) {
+          var altRef = altRefE ? bytes[altRefE.dataOff] : 0;
+          var altVal = altRef === 1 ? -alt : alt;
+          res.fields.push({label: "GPS altitude", value: altVal.toFixed(1) + " m"});
+        }
+      }
+    }
+    return res;
+  }
+
+  /* ---------- Inspect image ---------- */
+  function inspectImage(bytes){
+    var info = {format: "other", fields: [], items: [], gps: null, width: 0, height: 0};
+    var fmt = detectFormat(bytes);
+    info.format = fmt;
+    if (fmt === "jpeg") {
+      var jp = parseJpeg(bytes);
+      for (var i = 0; i < jp.segs.length; i++) {
+        var s = jp.segs[i], m = s.marker;
+        if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC && s.dataEnd - s.dataStart >= 5) {
+          info.height = u16be(bytes, s.dataStart + 1);
+          info.width = u16be(bytes, s.dataStart + 3);
+        }
+        if (m === 0xE0) {
+          if (startsWithStr(bytes, s.dataStart, "JFIF\0")) { /* essential header */ }
+          else if (startsWithStr(bytes, s.dataStart, "JFXX\0")) info.items.push({label: "APP0 JFXX embedded thumbnail", kind: "thumb"});
+          else info.items.push({label: "APP0 extra segment", kind: "app"});
+        } else if (m === 0xE1) {
+          if (startsWithStr(bytes, s.dataStart, "Exif\0\0")) {
+            var ex = parseTiff(bytes, s.dataStart + 6, s.dataEnd);
+            info.fields = info.fields.concat(ex.fields);
+            if (ex.gps) info.gps = ex.gps;
+            info.items.push({label: "EXIF block (camera, date" + (ex.gps ? ", GPS" : "") + ")", kind: "exif"});
+          } else if (startsWithStr(bytes, s.dataStart, "http://ns.adobe.com/xap/1.0/\0") || startsWithStr(bytes, s.dataStart, "http://ns.adobe.com/xmp/extension/\0")) {
+            info.items.push({label: "XMP metadata", kind: "xmp"});
+            info.fields.push({label: "XMP metadata", value: "Present"});
+          } else {
+            info.items.push({label: "APP1 metadata segment", kind: "app"});
+          }
+        } else if (m === 0xE2) {
+          if (startsWithStr(bytes, s.dataStart, "ICC_PROFILE\0")) info.items.push({label: "ICC color profile", kind: "icc"});
+          else info.items.push({label: "APP2 metadata segment (FlashPix / MPF)", kind: "app"});
+        } else if (m === 0xED) {
+          info.items.push({label: "IPTC / Photoshop metadata (APP13)", kind: "app"});
+        } else if (m === 0xFE) {
+          var cmt = ""; var maxLen = Math.min(80, s.dataEnd - s.dataStart);
+          for (var c = 0; c < maxLen; c++) { var ch = bytes[s.dataStart + c]; if (ch >= 32 && ch < 127) cmt += String.fromCharCode(ch); }
+          info.items.push({label: "Comment segment" + (cmt ? ": " + cmt : ""), kind: "com"});
+        } else if (m >= 0xE3 && m <= 0xEF && m !== 0xEE && m !== 0xED) {
+          info.items.push({label: "APP" + (m - 0xE0) + " metadata segment", kind: "app"});
+        }
+      }
+    } else if (fmt === "png") {
+      var p = 8;
+      while (p + 12 <= bytes.length) {
+        var len = u32be(bytes, p), type = asciiAt(bytes, p + 4, 4);
+        var ds = p + 8, de = ds + len;
+        if (de + 4 > bytes.length) break;
+        if (type === "IHDR" && len >= 8) { info.width = u32be(bytes, ds); info.height = u32be(bytes, ds + 4); }
+        else if (type === "tEXt") {
+          var k = "", q = ds;
+          while (q < de && bytes[q] !== 0) { k += String.fromCharCode(bytes[q]); q++; }
+          var txt = ""; for (var t = q + 1; t < de && t < q + 1 + 120; t++) { var cc = bytes[t]; txt += (cc >= 32 && cc < 127) ? String.fromCharCode(cc) : " "; }
+          info.items.push({label: "PNG text chunk (tEXt) — " + k, kind: "text"});
+          info.fields.push({label: "PNG text: " + k, value: txt || "(empty)"});
+        } else if (type === "zTXt") {
+          var k2 = "", q2 = ds;
+          while (q2 < de && bytes[q2] !== 0) { k2 += String.fromCharCode(bytes[q2]); q2++; }
+          info.items.push({label: "PNG compressed text chunk (zTXt) — " + k2, kind: "text"});
+          info.fields.push({label: "PNG text (compressed): " + k2, value: "Present"});
+        } else if (type === "iTXt") {
+          var k3 = "", q3 = ds;
+          while (q3 < de && bytes[q3] !== 0) { k3 += String.fromCharCode(bytes[q3]); q3++; }
+          info.items.push({label: "PNG international text chunk (iTXt) — " + k3, kind: "text"});
+          info.fields.push({label: "PNG text (iTXt): " + k3, value: "Present"});
+        } else if (type === "eXIf") {
+          var ex2 = parseTiff(bytes, ds, de);
+          info.fields = info.fields.concat(ex2.fields);
+          if (ex2.gps) info.gps = ex2.gps;
+          info.items.push({label: "PNG eXIf block", kind: "exif"});
+        } else if (type === "tIME") {
+          info.items.push({label: "PNG last-modified time (tIME)", kind: "time"});
+        } else if (type === "iCCP") {
+          info.items.push({label: "ICC color profile (iCCP)", kind: "icc"});
+        }
+        p = de + 4;
+        if (type === "IEND") break;
+      }
+    } else if (fmt === "webp") {
+      var w = 12;
+      while (w + 8 <= bytes.length) {
+        var four = asciiAt(bytes, w, 4), sz = u32le(bytes, w + 4);
+        var wd = w + 8, we = wd + sz;
+        if (we > bytes.length) break;
+        if (four === "EXIF") {
+          var ex3 = parseTiff(bytes, wd, we);
+          info.fields = info.fields.concat(ex3.fields);
+          if (ex3.gps) info.gps = ex3.gps;
+          info.items.push({label: "WebP EXIF chunk" + (ex3.gps ? " (with GPS)" : ""), kind: "exif"});
+        } else if (four === "XMP ") {
+          info.items.push({label: "WebP XMP chunk", kind: "xmp"});
+          info.fields.push({label: "XMP metadata", value: "Present"});
+        } else if (four === "ICCP") {
+          info.items.push({label: "ICC color profile (ICCP)", kind: "icc"});
+        } else if (four === "VP8X" && sz >= 10) {
+          info.width = 1 + (bytes[wd + 4] | (bytes[wd + 5] << 8) | (bytes[wd + 6] << 16));
+          info.height = 1 + (bytes[wd + 7] | (bytes[wd + 8] << 8) | (bytes[wd + 9] << 16));
+        }
+        w = we + (sz % 2);
+      }
+    }
+    return info;
+  }
+
+  /* ---------- Strip metadata ---------- */
+  function stripJpeg(bytes, keepIcc){
+    var jp = parseJpeg(bytes);
+    var parts = [bytes.subarray(0, 2)];
+    var removed = [];
+    for (var i = 0; i < jp.segs.length; i++) {
+      var s = jp.segs[i], m = s.marker;
+      if (m === 0xDA) { parts.push(bytes.subarray(s.start)); break; }
+      var keep = true, label = "";
+      if (m === 0xE0) {
+        if (startsWithStr(bytes, s.dataStart, "JFIF\0")) keep = true;
+        else { keep = false; label = startsWithStr(bytes, s.dataStart, "JFXX\0") ? "APP0 JFXX thumbnail" : "APP0 extra segment"; }
+      } else if (m === 0xE1) {
+        keep = false;
+        if (startsWithStr(bytes, s.dataStart, "Exif\0\0")) label = "EXIF block (camera, date, GPS)";
+        else if (startsWithStr(bytes, s.dataStart, "http://ns.adobe.com/xap/1.0/\0")) label = "XMP metadata";
+        else if (startsWithStr(bytes, s.dataStart, "http://ns.adobe.com/xmp/extension/\0")) label = "XMP extension metadata";
+        else label = "APP1 metadata segment";
+      } else if (m === 0xE2) {
+        if (startsWithStr(bytes, s.dataStart, "ICC_PROFILE\0")) {
+          keep = !!keepIcc; if (!keep) label = "ICC color profile";
+        } else { keep = false; label = "APP2 metadata segment (FlashPix / MPF)"; }
+      } else if (m === 0xEE) {
+        keep = true; /* Adobe color transform marker, kept for correct colors */
+      } else if (m === 0xED) {
+        keep = false; label = "IPTC / Photoshop metadata (APP13)";
+      } else if (m === 0xFE) {
+        keep = false; label = "Comment segment";
+      } else if (m >= 0xE0 && m <= 0xEF) {
+        keep = false; label = "APP" + (m - 0xE0) + " metadata segment";
+      }
+      if (keep) parts.push(bytes.subarray(s.start, s.end));
+      else removed.push(label);
+    }
+    var out = concatBytes(parts);
+    return {bytes: out, removed: removed};
+  }
+
+  function stripPng(bytes, keepIcc){
+    var parts = [bytes.subarray(0, 8)];
+    var removed = [];
+    var p = 8;
+    while (p + 12 <= bytes.length) {
+      var len = u32be(bytes, p), type = asciiAt(bytes, p + 4, 4), end = p + 12 + len;
+      if (end > bytes.length) break;
+      var keep = true, label = "";
+      if (type === "tEXt") { keep = false; label = "PNG tEXt chunk"; }
+      else if (type === "zTXt") { keep = false; label = "PNG zTXt chunk"; }
+      else if (type === "iTXt") { keep = false; label = "PNG iTXt chunk"; }
+      else if (type === "eXIf") { keep = false; label = "PNG eXIf block"; }
+      else if (type === "tIME") { keep = false; label = "PNG tIME timestamp"; }
+      else if (type === "iCCP") { if (!keepIcc) { keep = false; label = "PNG iCCP color profile"; } }
+      if (keep) parts.push(bytes.subarray(p, end));
+      else removed.push(label);
+      p = end;
+      if (type === "IEND") break;
+    }
+    return {bytes: concatBytes(parts), removed: removed};
+  }
+
+  function stripWebp(bytes, keepIcc){
+    var parts = [];
+    var removed = [];
+    var w = 12, total = 4;
+    while (w + 8 <= bytes.length) {
+      var four = asciiAt(bytes, w, 4), sz = u32le(bytes, w + 4);
+      var chunkEnd = w + 8 + sz + (sz % 2);
+      if (chunkEnd > bytes.length) break;
+      var keep = true, label = "";
+      if (four === "EXIF") { keep = false; label = "WebP EXIF chunk"; }
+      else if (four === "XMP ") { keep = false; label = "WebP XMP chunk"; }
+      else if (four === "ICCP" && !keepIcc) { keep = false; label = "WebP ICC color profile"; }
+      if (keep) { parts.push(bytes.subarray(w, chunkEnd)); total += 8 + sz + (sz % 2); }
+      else removed.push(label);
+      w = chunkEnd;
+    }
+    var body = concatBytes(parts);
+    var head = new Uint8Array(12);
+    head[0] = 0x52; head[1] = 0x49; head[2] = 0x46; head[3] = 0x46;
+    head[4] = total & 0xFF; head[5] = (total >> 8) & 0xFF; head[6] = (total >> 16) & 0xFF; head[7] = (total >>> 24) & 0xFF;
+    head[8] = 0x57; head[9] = 0x45; head[10] = 0x42; head[11] = 0x50;
+    return {bytes: concatBytes([head, body]), removed: removed};
+  }
+
+  function concatBytes(parts){
+    var total = 0;
+    for (var i = 0; i < parts.length; i++) total += parts[i].length;
+    var out = new Uint8Array(total), off = 0;
+    for (var j = 0; j < parts.length; j++) { out.set(parts[j], off); off += parts[j].length; }
+    return out;
+  }
+
+  async function reencodeViaCanvas(bytes, type){
+    var blob = new Blob([bytes], {type: type || "image/png"});
+    var url = URL.createObjectURL(blob);
+    try {
+      var img = await new Promise(function(resolve, reject){
+        var im = new Image();
+        im.onload = function(){ resolve(im); };
+        im.onerror = function(){ reject(new Error("Could not decode this image in the browser.")); };
+        im.src = url;
+      });
+      var canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      var ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      var outBlob = await new Promise(function(resolve){ canvas.toBlob(resolve, "image/png"); });
+      var buf = await outBlob.arrayBuffer();
+      return {bytes: new Uint8Array(buf), removed: ["Re-encoded through a canvas (all metadata removed; file converted to PNG)"]};
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  /* ---------- UI ---------- */
+  function showError(msg){
+    var el = $("fileError");
+    if (!msg) { el.classList.add("hidden"); el.textContent = ""; return; }
+    el.textContent = msg; el.classList.remove("hidden");
+  }
+
+  function loadBytes(bytes, name, type){
+    showError("");
+    var fmt = detectFormat(bytes);
+    if (fmt === "other") {
+      // allow via canvas if the browser can decode it
+    }
+    var info;
+    try {
+      info = inspectImage(bytes);
+    } catch (e) {
+      showError("This file could not be read as a JPEG, PNG or WebP image. Try a different photo.");
+      return;
+    }
+    current = {name: name, bytes: bytes, type: type || "", info: info, cleaned: null};
+    $("stripResult").classList.add("hidden");
+
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = URL.createObjectURL(new Blob([bytes], {type: type || (fmt === "jpeg" ? "image/jpeg" : fmt === "png" ? "image/png" : "image/webp")}));
+    $("previewImg").src = previewUrl;
+
+    $("fileName").textContent = name;
+    var sizeText = fmtBytes(bytes.length) + " · " + (fmt === "jpeg" ? "JPEG" : fmt === "png" ? "PNG" : fmt === "webp" ? "WebP" : "other format");
+    if (info.width && info.height) sizeText += " · " + info.width + " × " + info.height + " px";
+    $("fileSize").textContent = sizeText;
+
+    // badges
+    var badges = "";
+    if (fmt === "other") {
+      badges += '<span class="badge warn">Unknown format — will re-encode via canvas</span>';
+    } else if (info.items.length === 0) {
+      badges += '<span class="badge good">No metadata found</span>';
+    } else {
+      if (info.gps) badges += '<span class="badge bad">GPS location found: ' + info.gps.lat.toFixed(6) + ", " + info.gps.lon.toFixed(6) + "</span>";
+      badges += '<span class="badge warn">' + info.items.length + " metadata item" + (info.items.length === 1 ? "" : "s") + " found</span>";
+    }
+    $("metaBadges").innerHTML = badges;
+
+    // fields table = info.fields + items list
+    var rows = "";
+    var fields = info.fields.slice();
+    if (fmt === "jpeg" || fmt === "png" || fmt === "webp") fields.push({label: "Metadata blocks to remove", value: info.items.map(function(it){ return it.label; }).join("; ") || "None"});
+    for (var i = 0; i < fields.length; i++) {
+      rows += "<tr><td>" + esc(fields[i].label) + "</td><td>" + esc(fields[i].value) + "</td></tr>";
+    }
+    $("metaTable").innerHTML = rows;
+    if (fields.length === 0) $("noMeta").classList.remove("hidden"); else $("noMeta").classList.add("hidden");
+
+    $("fileMeta").classList.remove("hidden");
+    $("stripBtn").disabled = false;
+  }
+
+  async function runStrip(){
+    if (!current) return;
+    var keepIcc = $("keepIcc").checked;
+    var fmt = detectFormat(current.bytes);
+    var res;
+    try {
+      if (fmt === "jpeg") res = stripJpeg(current.bytes, keepIcc);
+      else if (fmt === "png") res = stripPng(current.bytes, keepIcc);
+      else if (fmt === "webp") res = stripWebp(current.bytes, keepIcc);
+      else res = await reencodeViaCanvas(current.bytes, current.type);
+    } catch (e) {
+      showError("Could not process this file: " + (e && e.message ? e.message : "unknown error"));
+      return;
+    }
+    current.cleaned = res;
+
+    // Verify by re-inspecting output
+    var outInfo = null;
+    try { outInfo = inspectImage(res.bytes); } catch (e2) { outInfo = null; }
+    var remaining = outInfo ? outInfo.items.filter(function(it){ return it.kind !== "icc"; }).length : -1;
+    var iccKept = outInfo ? outInfo.items.filter(function(it){ return it.kind === "icc"; }).length : 0;
+    var gpsGone = outInfo ? !outInfo.gps : false;
+    var hadGps = !!(current.info && current.info.gps);
+
+    var ext = fmt === "jpeg" ? "jpg" : fmt === "png" ? "png" : fmt === "webp" ? "webp" : "png";
+    var baseName = current.name.replace(/\.[^.]+$/, "");
+    var outName = "cleaned-" + baseName + "." + ext;
+    if (cleanedUrl) URL.revokeObjectURL(cleanedUrl);
+    var outBlob = new Blob([res.bytes], {type: ext === "jpg" ? "image/jpeg" : ext === "png" ? "image/png" : "image/webp"});
+    cleanedUrl = URL.createObjectURL(outBlob);
+    $("downloadBtn").href = cleanedUrl;
+    $("downloadBtn").download = outName;
+
+    var removedCount = res.removed.length;
+    $("resultTitle").textContent = "Clean copy ready — " + outName;
+    var saved = current.bytes.length - res.bytes.length;
+    $("resultSummary").textContent = (removedCount > 0 ? "Removed " + removedCount + " metadata segment" + (removedCount === 1 ? "" : "s") : "Nothing needed removing") + ". File size: " + fmtBytes(current.bytes.length) + " → " + fmtBytes(res.bytes.length) + (saved > 0 ? " (−" + saved.toLocaleString("en-US") + " bytes)" : "") + ".";
+
+    var listHtml = "";
+    for (var i = 0; i < res.removed.length; i++) listHtml += "<li>" + esc(res.removed[i]) + "</li>";
+    if (keepIcc && iccKept > 0) listHtml += "<li>Kept: ICC color profile" + (iccKept > 1 ? " (" + iccKept + " segments)" : "") + "</li>";
+    $("removedList").innerHTML = listHtml;
+
+    var vnote;
+    if (outInfo && remaining === 0) {
+      vnote = "Verified: a second scan of the cleaned file found 0 metadata segments" + (iccKept > 0 ? " (ICC color profile kept)" : "") + "."
+        + (hadGps && gpsGone ? " No GPS location remains." : "");
+      $("verifyNote").className = "notice good";
+    } else if (fmt === "other") {
+      vnote = "Re-encoded through a canvas, so the new PNG contains no EXIF, GPS or text metadata.";
+      $("verifyNote").className = "notice good";
+    } else {
+      vnote = "Warning: the re-scan still found " + (remaining < 0 ? "unreadable structure" : remaining + " metadata item") + ". Review the downloaded file before sharing.";
+      $("verifyNote").className = "notice warn";
+    }
+    $("verifyNote").textContent = vnote;
+    $("stripResult").classList.remove("hidden");
+    $("stripResult").scrollIntoView({behavior: "smooth", block: "nearest"});
+  }
+
+  function handleFile(file){
+    if (!file) return;
+    if (!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name)) {
+      showError("Please choose an image file (JPEG, PNG or WebP).");
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(){
+      var bytes = new Uint8Array(reader.result);
+      loadBytes(bytes, file.name, file.type);
+    };
+    reader.onerror = function(){ showError("Could not read that file. Please try again."); };
+    reader.readAsArrayBuffer(file);
+  }
+
+  $("fileInput").addEventListener("change", function(e){
+    if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+  });
+  var dz = $("dropzone");
+  ["dragenter", "dragover"].forEach(function(ev){
+    dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.add("drag"); });
+  });
+  ["dragleave", "drop"].forEach(function(ev){
+    dz.addEventListener(ev, function(e){ e.preventDefault(); dz.classList.remove("drag"); });
+  });
+  dz.addEventListener("drop", function(e){
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+  });
+  $("stripBtn").addEventListener("click", runStrip);
+  $("resetBtn").addEventListener("click", function(){
+    $("fileInput").value = "";
+    $("fileMeta").classList.add("hidden");
+    $("stripResult").classList.add("hidden");
+    showError("");
+    $("stripBtn").disabled = true;
+    current = null;
+  });
+  $("tryExample").addEventListener("click", function(){
+    var bytes = b64ToBytes(SAMPLE_JPG_B64);
+    loadBytes(bytes, "sample-photo-exif.jpg", "image/jpeg");
+    $("fileMeta").scrollIntoView({behavior: "smooth", block: "start"});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-HRHTVW77CN');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UK Self-Employed Tax Calculator 2026/27 — Income Tax &amp; Class 4 NI</title>
+<meta name="description" content="Estimate your 2026/27 Self Assessment bill as a UK sole trader: income tax, Class 4 National Insurance, student loan repayments and the first-year payments on account cash trap. GOV.UK rates.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/uk-self-employed-tax-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="UK Self-Employed Tax Calculator 2026/27 — Income Tax &amp; Class 4 NI">
+<meta property="og:description" content="Estimate your 2026/27 Self Assessment bill as a UK sole trader: income tax, Class 4 National Insurance, student loan repayments and the first-year payments on account cash trap. GOV.UK rates.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/uk-self-employed-tax-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23184b84'/%3E%3Cpath d='M%2016%2046%20V%2018%20h%2022%20v%207%20H%2024%20v%205%20h%2012%20v%207%20H%2024%20v%209%20z' fill='%23fff'/%3E%3Cpath d='M%2014%2052%20c%206-3%2012-3%2018%200%20s%2012%203%2018%200' fill='none' stroke='%238fc1f0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* FreeToolBay tool pages — self-contained styles (matches the FreeToolBay hub look) */
+:root {
+  --bg: #f2f4f7;
+  --surface: #ffffff;
+  --line: #dce1e8;
+  --line-soft: #eaeef2;
+  --text: #18202b;
+  --muted: #586473;
+  --faint: #7a8492;
+  --brand: #184b84;
+  --brand-dark: #123a68;
+  --brand-soft: #eaf1f9;
+  --ok: #0c6b4f;
+  --ok-soft: #e7f3ee;
+  --warn: #8a5100;
+  --warn-soft: #fcf1e1;
+  --bad: #a52c22;
+  --bad-soft: #faeceb;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .04), 0 6px 20px rgba(16, 24, 40, .05);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid #9cc2ee; outline-offset: 2px;
+}
+h1, h2, h3, h4, p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+.wrap-narrow { max-width: 780px; margin: 0 auto; padding: 0 18px; }
+
+/* Header */
+.site-head { background: var(--surface); border-bottom: 1px solid var(--line); }
+.site-head .in {
+  max-width: 960px; margin: 0 auto; padding: 0 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 60px;
+}
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; color: var(--text); white-space: nowrap; flex: 0 0 auto; }
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 8px; background: var(--brand); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800;
+}
+.site-nav { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; white-space: nowrap;
+  font-size: 14px; font-weight: 600; color: var(--muted); border-radius: 8px;
+}
+.site-nav a:hover { background: var(--brand-soft); color: var(--brand-dark); text-decoration: none; }
+.site-nav a[aria-current="page"] { color: var(--brand-dark); }
+
+/* Tool head */
+.tool-head { padding: 26px 0 4px; }
+.crumbs { font-size: 13px; color: var(--muted); }
+.crumbs a { color: var(--muted); font-weight: 600; }
+.crumbs span { color: var(--faint); padding: 0 4px; }
+.tool-head h1 { margin-top: 8px; font-size: clamp(25px, 4.6vw, 33px); line-height: 1.27; letter-spacing: -0.03em; font-weight: 800; text-wrap: balance; }
+.tool-head .lead { margin-top: 8px; color: var(--muted); font-size: 15.5px; max-width: 720px; }
+.tool-head .basis-line { margin-top: 10px; font-size: 13px; color: var(--faint); }
+
+/* How to use box (directly above the input form, never collapsed) */
+.howto {
+  margin-top: 16px; background: var(--surface); border: 1px solid #bcd3ea; border-left: 5px solid var(--brand);
+  border-radius: var(--radius); padding: 16px 18px 14px; box-shadow: var(--shadow);
+}
+.howto-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; color: var(--brand-dark); }
+.howto-steps {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; letter-spacing: .02em;
+  color: var(--brand-dark); background: var(--brand-soft); border-radius: 999px; padding: 2px 10px; white-space: nowrap;
+}
+.howto-lead { margin-top: 6px; font-size: 14.5px; font-weight: 600; line-height: 1.5; color: #2b3644; }
+.howto-lead b { color: var(--brand-dark); }
+.howto ol { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: howto; }
+.howto li { position: relative; padding-left: 36px; font-size: 14.5px; line-height: 1.55; color: #2b3644; }
+.howto li::before {
+  content: counter(howto) "."; counter-increment: howto;
+  position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--brand); color: #fff; font-size: 13px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.howto li b { color: var(--text); }
+.howto-foot { margin-top: 14px; padding-top: 12px; border-top: 1px dashed #cfdceb; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.howto-foot .hint { font-size: 13px; color: var(--muted); flex: 1 1 200px; }
+
+/* Panels and fields */
+.panel {
+  margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; box-shadow: var(--shadow);
+}
+.panel h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 12px; }
+.panel + .panel { margin-top: 14px; }
+.field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.field > label, .field > .label { font-size: 13.5px; font-weight: 700; color: #374151; }
+.field .hint { font-size: 12.5px; color: var(--faint); line-height: 1.45; }
+.input, .select {
+  width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; font-size: 16px; font-variant-numeric: tabular-nums;
+}
+.input:focus, .select:focus { border-color: var(--brand); }
+.input-wrap { position: relative; }
+.input-wrap .unit { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--faint); pointer-events: none; }
+.input-wrap .input { padding-right: 44px; }
+.field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.field-row.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.field-row + .field-row, .field + .field, .field-row + .field, .field + .field-row { margin-top: 12px; }
+.field-row .field + .field { margin-top: 0; }
+
+.seg { display: inline-flex; background: #edf0f4; border-radius: 10px; padding: 3px; gap: 2px; width: 100%; }
+.seg button {
+  flex: 1 1 0; min-height: 44px; border: 0; background: transparent; border-radius: 8px;
+  font-size: 14px; font-weight: 700; color: var(--muted); padding: 0 8px;
+}
+.seg button[aria-pressed="true"] { background: #fff; color: var(--brand-dark); box-shadow: 0 1px 2px rgba(16,24,40,.12); }
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+.check input { width: 20px; height: 20px; accent-color: var(--brand); flex: 0 0 auto; }
+.check + .check { margin-left: 14px; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--brand);
+  background: var(--brand); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none;
+}
+.btn:hover { background: var(--brand-dark); text-decoration: none; }
+.btn.secondary { background: #fff; color: var(--brand-dark); border-color: var(--line); }
+.btn.secondary:hover { background: var(--brand-soft); }
+.btn.small { min-height: 44px; padding: 0 12px; font-size: 13.5px; }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* Result hero */
+.result-hero {
+  margin-top: 16px; background: #13273f; color: #fff; border-radius: var(--radius); padding: 20px 18px;
+}
+.result-hero .k { font-size: 13.5px; color: rgba(255,255,255,.78); font-weight: 600; }
+.result-hero .fig { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.result-hero .fig b { font-size: clamp(32px, 8vw, 42px); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.result-hero .fig .u { font-size: 20px; font-weight: 700; color: rgba(255,255,255,.8); }
+.result-hero .sub { margin-top: 6px; font-size: 13.5px; color: rgba(255,255,255,.8); }
+.result-hero .sub b { color: #fff; }
+.result-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.result-tiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.result-tiles > div { background: rgba(255,255,255,.1); border-radius: 10px; padding: 10px 11px; min-width: 0; }
+.result-tiles span { display: block; font-size: 12px; color: rgba(255,255,255,.78); }
+.result-tiles b { display: block; margin-top: 2px; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Tables */
+table.tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+table.tbl th, table.tbl td { padding: 10px 2px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+table.tbl th { font-size: 12.5px; color: var(--faint); font-weight: 700; }
+table.tbl td.num, table.tbl th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.tbl tr:last-child td { border-bottom: 0; }
+table.tbl td .sm { display: block; font-size: 12px; color: var(--faint); line-height: 1.4; white-space: normal; }
+table.tbl tr.total td { font-weight: 800; border-top: 2px solid var(--line); }
+table.tbl tr.current td { background: var(--brand-soft); font-weight: 700; }
+table.tbl th { white-space: nowrap; }
+.tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.note {
+  margin-top: 14px; background: #f7f9fb; border: 1px solid var(--line-soft); border-radius: 12px; padding: 14px 16px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.65;
+}
+.note b { color: var(--text); }
+.note ul { margin: 6px 0 0; padding-left: 18px; }
+.note li + li { margin-top: 3px; }
+.note.warn { background: var(--warn-soft); border-color: #f0dcbe; color: #6b4a16; }
+.note.warn b { color: #4d340c; }
+.note.ok { background: var(--ok-soft); border-color: #c6dfd2; color: #14523f; }
+.badge { display: inline-flex; align-items: center; border-radius: 999px; padding: 3px 10px; font-size: 12.5px; font-weight: 700; background: var(--brand-soft); color: var(--brand-dark); }
+.badge.ok { background: var(--ok-soft); color: var(--ok); }
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.bad { background: var(--bad-soft); color: var(--bad); }
+.badge.gray { background: #eef0f3; color: var(--muted); }
+
+/* FAQ */
+.faq { margin-top: 14px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+.faq details + details { margin-top: 8px; }
+.faq summary { min-height: 50px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q"; display: inline-flex; width: 22px; height: 22px; flex: 0 0 auto; align-items: center; justify-content: center; border-radius: 6px; background: var(--brand-soft); color: var(--brand-dark); font-size: 12px; font-weight: 800; }
+.faq details[open] summary { border-bottom: 1px solid var(--line-soft); }
+.faq .a { padding: 12px 0 16px; font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+.faq .a b { color: var(--text); }
+
+/* Other tools and footer */
+.other-tools { margin-top: 30px; }
+.other-tools h2 { font-size: 17px; font-weight: 800; margin-bottom: 10px; }
+.other-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.other-grid a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-decoration: none; }
+.other-grid a:hover { border-color: #b9d1ea; background: #fbfdff; }
+.other-grid b { display: block; font-size: 14.5px; color: var(--text); }
+.other-grid span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+.site-foot { margin-top: 36px; padding: 22px 0 calc(28px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); color: var(--faint); font-size: 12.5px; line-height: 1.7; }
+.site-foot .in { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+.site-foot a { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.section-head h2 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+.section-head p { font-size: 13.5px; color: var(--muted); }
+
+/* FreeToolBay additions for these tools */
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 4px 11px; background: #eef2f7; color: var(--muted); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.updated { font-size: 12.5px; color: var(--faint); }
+.ok-msg { font-size: 13px; font-weight: 700; color: var(--ok); align-self: center; }
+.err-box {
+  margin-top: 12px; background: var(--bad-soft); border: 1px solid #efc7c2; color: var(--bad);
+  border-radius: 10px; padding: 10px 12px; font-size: 13.5px; font-weight: 600;
+}
+.mini-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-size: 13px; font-weight: 700; color: var(--brand); background: none; border: 0; text-decoration: underline; }
+
+/* CSV tool */
+.dropzone {
+  border: 2px dashed #b9c7d8; border-radius: var(--radius); background: #f7fafd;
+  padding: 20px 16px; text-align: center; transition: border-color .15s ease, background .15s ease;
+}
+.dropzone.over { border-color: var(--brand); background: var(--brand-soft); }
+.dropzone b { display: block; font-size: 15.5px; }
+.dropzone span { display: block; font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+.dropzone .btn { margin-top: 12px; }
+.file-note { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+textarea.input { min-height: 150px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13.5px; line-height: 1.55; white-space: pre; overflow: auto; }
+.code-box {
+  margin-top: 12px; background: #0f1b2b; color: #e6edf5; border-radius: 12px; padding: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 13px; line-height: 1.55; white-space: pre; overflow: auto; max-height: 420px; max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+.code-box.placeholder { color: rgba(255,255,255,.5); }
+.file-name { font-weight: 700; color: var(--text); }
+
+@media (max-width: 700px) {
+  .tool-head { padding: 16px 0 2px; }
+  .crumbs { font-size: 12.5px; }
+  .tool-head h1 { margin-top: 6px; font-size: 22px; line-height: 1.24; }
+  .tool-head .lead { margin-top: 6px; font-size: 14px; line-height: 1.5; }
+  .tool-head .basis-line { margin-top: 8px; font-size: 12px; line-height: 1.45; }
+  .field-row, .field-row.three { grid-template-columns: 1fr 1fr; }
+  .field-row.three > :first-child { grid-column: 1 / -1; }
+  .result-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .result-tiles.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .result-tiles b { font-size: 13.5px; white-space: normal; overflow-wrap: anywhere; line-height: 1.3; }
+  .site-nav a { padding: 0 7px; font-size: 13px; }
+  .panel { padding: 15px; margin-top: 12px; }
+  .howto { margin-top: 12px; padding: 12px 12px 10px; }
+  .howto-title { font-size: 14.5px; gap: 6px; }
+  .howto-lead { margin-top: 4px; font-size: 13.5px; line-height: 1.45; }
+  .howto ol { margin-top: 8px; gap: 6px; }
+  .howto li { font-size: 13.5px; line-height: 1.48; padding-left: 32px; }
+  .howto li::before { width: 24px; height: 24px; font-size: 12px; top: 1px; }
+  .howto-foot { margin-top: 10px; padding-top: 8px; gap: 8px; }
+  .howto-foot .btn { width: 100%; }
+  .howto-foot .hint { flex-basis: 100%; font-size: 12px; line-height: 1.4; }
+}
+@media (max-width: 620px) {
+  .site-nav a.opt { display: none; }
+  .brand { font-size: 17px; }
+}
+@media (max-width: 480px) {
+  .result-tiles { grid-template-columns: 1fr; }
+  .result-tiles.four { grid-template-columns: 1fr; }
+  .result-tiles > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .result-tiles span { display: inline; white-space: normal; }
+  .result-tiles b { display: inline; font-size: 16px; white-space: nowrap; overflow: visible; text-overflow: clip; }
+}
+@media (max-width: 420px) {
+  .field-row, .field-row.three { grid-template-columns: 1fr; }
+  .field-row.three > :first-child { grid-column: auto; }
+}
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .site-head, .site-foot, .other-tools, .faq, .howto, .btn-row { display: none !important; }
+  .panel { border: 0; box-shadow: none; padding: 0; margin: 0; }
+}
+
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UK Self-Employed Tax Calculator 2026/27","url":"https://ddaa2244-crypto.github.io/freetoolbay/uk-self-employed-tax-calculator/","description":"Estimate your 2026/27 Self Assessment bill as a UK sole trader: income tax, Class 4 National Insurance, student loan repayments and the first-year payments on account cash trap. GOV.UK rates.","inLanguage":"en","applicationCategory":"FinanceApplication","operatingSystem":"Web browser (desktop, tablet, mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"featureList":["2026/27 UK income tax for England, Wales, Northern Ireland and Scotland","Class 4 National Insurance at 6% and 2%","Student loan plans 1, 2, 4, 5 and Postgraduate at 2026/27 thresholds","First-year payments on account cash trap and the 31 January 2028 bill","Runs 100% in the browser; nothing is uploaded"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much tax does a sole trader pay in the UK in 2026/27?","acceptedAnswer":{"@type":"Answer","text":"In England, Wales and Northern Ireland you pay income tax on profits above your £12,570 personal allowance: 20% up to £50,270, 40% from £50,271 to £125,140 and 45% above that. On top you pay Class 4 National Insurance of 6% on profits between £12,570 and £50,270 and 2% above £50,270. For example, £60,000 of profit has an income tax bill of £11,432 and Class 4 of £2,456.60, leaving £46,111.40 before any student loan."}},{"@type":"Question","name":"Do I still pay Class 2 National Insurance in 2026/27?","acceptedAnswer":{"@type":"Answer","text":"No. Class 2 contributions were abolished from April 2025. If your profits are £7,105 or more in 2026/27 they are treated as paid to protect your National Insurance record and you pay £0. Below £7,105 you pay nothing but can choose to pay voluntary Class 2 at £3.65 a week."}},{"@type":"Question","name":"What is the first-year payments on account cash trap?","acceptedAnswer":{"@type":"Answer","text":"If 2026/27 is your first year as a sole trader, your 2026/27 bill is due by 31 January 2028. When the income tax plus Class 4 bill is £1,000 or more, HMRC also asks for a first payment on account towards 2027/28 of 50% of that bill on the same day, with the second 50% due 31 July 2028. That means budgeting about 150% of your 2026/27 bill by 31 January 2028."}},{"@type":"Question","name":"How much do self-employed student loan repayments cost in 2026/27?","acceptedAnswer":{"@type":"Answer","text":"Through Self Assessment you repay 9% of total income above the annual threshold for Plans 1, 2, 4 and 5, or 6% for a Postgraduate Loan. For 2026/27 the thresholds are Plan 1 £26,900, Plan 2 £29,385, Plan 4 £33,795, Plan 5 £25,000 and Postgraduate £21,000. For example, £60,000 of income on Plan 2 is 9% of £30,615 = £2,755.35."}},{"@type":"Question","name":"Do Scottish income tax rates change my bill?","acceptedAnswer":{"@type":"Answer","text":"Yes. If you live in Scotland, income tax on your self-employed profit follows the 2026/27 Scottish bands: 19% starter, 20% basic, 21% intermediate, 42% higher, 45% advanced and 48% top rate, on taxable income above the £12,570 personal allowance. Class 4 National Insurance and student loan repayments use the same UK-wide rules."}},{"@type":"Question","name":"Is this UK tax calculator tax advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is an estimate for planning, using the 2026/27 rates and thresholds published on GOV.UK and mygov.scot and checked on 2026-12-23. It does not model pension contributions, Gift Aid, the trading allowance, capital allowances, dividends, VAT, other reliefs or the marriage allowance. Check your Self Assessment calculation or speak to an accountant before relying on a figure."}}]}</script>
+</head>
+<body>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">F</span>FreeToolBay</a>
+    <nav class="site-nav" aria-label="Free tools">
+      <a href="../">All tools</a>
+      <a href="../us-sales-tax-calculator/" class="opt">Sales tax</a>
+      <a href="../paypal-fee-calculator/" class="opt">PayPal fees</a>
+      <a href="../uk-self-employed-tax-calculator/" aria-current="page">UK tax</a>
+      <a href="../freelance-hourly-rate-calculator/" class="opt">Hourly rate</a>
+      <a href="../csv-to-json-converter/" class="opt">CSV to JSON</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-narrow">
+  <div class="tool-head">
+    <p class="crumbs"><a href="../">FreeToolBay</a><span>/</span>Finance &amp; Tax</p>
+    <h1>UK Self-Employed Tax Calculator — 2026/27 Income Tax and Class 4 National Insurance</h1>
+    <p class="lead">Enter your annual self-employed profit to estimate your 2026/27 Self Assessment bill: income tax, Class 4 National Insurance, student loan repayments and what you take home.</p>
+    <p class="basis-line">Tax year 2026/27 (6 April 2026 – 5 April 2027) · GOV.UK and mygov.scot rates, checked 2026-12-23 · inputs stay in your browser</p>
+  </div>
+
+  <section class="howto no-print" aria-label="How to use">
+    <h2 class="howto-title">How to use <span class="howto-steps" aria-hidden="true">1. → 2. → 3.</span></h2>
+    <p class="howto-lead">Type your <b>annual profit</b>, choose where you live and any student loan plan, and read your <b>tax and take-home</b>.</p>
+    <ol>
+      <li>Enter your <b>self-employed profit</b> for 2026/27 — income minus expenses.</li>
+      <li>Choose <b>England, Wales and Northern Ireland</b> or <b>Scotland</b>, and a <b>student loan plan</b> if you have one.</li>
+      <li>Read your <b>income tax</b>, <b>Class 4 NI</b>, <b>student loan</b> and <b>take-home</b> — plus the first-year cash trap due 31 January 2028.</li>
+    </ol>
+    <div class="howto-foot">
+      <button type="button" class="btn" id="exampleBtn">Try an example</button>
+      <span class="hint" id="exampleMsg">Fills £60,000 profit in England with a Plan 2 student loan.</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="UK self-employed tax calculator">
+    <h2>Your 2026/27 Self Assessment</h2>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="profit">Self-employed profit for 2026/27 (after expenses)</label>
+        <div class="input-wrap">
+          <input class="input" id="profit" type="text" inputmode="decimal" autocomplete="off" value="45000">
+          <span class="unit">GBP</span>
+        </div>
+        <span class="hint">Taxable trading profit before income tax and Class 4 NI.</span>
+      </div>
+      <div class="field">
+        <label for="region">Where do you live?</label>
+        <select class="select" id="region">
+          <option value="uk" selected>England, Wales or Northern Ireland</option>
+          <option value="scotland">Scotland</option>
+        </select>
+        <span class="hint">Scottish income tax bands apply to Scottish taxpayers.</span>
+      </div>
+    </div>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="plan">Student loan plan</label>
+        <select class="select" id="plan">
+          <option value="none" selected>No student loan</option>
+          <option value="plan1">Plan 1 — 9% above £26,900</option>
+          <option value="plan2">Plan 2 — 9% above £29,385</option>
+          <option value="plan4">Plan 4 — 9% above £33,795</option>
+          <option value="plan5">Plan 5 — 9% above £25,000</option>
+          <option value="pg">Postgraduate loan — 6% above £21,000</option>
+        </select>
+        <span class="hint">Repaid through Self Assessment on total income.</span>
+      </div>
+      <div class="field">
+        <label for="other">Other taxable income (job or pension, before tax)</label>
+        <div class="input-wrap">
+          <input class="input" id="other" type="text" inputmode="decimal" autocomplete="off" value="0">
+          <span class="unit">GBP</span>
+        </div>
+        <span class="hint">Optional. Leave at 0 if self-employment is your only income.</span>
+      </div>
+    </div>
+
+    <div class="result-hero" aria-live="polite">
+      <div class="k" id="heroK">Take-home from self-employment</div>
+      <div class="fig"><b id="heroVal">£0.00</b></div>
+      <div class="sub" id="heroSub"></div>
+      <div class="result-tiles four">
+        <div><span>Income tax</span><b id="tTax">£0.00</b></div>
+        <div><span>Class 4 NI</span><b id="tNi">£0.00</b></div>
+        <div><span>Student loan</span><b id="tLoan">£0.00</b></div>
+        <div><span>Effective rate</span><b id="tEff">0.0%</b></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary small" id="copyBtn">Copy summary</button>
+      <button type="button" class="btn secondary small" id="resetBtn">Reset</button>
+      <span class="ok-msg" id="copyMsg"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Tax breakdown">
+    <h2>Breakdown</h2>
+    <div class="tbl-scroll">
+      <table class="tbl" id="breakdown">
+        <thead><tr><th>Line</th><th class="num">Amount</th></tr></thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+    <div class="note warn" id="poaNote"></div>
+    <div class="note">
+      <b>What’s included — and what isn’t.</b>
+      <ul>
+        <li><b>Included:</b> income tax on self-employed profit (UK or Scottish 2026/27 bands), the £12,570 personal allowance with the £100,000 taper, Class 4 National Insurance, student loan repayments and the first-year payments on account estimate.</li>
+        <li><b>Not included:</b> pension contributions, Gift Aid, the £1,000 trading allowance (use it instead of expenses if your income is under £1,000), capital allowances, dividends, VAT, the marriage allowance, other reliefs, Class 2 voluntary contributions and payments already made on account.</li>
+        <li><b>Class 2:</b> abolished from April 2025. With profits of £7,105 or more in 2026/27 it is treated as paid and costs £0; below that it is voluntary at £3.65 a week.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="2026/27 rates used">
+    <h2>2026/27 rates and thresholds used</h2>
+    <div class="tbl-scroll">
+      <table class="tbl">
+        <thead><tr><th>Tax</th><th>Band or threshold (2026/27)</th><th class="num">Rate</th></tr></thead>
+        <tbody>
+          <tr><td>UK income tax (England, Wales, NI)</td><td>Personal allowance £12,570 · Basic £12,571–£50,270 · Higher £50,271–£125,140 · Additional over £125,140</td><td class="num">0% / 20% / 40% / 45%</td></tr>
+          <tr><td>Scottish income tax</td><td>Starter £12,571–£16,537 · Basic £16,538–£29,526 · Intermediate £29,527–£43,662 · Higher £43,663–£75,000 · Advanced £75,001–£125,140 · Top over £125,140</td><td class="num">19% / 20% / 21% / 42% / 45% / 48%</td></tr>
+          <tr><td>Class 4 National Insurance</td><td>Profits £12,570–£50,270 · above £50,270</td><td class="num">6% · 2%</td></tr>
+          <tr><td>Class 2 National Insurance</td><td>Small profits threshold £7,105 · voluntary below it (£3.65 a week)</td><td class="num">£0</td></tr>
+          <tr><td>Personal allowance taper</td><td>£1 less allowance for every £2 of income over £100,000 (gone at £125,140)</td><td class="num">—</td></tr>
+          <tr><td>Student loan — Plan 1 / 2 / 4 / 5</td><td>Above £26,900 / £29,385 / £33,795 / £25,000</td><td class="num">9%</td></tr>
+          <tr><td>Student loan — Postgraduate</td><td>Above £21,000</td><td class="num">6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="updated" style="margin-top:10px">Sources: GOV.UK <a href="https://www.gov.uk/income-tax-rates" rel="noopener nofollow" target="_blank">Income Tax rates and Personal Allowances</a>, <a href="https://www.gov.uk/self-employed-national-insurance-rates" rel="noopener nofollow" target="_blank">Self-employed National Insurance rates</a>, <a href="https://www.gov.uk/repaying-your-student-loan/what-you-pay" rel="noopener nofollow" target="_blank">Student loan repayments</a> and HM Treasury <a href="https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar/annex-a-rates-and-allowances" rel="noopener nofollow" target="_blank">Annex A: rates and allowances</a>; Scottish rates from <a href="https://www.gov.scot/publications/scottish-income-tax-rates-and-bands/pages/2026-to-2027/" rel="noopener nofollow" target="_blank">gov.scot</a>. Checked 2026-12-23.</p>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <div class="section-head" style="margin-top:26px"><h2>Frequently asked questions</h2></div>
+    <div class="faq">
+      <details><summary>How much tax does a sole trader pay in the UK in 2026/27?</summary><div class="a">In England, Wales and Northern Ireland you pay income tax on profits above your <b>£12,570 personal allowance</b>: 20% up to £50,270, 40% from £50,271 to £125,140 and 45% above that. On top you pay <b>Class 4 National Insurance</b> of 6% on profits between £12,570 and £50,270 and 2% above £50,270. For example, £60,000 of profit has an income tax bill of <b>£11,432</b> and Class 4 of <b>£2,456.60</b>, leaving <b>£46,111.40</b> before any student loan.</div></details>
+      <details><summary>Do I still pay Class 2 National Insurance in 2026/27?</summary><div class="a">No. Class 2 contributions were abolished from April 2025. If your profits are <b>£7,105 or more</b> in 2026/27 they are treated as paid to protect your National Insurance record and you pay <b>£0</b>. Below £7,105 you pay nothing but can choose to pay voluntary Class 2 at £3.65 a week.</div></details>
+      <details><summary>What is the first-year payments on account cash trap?</summary><div class="a">If 2026/27 is your first year as a sole trader, your 2026/27 bill is due by <b>31 January 2028</b>. When the income tax plus Class 4 bill is <b>£1,000 or more</b>, HMRC also asks for a first payment on account towards 2027/28 of <b>50% of that bill</b> on the same day, with the second 50% due <b>31 July 2028</b>. That means budgeting about <b>150% of your 2026/27 bill</b> by 31 January 2028.</div></details>
+      <details><summary>How much do self-employed student loan repayments cost in 2026/27?</summary><div class="a">Through Self Assessment you repay <b>9% of total income above the annual threshold</b> for Plans 1, 2, 4 and 5, or <b>6%</b> for a Postgraduate Loan. For 2026/27 the thresholds are Plan 1 £26,900, Plan 2 £29,385, Plan 4 £33,795, Plan 5 £25,000 and Postgraduate £21,000. For example, £60,000 of income on Plan 2 is 9% of £30,615 = <b>£2,755.35</b>.</div></details>
+      <details><summary>Do Scottish income tax rates change my bill?</summary><div class="a">Yes. If you live in Scotland, income tax on your self-employed profit follows the 2026/27 Scottish bands: <b>19% starter, 20% basic, 21% intermediate, 42% higher, 45% advanced and 48% top rate</b>, on taxable income above the £12,570 personal allowance. Class 4 National Insurance and student loan repayments use the same UK-wide rules.</div></details>
+      <details><summary>Is this UK tax calculator tax advice?</summary><div class="a">No. It is an estimate for planning, using the 2026/27 rates and thresholds published on GOV.UK and mygov.scot and checked on 2026-12-23. It does not model pension contributions, Gift Aid, the trading allowance, capital allowances, dividends, VAT, other reliefs or the marriage allowance. Check your Self Assessment calculation or speak to an accountant before relying on a figure.</div></details>
+    </div>
+  </section>
+
+  <section class="other-tools">
+    <h2>More free tools on FreeToolBay</h2>
+    <div class="other-grid">
+      <a href="../us-sales-tax-calculator/"><b>US Sales Tax Calculator</b><span>State and local sales tax, add or reverse</span></a>
+      <a href="../paypal-fee-calculator/"><b>PayPal Fee Calculator</b><span>Fees and reverse for US PayPal</span></a>
+      <a href="../freelance-hourly-rate-calculator/"><b>Freelance Hourly Rate Calculator</b><span>Turn take-home into an hourly rate</span></a>
+      <a href="../csv-to-json-converter/"><b>CSV to JSON Converter</b><span>Convert CSV in your browser</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <p>FreeToolBay — free calculators that run in your browser. Estimates only; not tax, legal or accounting advice. Based on 2026/27 rates and thresholds published on GOV.UK and mygov.scot, checked 2026-12-23; rates and thresholds can change. Nothing you type leaves this page.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var PA = 12570, TAPER_START = 100000, NI_LPL = 12570, NI_UPL = 50270;
+  var UK_BANDS = [
+    { name: 'Basic rate', r: 0.20, w: 37700 },
+    { name: 'Higher rate', r: 0.40, w: 87440 },
+    { name: 'Additional rate', r: 0.45, w: Infinity }
+  ];
+  var SCOT_BANDS = [
+    { name: 'Starter rate', r: 0.19, w: 3967 },
+    { name: 'Scottish basic rate', r: 0.20, w: 12989 },
+    { name: 'Intermediate rate', r: 0.21, w: 14136 },
+    { name: 'Higher rate', r: 0.42, w: 31338 },
+    { name: 'Advanced rate', r: 0.45, w: 50140 },
+    { name: 'Top rate', r: 0.48, w: Infinity }
+  ];
+  var LOANS = {
+    none: null,
+    plan1: { name: 'Plan 1', threshold: 26900, rate: 0.09 },
+    plan2: { name: 'Plan 2', threshold: 29385, rate: 0.09 },
+    plan4: { name: 'Plan 4', threshold: 33795, rate: 0.09 },
+    plan5: { name: 'Plan 5', threshold: 25000, rate: 0.09 },
+    pg: { name: 'Postgraduate loan', threshold: 21000, rate: 0.06 }
+  };
+
+  function num(v) {
+    var s = String(v == null ? '' : v).replace(/[£$,\s]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function money(n) {
+    var neg = n < 0;
+    var s = Math.abs(n).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (neg ? '-£' : '£') + s;
+  }
+  function r2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function pct(n) { return (n * 100).toFixed(1) + '%'; }
+
+  function calcTax(income, bands) {
+    var pa = Math.max(0, PA - Math.max(0, (income - TAPER_START) / 2));
+    var taxable = Math.max(0, income - pa);
+    var left = taxable, tax = 0, rows = [];
+    for (var i = 0; i < bands.length; i++) {
+      var b = bands[i], amt = Math.min(left, b.w);
+      if (amt > 0) { tax += amt * b.r; rows.push({ name: b.name, rate: b.r, amt: amt, tax: amt * b.r }); left -= amt; }
+      if (left <= 0) break;
+    }
+    return { pa: pa, taxable: taxable, tax: tax, rows: rows };
+  }
+
+  function readInputs() {
+    return {
+      profit: num($('profit').value),
+      other: num($('other').value),
+      bands: $('region').value === 'scotland' ? SCOT_BANDS : UK_BANDS,
+      loan: LOANS[$('plan').value] || null,
+      scot: $('region').value === 'scotland'
+    };
+  }
+
+  function compute(x) {
+    var total = x.profit + x.other;
+    var tAll = calcTax(total, x.bands);
+    var tOther = x.other > 0 ? calcTax(x.other, x.bands) : { tax: 0, pa: 0, taxable: 0, rows: [] };
+    var incomeTax = Math.max(0, tAll.tax - tOther.tax);
+    var ni6 = 0.06 * Math.max(0, Math.min(x.profit, NI_UPL) - NI_LPL);
+    var ni2 = 0.02 * Math.max(0, x.profit - NI_UPL);
+    var ni = ni6 + ni2;
+    var loan = x.loan ? Math.max(0, (total - x.loan.threshold) * x.loan.rate) : 0;
+    var deductions = incomeTax + ni + loan;
+    var takeHome = x.profit - deductions;
+    var bill = incomeTax + ni;
+    var poa = bill >= 1000 ? bill / 2 : 0;
+    return {
+      total: total, tAll: tAll, tOther: tOther, incomeTax: incomeTax, ni6: ni6, ni2: ni2, ni: ni,
+      loan: loan, deductions: deductions, takeHome: takeHome, bill: bill, poa: poa,
+      effRate: x.profit > 0 ? deductions / x.profit : 0
+    };
+  }
+
+  function row(label, val, cls) { return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td class="num">' + val + '</td></tr>'; }
+
+  function render() {
+    var x = readInputs(), c = compute(x), r = c.tAll;
+    $('heroVal').textContent = money(c.takeHome);
+    $('heroK').textContent = 'Take-home from self-employment';
+    $('heroSub').innerHTML = 'Out of <b>' + money(x.profit) + '</b> of profit, HMRC gets <b>' + money(c.deductions) + '</b> (' + pct(c.effRate) + ')' +
+      (c.loan > 0 ? ', including a student loan repayment of <b>' + money(c.loan) + '</b>' : '') + '.';
+    $('tTax').textContent = money(c.incomeTax);
+    $('tNi').textContent = money(c.ni);
+    $('tLoan').textContent = money(c.loan);
+    $('tEff').textContent = pct(c.effRate);
+
+    var rows = '';
+    rows += row('Self-employed profit (after expenses)', money(x.profit));
+    if (x.other > 0) rows += row('Other taxable income (job or pension)', money(x.other));
+    rows += row('<b>Total income</b>', '<b>' + money(c.total) + '</b>', 'total');
+    rows += row('Personal allowance' + (r.pa < PA ? ' (reduced above £100,000)' : ''), money(r.pa));
+    rows += row('Taxable income', money(r.taxable));
+
+    r.rows.forEach(function (b) {
+      rows += row(b.name + ' ' + Math.round(b.rate * 100) + '% on ' + money(b.amt), money(b.tax));
+    });
+    rows += row('<b>Income tax on total income</b>', '<b>' + money(r.tax) + '</b>', 'total');
+    if (x.other > 0) {
+      rows += row('Less income tax on other income', '−' + money(c.tOther.tax));
+      rows += row('<b>Income tax on self-employed profit</b>', '<b>' + money(c.incomeTax) + '</b>', 'total');
+    }
+
+    if (c.ni6 > 0) rows += row('Class 4 NI 6% on ' + money(Math.max(0, Math.min(x.profit, NI_UPL) - NI_LPL)) + ' (£12,570–£50,270)', money(c.ni6));
+    if (c.ni2 > 0) rows += row('Class 4 NI 2% on ' + money(Math.max(0, x.profit - NI_UPL)) + ' (above £50,270)', money(c.ni2));
+    rows += row('<b>Class 4 National Insurance</b>', '<b>' + money(c.ni) + '</b>', 'total');
+
+    if (x.loan) {
+      var over = Math.max(0, c.total - x.loan.threshold);
+      rows += row('Student loan ' + x.loan.name + ' ' + Math.round(x.loan.rate * 100) + '% on ' + money(over) + ' above ' + money(x.loan.threshold), money(c.loan));
+      rows += row('<b>Student loan repayment</b>', '<b>' + money(c.loan) + '</b>', 'total');
+    }
+
+    rows += row('<b>Total deductions</b>', '<b>' + money(c.deductions) + '</b>', 'total');
+    rows += row('<b>Take-home from self-employment</b>', '<b>' + money(c.takeHome) + '</b>', 'total');
+    rows += row('Take-home per month', money(c.takeHome / 12));
+    rows += row('Take-home per week', money(c.takeHome / 52));
+    rows += row('Your 2026/27 bill (income tax + Class 4 NI, before student loan)', money(c.bill));
+    $('breakdownBody').innerHTML = rows;
+
+    if (c.bill >= 1000) {
+      $('poaNote').innerHTML = '<b>First-year payments on account cash trap.</b> If 2026/27 is your first year as a sole trader, your 2026/27 bill (' + money(c.bill) +
+        ') is due by <b>31 January 2028</b>. Because the bill is £1,000 or more and nothing was taxed at source, HMRC also asks for a <b>first payment on account</b> towards 2027/28 of 50% of that bill (' +
+        money(c.poa) + ') on the same day, with the second 50% due 31 July 2028. <b>Budget about ' + money(c.bill + c.poa) + ' (150%) by 31 January 2028.</b>';
+    } else {
+      $('poaNote').innerHTML = '<b>No payments on account.</b> Your 2026/27 bill (income tax + Class 4 NI) is ' + money(c.bill) + ', below the £1,000 threshold, so HMRC will not ask for payments on account — your bill for 2026/27 is due by 31 January 2028.';
+    }
+  }
+
+  ['profit', 'other'].forEach(function (id) { $(id).addEventListener('input', render); });
+  ['region', 'plan'].forEach(function (id) { $(id).addEventListener('change', render); });
+
+  $('exampleBtn').addEventListener('click', function () {
+    $('profit').value = '60000';
+    $('region').value = 'uk';
+    $('plan').value = 'plan2';
+    $('other').value = '0';
+    render();
+    $('exampleMsg').textContent = 'Example loaded: £60,000 profit, England, Plan 2 student loan → £11,432 tax + £2,456.60 NI + £2,755.35 loan = £43,356.05 take-home.';
+    $('exampleMsg').style.color = 'var(--ok)';
+  });
+
+  $('resetBtn').addEventListener('click', function () {
+    $('profit').value = '45000';
+    $('region').value = 'uk';
+    $('plan').value = 'none';
+    $('other').value = '0';
+    $('copyMsg').textContent = '';
+    render();
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    var x = readInputs(), c = compute(x);
+    var text = 'UK self-employed tax estimate 2026/27 (FreeToolBay, rates checked 2026-12-23)\n' +
+      'Profit: ' + money(x.profit) + (x.other > 0 ? '\nOther income: ' + money(x.other) : '') + '\nRegion: ' + (x.scot ? 'Scotland' : 'England, Wales and Northern Ireland') + '\n' +
+      'Income tax: ' + money(c.incomeTax) + '\nClass 4 NI: ' + money(c.ni) + '\nStudent loan: ' + money(c.loan) + '\n' +
+      'Total deductions: ' + money(c.deductions) + ' (' + pct(c.effRate) + ')\nTake-home: ' + money(c.takeHome);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { $('copyMsg').textContent = 'Summary copied.'; });
+    } else { $('copyMsg').textContent = 'Clipboard not available in this browser.'; }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
