@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-HRHTVW77CN');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Marketplace Payout Comparison — Etsy vs TikTok Shop vs Shopify (Free)</title>
+<meta name="description" content="Compare Etsy, TikTok Shop and Shopify payouts from your CSV statements: fees, refunds, net payout and effective fee rate. Free and in your browser.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/marketplace-payout-comparison-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="Marketplace Payout Comparison — Etsy vs TikTok Shop vs Shopify (Free)">
+<meta property="og:description" content="Compare Etsy, TikTok Shop and Shopify payouts from your CSV statements: fees, refunds, net payout and effective fee rate. Free and in your browser.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/marketplace-payout-comparison-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Marketplace Payout Comparison","url":"https://ddaa2244-crypto.github.io/freetoolbay/marketplace-payout-comparison-calculator/","description":"Compare Etsy, TikTok Shop and Shopify payouts from your CSV statements: fees, refunds, net payout and effective fee rate. Free and in your browser.","inLanguage":"en","applicationCategory":"BusinessApplication","operatingSystem":"Web browser (desktop, tablet, mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Local CSV upload and drag-and-drop (nothing is uploaded)","Manual entry or built-in sample data","Effective fee rate, refund rate and net payout per channel","Ranked comparison table and fee-rate bars"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my CSV uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Each file is read with JavaScript in your browser and parsed on your device. Nothing is uploaded, nothing is stored, and closing the tab clears the data."}},{"@type":"Question","name":"Which CSV columns does the comparison read?","acceptedAnswer":{"@type":"Answer","text":"It looks for a channel or platform column, orders, gross sales, fees, refunds and an optional net payout column. Common header names such as platform, revenue, fee, refund_amount, payout and net are recognized automatically. If there is no channel column, the file name is used as the channel. You can also use the template: channel, orders, gross_sales, fees, refunds, net_payout."}},{"@type":"Question","name":"How is the effective fee rate calculated?","acceptedAnswer":{"@type":"Answer","text":"Effective fee rate is fees divided by gross sales. Refunds are shown separately as a percentage of gross sales, and total leakage is (fees + refunds) divided by gross sales. If a statement already gives a net payout, that figure is used for net payout and the fee rate still comes from the fees column."}},{"@type":"Question","name":"Can I compare Etsy, TikTok Shop and Shopify statements with different layouts?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each platform exports its own layout, so paste the totals into the manual table or shape your export into the simple template. The tool aggregates multiple rows per file (for example one row per order) by summing orders, gross sales, fees and refunds."}},{"@type":"Question","name":"Can I compare just two channels?","acceptedAnswer":{"@type":"Answer","text":"Yes. Remove a row or leave its gross sales empty and it is skipped in the comparison. You can add as many channels as you sell on."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FreeToolBay","item":"https://ddaa2244-crypto.github.io/freetoolbay/"},{"@type":"ListItem","position":2,"name":"Marketplace Payout Comparison","item":"https://ddaa2244-crypto.github.io/freetoolbay/marketplace-payout-comparison-calculator/"}]}</script>
+</head>
+<body>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">F</span>FreeToolBay</a>
+    <nav class="site-nav" aria-label="Free tools">
+      <a href="../">All tools</a>
+      <a href="../etsy-fee-calculator/" class="opt">Etsy fees</a>
+      <a href="../stripe-fee-calculator/" class="opt">Stripe fees</a>
+      <a href="../stripe-refund-fee-calculator/" class="opt">Refunds</a>
+      <a href="../marketplace-payout-comparison-calculator/" aria-current="page">Payouts</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-narrow">
+  <div class="tool-head">
+    <p class="crumbs"><a href="../">FreeToolBay</a><span>/</span>Selling &amp; Marketing</p>
+    <h1>Multi-Channel Payout Comparison — Drop Three Statements, See What You Really Kept</h1>
+    <p class="lead">Upload your Etsy, TikTok Shop and Shopify CSV statements, or type the numbers in — compare gross sales, fees, refunds, net payout and effective fee rate side by side. The files are parsed in your browser and never uploaded.</p>
+    <p class="basis-line">Works with the FreeToolBay payout template or any CSV with recognizable columns · updated 2026-12-23 · files stay on your device</p>
+  </div>
+
+  <section class="howto no-print" aria-label="How to use">
+    <p class="howto-lead">Put your channels side by side and see <b>which one really costs you the most</b> — using the statements you already have, without uploading them anywhere.</p>
+    <ol>
+      <li><b>Drop your CSV files</b> into the box below (one per channel) — or type the totals into the table, or press the example button to see it working.</li>
+      <li>Check the numbers. Every cell in the table is editable, so you can fix a column or add a channel by hand.</li>
+      <li>Read the <b>effective fee rate</b> and <b>net payout</b> for each channel — the cheapest channel is marked green.</li>
+    </ol>
+    <div class="howto-foot">
+      <button type="button" class="btn" id="exampleBtn">Try an example</button>
+      <span class="hint" id="exampleMsg">Loads sample statements for Etsy, TikTok Shop and Shopify so you can see the comparison.</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Upload CSV statements">
+    <h2>1. Drop your CSV files (parsed in your browser — nothing is uploaded)</h2>
+    <div class="dropzone" id="dropzone">
+      <b>Drag and drop your CSV files here</b>
+      <span>One file per channel, or one file with a channel column · .csv, .tsv or .txt</span>
+      <input type="file" id="fileInput" accept=".csv,.tsv,.txt,text/csv" multiple hidden>
+      <button type="button" class="btn" id="pickBtn">Choose files</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn secondary small" id="templateBtn">Download CSV template</button>
+      <span class="hint" style="align-self:center;font-size:13px;color:var(--faint)">Columns: channel, orders, gross_sales, fees, refunds, net_payout (net_payout can be left blank).</span>
+    </div>
+    <ul class="file-list" id="fileList"></ul>
+    <p class="file-note" id="uploadMsg" aria-live="polite"></p>
+    <p class="hint" id="parseLog" style="font-size:12.5px;color:var(--faint);margin-top:6px"></p>
+  </section>
+
+  <section class="panel" aria-label="Channels to compare">
+    <h2>2. Channels to compare (editable)</h2>
+    <div class="tbl-scroll">
+      <table class="tbl" id="channelsTable">
+        <thead><tr><th>Channel</th><th class="num">Orders</th><th class="num">Gross sales $</th><th class="num">Fees $</th><th class="num">Refunds $</th><th class="num">Net payout $ <span style="font-weight:400">(optional)</span></th><th class="sel">Remove</th></tr></thead>
+        <tbody id="channelsBody"></tbody>
+      </table>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn secondary small" id="addRowBtn">+ Add channel</button>
+      <button type="button" class="btn secondary small" id="sampleBtn">Load sample data</button>
+      <button type="button" class="btn secondary small" id="clearBtn">Clear all</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Comparison result">
+    <h2>3. What you kept</h2>
+    <div class="result-hero" aria-live="polite">
+      <div class="k">Total net payout across all channels</div>
+      <div class="fig"><b id="heroVal">$0.00</b></div>
+      <div class="sub" id="heroSub">Load your statements or press Try an example to begin.</div>
+      <div class="result-tiles">
+        <div><span>Lowest fee rate</span><b id="tBest">—</b></div>
+        <div><span>Highest refund leakage</span><b id="tRefund">—</b></div>
+        <div><span>Top channel by payout</span><b id="tTop">—</b></div>
+      </div>
+    </div>
+
+    <div id="resultWrap" hidden>
+      <div class="tbl-scroll" style="margin-top:16px">
+        <table class="tbl" id="resultTable">
+          <thead><tr><th>Channel</th><th class="num">Orders</th><th class="num">Gross</th><th class="num">Fees</th><th class="num">Refunds</th><th class="num">Net payout</th><th class="num">Fee rate</th></tr></thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+      <h3 style="font-size:15px;font-weight:800;margin-top:18px">Effective fee rate by channel (fees ÷ gross sales)</h3>
+      <div id="bars"></div>
+      <div class="note">
+        <b>How to read this.</b>
+        <ul>
+          <li><b>Effective fee rate</b> = fees ÷ gross sales. <b>Refund leakage</b> = refunds ÷ gross sales. <b>Total leakage</b> = (fees + refunds) ÷ gross sales.</li>
+          <li>Net payout uses the <b>Net payout</b> column when you provide it; otherwise it is gross sales − fees − refunds.</li>
+          <li>Channels are ranked by net payout. The lowest fee rate is green, the highest fee rate is red.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <div class="section-head" style="margin-top:26px"><h2 style="font-size:20px;font-weight:800">Frequently asked questions</h2></div>
+    <div class="faq">
+      <details><summary>Is my CSV uploaded to a server?</summary><div class="a">No. Each file is read with JavaScript in your browser and parsed on your device. Nothing is uploaded, nothing is stored, and closing the tab clears the data.</div></details>
+      <details><summary>Which CSV columns does the comparison read?</summary><div class="a">It looks for a <b>channel</b> or <b>platform</b> column, <b>orders</b>, <b>gross sales</b>, <b>fees</b>, <b>refunds</b> and an optional <b>net payout</b> column. Common header names such as platform, revenue, fee, refund_amount, payout and net are recognized automatically. If there is no channel column, the file name is used as the channel. You can also use the template: <code>channel, orders, gross_sales, fees, refunds, net_payout</code>.</div></details>
+      <details><summary>How is the effective fee rate calculated?</summary><div class="a">Effective fee rate is <b>fees ÷ gross sales</b>. Refunds are shown separately as a percentage of gross sales, and total leakage is (fees + refunds) ÷ gross sales. If a statement already gives a net payout, that figure is used for net payout and the fee rate still comes from the fees column.</div></details>
+      <details><summary>Can I compare Etsy, TikTok Shop and Shopify statements with different layouts?</summary><div class="a">Yes. Each platform exports its own layout, so paste the totals into the manual table or shape your export into the simple template. The tool aggregates multiple rows per file (for example one row per order) by summing orders, gross sales, fees and refunds.</div></details>
+      <details><summary>Can I compare just two channels?</summary><div class="a">Yes. Remove a row or leave its gross sales empty and it is skipped in the comparison. You can add as many channels as you sell on.</div></details>
+    </div>
+  </section>
+
+  <section class="other-tools">
+    <h2>More free tools on FreeToolBay</h2>
+    <div class="other-grid">
+      <a href="../etsy-fee-calculator/"><b>Etsy Fee Calculator</b><span>Every Etsy fee on one order</span></a>
+      <a href="../stripe-fee-calculator/"><b>Stripe Fee Calculator</b><span>2.9% + $0.30 and reverse</span></a>
+      <a href="../stripe-refund-fee-calculator/"><b>Stripe Refund Fee Calculator</b><span>What one refund really costs</span></a>
+      <a href="../youtube-sponsorship-rate-calculator/"><b>YouTube Sponsorship Rate Calculator</b><span>What to charge for a brand deal</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <p>FreeToolBay — free calculators that run in your browser. Estimates only; not tax, legal or accounting advice. CSV files are read locally and never uploaded. Nothing you type leaves this page.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { rows: [] };
+
+  function money(n) {
+    var neg = n < 0;
+    var s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (neg ? '-$' : '$') + s;
+  }
+  function money0(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+  function pct(n) { return (n * 100).toFixed(1) + '%'; }
+  function parseNum(s) {
+    if (typeof s === 'number') return isFinite(s) ? s : 0;
+    if (s == null) return 0;
+    var t = String(s).trim();
+    if (!t) return 0;
+    var neg = /^\(.*\)$/.test(t);
+    t = t.replace(/[()$€£₩,\s]/g, '').replace(/[%]/g, '');
+    var v = parseFloat(t);
+    if (!isFinite(v)) return 0;
+    return neg ? -v : v;
+  }
+  function round2(n) { return Math.round(n * 100) / 100; }
+
+  function blankRow(name) { return { name: name || '', orders: '', gross: '', fees: '', refunds: '', net: '' }; }
+
+  function renderTable() {
+    var html = '';
+    state.rows.forEach(function (r, i) {
+      html += '<tr data-i="' + i + '">' +
+        '<td class="ch-name"><input type="text" data-f="name" value="' + escAttr(r.name) + '" aria-label="Channel name" placeholder="Channel"></td>' +
+        '<td><input type="text" inputmode="numeric" data-f="orders" value="' + escAttr(r.orders) + '" aria-label="Orders"></td>' +
+        '<td><input type="text" inputmode="decimal" data-f="gross" value="' + escAttr(r.gross) + '" aria-label="Gross sales in dollars" placeholder="0"></td>' +
+        '<td><input type="text" inputmode="decimal" data-f="fees" value="' + escAttr(r.fees) + '" aria-label="Fees in dollars" placeholder="0"></td>' +
+        '<td><input type="text" inputmode="decimal" data-f="refunds" value="' + escAttr(r.refunds) + '" aria-label="Refunds in dollars" placeholder="0"></td>' +
+        '<td><input type="text" inputmode="decimal" data-f="net" value="' + escAttr(r.net) + '" aria-label="Net payout if known" placeholder="auto"></td>' +
+        '<td class="sel"><button type="button" class="btn secondary small" data-del="' + i + '" aria-label="Remove row ' + (i + 1) + '">✕</button></td>' +
+        '</tr>';
+    });
+    $('channelsBody').innerHTML = html;
+    $('channelsBody').querySelectorAll('input').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var tr = inp.closest('tr');
+        var i = parseInt(tr.getAttribute('data-i'), 10);
+        state.rows[i][inp.getAttribute('data-f')] = inp.value;
+        compute();
+      });
+    });
+    $('channelsBody').querySelectorAll('[data-del]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        state.rows.splice(parseInt(b.getAttribute('data-del'), 10), 1);
+        renderTable(); compute();
+      });
+    });
+  }
+  function escAttr(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+
+  function compute() {
+    var list = [];
+    state.rows.forEach(function (r) {
+      var gross = parseNum(r.gross);
+      if (!(gross > 0)) return;
+      var fees = Math.abs(parseNum(r.fees));
+      var refunds = Math.abs(parseNum(r.refunds));
+      var orders = parseNum(r.orders);
+      var netGiven = String(r.net == null ? '' : r.net).trim();
+      var net = netGiven !== '' ? parseNum(r.net) : gross - fees - refunds;
+      list.push({
+        name: (r.name || '').trim() || 'Channel', gross: gross, fees: fees, refunds: refunds, orders: orders,
+        net: net, feeRate: fees / gross, refundRate: refunds / gross, leak: (fees + refunds) / gross
+      });
+    });
+
+    if (!list.length) {
+      $('heroVal').textContent = '$0.00';
+      $('heroSub').textContent = 'Load your statements or press Try an example to begin.';
+      $('tBest').textContent = '—'; $('tRefund').textContent = '—'; $('tTop').textContent = '—';
+      $('resultWrap').hidden = true;
+      return;
+    }
+    var totGross = 0, totFees = 0, totRef = 0, totNet = 0, totOrders = 0;
+    list.forEach(function (c) { totGross += c.gross; totFees += c.fees; totRef += c.refunds; totNet += c.net; totOrders += c.orders; });
+
+    var best = list.slice().sort(function (a, b) { return a.feeRate - b.feeRate; })[0];
+    var worstRef = list.slice().sort(function (a, b) { return b.refundRate - a.refundRate; })[0];
+    var sorted = list.slice().sort(function (a, b) { return b.net - a.net; });
+
+    $('heroVal').textContent = money(totNet);
+    $('heroSub').innerHTML = '<b>' + money(totGross) + '</b> gross · <b>' + money(totFees) + '</b> fees · <b>' + money(totRef) + '</b> refunds across <b>' + list.length + '</b> channel' + (list.length === 1 ? '' : 's') + '. Total leakage (fees + refunds) is <b>' + pct(totGross > 0 ? (totFees + totRef) / totGross : 0) + '</b> of gross.';
+    $('tBest').textContent = best.name + ' · ' + pct(best.feeRate);
+    $('tRefund').textContent = worstRef.name + ' · ' + pct(worstRef.refundRate);
+    $('tTop').textContent = sorted[0].name + ' · ' + money0(sorted[0].net);
+    $('resultWrap').hidden = false;
+
+    var rows = '';
+    sorted.forEach(function (c, idx) {
+      var share = totNet > 0 ? c.net / totNet : 0;
+      rows += '<tr><td><span class="rank-badge' + (idx === 0 ? ' first' : '') + '">' + (idx + 1) + '</span><b>' + c.name + '</b></td>' +
+        '<td class="num">' + (c.orders ? Math.round(c.orders).toLocaleString('en-US') : '—') + '</td>' +
+        '<td class="num">' + money(c.gross) + '</td>' +
+        '<td class="num">' + money(c.fees) + '<span class="sm">' + pct(c.feeRate) + ' of gross</span></td>' +
+        '<td class="num">' + money(c.refunds) + '<span class="sm">' + pct(c.refundRate) + ' of gross</span></td>' +
+        '<td class="num"><b>' + money(c.net) + '</b><span class="sm">' + pct(share) + ' of net</span></td>' +
+        '<td class="num">' + pct(c.leak) + '</td></tr>';
+    });
+    rows += '<tr class="total"><td>All channels</td><td class="num">' + Math.round(totOrders).toLocaleString('en-US') + '</td><td class="num">' + money(totGross) + '</td><td class="num">' + money(totFees) + '</td><td class="num">' + money(totRef) + '</td><td class="num">' + money(totNet) + '</td><td class="num">' + pct(totGross > 0 ? (totFees + totRef) / totGross : 0) + '</td></tr>';
+    $('resultBody').innerHTML = rows;
+
+    var barsSorted = list.slice().sort(function (a, b) { return a.feeRate - b.feeRate; });
+    var maxRate = Math.max.apply(null, barsSorted.map(function (c) { return c.feeRate; })) || 1;
+    var bars = '';
+    barsSorted.forEach(function (c, i) {
+      var cls = i === 0 ? 'best' : (i === barsSorted.length - 1 && barsSorted.length > 1 ? 'worst' : '');
+      var w = Math.max(2, Math.round(c.feeRate / maxRate * 100));
+      bars += '<div class="bar-row"><span class="nm">' + c.name + '</span><span class="bar-thick"><i class="' + cls + '" style="width:' + w + '%"></i></span><span class="val">' + pct(c.feeRate) + '</span></div>';
+    });
+    $('bars').innerHTML = bars;
+  }
+
+  function loadSample() {
+    state.rows = [
+      { name: 'Etsy', orders: '64', gross: '4820.00', fees: '655.00', refunds: '210.00', net: '' },
+      { name: 'TikTok Shop', orders: '52', gross: '3950.00', fees: '512.00', refunds: '295.00', net: '' },
+      { name: 'Shopify', orders: '71', gross: '5600.00', fees: '196.00', refunds: '180.00', net: '' }
+    ];
+    renderTable(); compute();
+  }
+
+  /* ---------- CSV parsing (local only) ---------- */
+  function detectDelim(text) {
+    var line = text.split(/\r?\n/)[0] || '';
+    var cands = [',', '\t', ';', '|'];
+    var best = ',', bestN = -1;
+    cands.forEach(function (d) { var n = line.split(d).length; if (n > bestN) { bestN = n; best = d; } });
+    return best;
+  }
+  function parseCSV(text, delim) {
+    var rows = [], cur = [], field = '', inQ = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (inQ) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; } else { inQ = false; }
+        } else field += ch;
+      } else if (ch === '"') inQ = true;
+      else if (ch === delim) { cur.push(field); field = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        cur.push(field); field = '';
+        if (cur.length > 1 || cur[0] !== '') rows.push(cur);
+        cur = [];
+      } else field += ch;
+    }
+    cur.push(field);
+    if (cur.length > 1 || cur[0] !== '') rows.push(cur);
+    return rows;
+  }
+  function norm(h) { return String(h || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+  var ALIASES = {
+    channel: ['channel', 'platform', 'marketplace', 'store', 'shop', 'source', 'saleschannel', 'account'],
+    orders: ['orders', 'ordercount', 'order', 'transactions', 'transactioncount', 'items', 'quantity'],
+    gross: ['grosssales', 'gross', 'sales', 'revenue', 'totalsales', 'grossamount', 'salesamount', 'grossrevenue', 'totalrevenue', 'grosssalesamount'],
+    fees: ['fees', 'fee', 'totalfees', 'platformfees', 'feeamount', 'charges', 'totalcharges', 'processingfees', 'sellerfees'],
+    refunds: ['refunds', 'refund', 'totalrefunds', 'refundamount', 'refunded', 'refundstotal', 'totalrefunded'],
+    net: ['netpayout', 'net', 'payout', 'netamount', 'netsales', 'payoutamount', 'netpayouts', 'netsettlement']
+  };
+  function matchCol(headers, keys) {
+    for (var k = 0; k < keys.length; k++) {
+      for (var i = 0; i < headers.length; i++) if (headers[i] === keys[k]) return i;
+    }
+    // relaxed contains
+    for (var k2 = 0; k2 < keys.length; k2++) {
+      for (var j = 0; j < headers.length; j++) if (headers[j].indexOf(keys[k2]) !== -1) return j;
+    }
+    return -1;
+  }
+
+  function handleFile(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var text = String(reader.result || '');
+      if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+      var delim = detectDelim(text);
+      var raw = parseCSV(text, delim);
+      if (raw.length < 2) { $('uploadMsg').textContent = '"' + file.name + '" has no data rows.'; $('uploadMsg').style.color = 'var(--warn)'; return; }
+      var headers = raw[0].map(norm);
+      var idx = { channel: matchCol(headers, ALIASES.channel), orders: matchCol(headers, ALIASES.orders), gross: matchCol(headers, ALIASES.gross), fees: matchCol(headers, ALIASES.fees), refunds: matchCol(headers, ALIASES.refunds), net: matchCol(headers, ALIASES.net) };
+      if (idx.gross === -1 && idx.fees === -1) {
+        $('uploadMsg').textContent = '"' + file.name + '": could not find a gross sales or fees column. Headers found: ' + raw[0].join(', ') + '. Use the template (channel, orders, gross_sales, fees, refunds, net_payout) or type totals in the table.';
+        $('uploadMsg').style.color = 'var(--warn)';
+        return;
+      }
+      var baseName = file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim();
+      var agg = {}; var orderKeys = [];
+      for (var r = 1; r < raw.length; r++) {
+        var row = raw[r];
+        if (!row || row.length === 1 && !row[0].trim()) continue;
+        var chName = idx.channel !== -1 ? String(row[idx.channel] || '').trim() : '';
+        if (!chName) chName = baseName || 'Channel';
+        var key = chName.toLowerCase();
+        if (!agg[key]) { agg[key] = { name: chName, orders: 0, gross: 0, fees: 0, refunds: 0, net: 0, hasNet: false }; orderKeys.push(key); }
+        var g = agg[key];
+        if (idx.orders !== -1) g.orders += parseNum(row[idx.orders]);
+        if (idx.gross !== -1) g.gross += parseNum(row[idx.gross]);
+        if (idx.fees !== -1) g.fees += Math.abs(parseNum(row[idx.fees]));
+        if (idx.refunds !== -1) g.refunds += Math.abs(parseNum(row[idx.refunds]));
+        if (idx.net !== -1 && String(row[idx.net] || '').trim() !== '') { g.net += parseNum(row[idx.net]); g.hasNet = true; }
+      }
+      var added = 0, merged = 0;
+      orderKeys.forEach(function (k) {
+        var g = agg[k];
+        var existing = null;
+        state.rows.forEach(function (r) { if ((r.name || '').trim().toLowerCase() === k) existing = r; });
+        var nr = {
+          name: g.name,
+          orders: g.orders ? String(Math.round(g.orders)) : '',
+          gross: g.gross ? round2(g.gross).toFixed(2) : '',
+          fees: g.fees ? round2(g.fees).toFixed(2) : '',
+          refunds: g.refunds ? round2(g.refunds).toFixed(2) : '',
+          net: g.hasNet ? round2(g.net).toFixed(2) : ''
+        };
+        if (existing) {
+          Object.keys(nr).forEach(function (f) { existing[f] = nr[f]; });
+          merged++;
+        } else { state.rows.push(nr); added++; }
+      });
+      $('fileList').insertAdjacentHTML('beforeend', '<li><b>' + escAttr(file.name) + '</b><span class="meta">' + added + ' channel' + (added === 1 ? '' : 's') + (merged ? ', updated ' + merged : '') + ' · ' + Math.max(0, raw.length - 1) + ' rows read</span></li>');
+      $('uploadMsg').textContent = 'Parsed "' + file.name + '" on your device (' + orderKeys.length + ' channel' + (orderKeys.length === 1 ? '' : 's') + ': ' + orderKeys.map(function (k) { return agg[k].name; }).join(', ') + ').';
+      $('uploadMsg').style.color = 'var(--ok)';
+      renderTable(); compute();
+    };
+    reader.readAsText(file);
+  }
+
+  /* ---------- wire up ---------- */
+  var dz = $('dropzone'), fi = $('fileInput');
+  $('pickBtn').addEventListener('click', function () { fi.click(); });
+  dz.addEventListener('click', function (e) { if (e.target === dz) fi.click(); });
+  fi.addEventListener('change', function () {
+    Array.prototype.forEach.call(fi.files, handleFile); fi.value = '';
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('over'); });
+  });
+  dz.addEventListener('drop', function (e) {
+    var files = e.dataTransfer && e.dataTransfer.files;
+    if (files) Array.prototype.forEach.call(files, handleFile);
+  });
+
+  $('templateBtn').addEventListener('click', function () {
+    var csv = 'channel,orders,gross_sales,fees,refunds,net_payout\nEtsy,64,4820.00,655.00,210.00,\nTikTok Shop,52,3950.00,512.00,295.00,\nShopify,71,5600.00,196.00,180.00,\n';
+    var blob = new Blob([csv], { type: 'text/csv' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'freetoolbay-payout-template.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    $('uploadMsg').textContent = 'Template downloaded — fill it in and drop it back into the box.';
+    $('uploadMsg').style.color = 'var(--ok)';
+  });
+
+  $('addRowBtn').addEventListener('click', function () { state.rows.push(blankRow('')); renderTable(); });
+  $('clearBtn').addEventListener('click', function () {
+    state.rows = [blankRow('Etsy'), blankRow('TikTok Shop'), blankRow('Shopify')];
+    $('fileList').innerHTML = ''; $('uploadMsg').textContent = ''; $('parseLog').textContent = '';
+    renderTable(); compute();
+  });
+  function sampleClick() {
+    loadSample();
+    $('exampleMsg').textContent = 'Sample loaded: Etsy $4,820 · TikTok Shop $3,950 · Shopify $5,600 gross — compare the fee rates below.';
+    $('exampleMsg').style.color = 'var(--ok)';
+  }
+  $('sampleBtn').addEventListener('click', sampleClick);
+  $('exampleBtn').addEventListener('click', sampleClick);
+
+  state.rows = [blankRow('Etsy'), blankRow('TikTok Shop'), blankRow('Shopify')];
+  renderTable();
+  compute();
+})();
+</script>
+</body>
+</html>

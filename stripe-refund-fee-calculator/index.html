@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-HRHTVW77CN');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stripe Refund Fee Calculator — What a Refund Really Costs You (2026)</title>
+<meta name="description" content="When you refund a customer, Stripe keeps its original fee. See the true cost of one refund including processing, return shipping and restocking loss.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/stripe-refund-fee-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="Stripe Refund Fee Calculator — What a Refund Really Costs You (2026)">
+<meta property="og:description" content="When you refund a customer, Stripe keeps its original fee. See the true cost of one refund including processing, return shipping and restocking loss.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/stripe-refund-fee-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Stripe Refund Fee Calculator","url":"https://ddaa2244-crypto.github.io/freetoolbay/stripe-refund-fee-calculator/","description":"When you refund a customer, Stripe keeps its original fee. See the true cost of one refund including processing, return shipping and restocking loss.","inLanguage":"en","applicationCategory":"FinanceApplication","operatingSystem":"Web browser (desktop, tablet, mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Stripe processing fee kept on a refunded payment","Return shipping, inspection and resale loss in one number","Cost per month and per year from your refund rate","New sales needed to earn the refund back"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Stripe refund its processing fee when I issue a refund?","acceptedAnswer":{"@type":"Answer","text":"No. Stripe does not return the processing fee on a payment when you refund it, in full or in part. On a US card payment at 2.9% + $0.30, a $100 charge that is refunded still costs you $3.20 in Stripe fees."}},{"@type":"Question","name":"How much does a $100 refund really cost?","acceptedAnswer":{"@type":"Answer","text":"With the example inputs: Stripe keeps $3.20, return shipping is $8.00, inspection and restocking is $2.00, and a 10% resale value drop is $10.00, for a true cost of $23.20 — about 23% of the order — before any product that cannot be resold."}},{"@type":"Question","name":"Does a partial refund get part of the Stripe fee back?","acceptedAnswer":{"@type":"Answer","text":"No. For card payments Stripe keeps the processing fee from the original charge even if you refund only part of it. What changes is how much you send back and how much of the return costs you avoid."}},{"@type":"Question","name":"What extra Stripe fees apply to international cards or currency conversion?","acceptedAnswer":{"@type":"Answer","text":"Stripe's US standard online card rate is 2.9% + $0.30. An international card adds 1.5%, and currency conversion adds 1%. Those added percentages are also kept when the payment is refunded."}},{"@type":"Question","name":"How can I lower what a refund costs me?","acceptedAnswer":{"@type":"Answer","text":"Offer an exchange or store credit, charge a restocking fee where disclosed up front, stop refunds after a set return window, and list resellable returns again quickly. Each of these lowers one line in the refund cost breakdown."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FreeToolBay","item":"https://ddaa2244-crypto.github.io/freetoolbay/"},{"@type":"ListItem","position":2,"name":"Stripe Refund Fee Calculator","item":"https://ddaa2244-crypto.github.io/freetoolbay/stripe-refund-fee-calculator/"}]}</script>
+</head>
+<body>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">F</span>FreeToolBay</a>
+    <nav class="site-nav" aria-label="Free tools">
+      <a href="../">All tools</a>
+      <a href="../etsy-fee-calculator/" class="opt">Etsy fees</a>
+      <a href="../stripe-fee-calculator/" class="opt">Stripe fees</a>
+      <a href="../stripe-refund-fee-calculator/" aria-current="page">Refunds</a>
+      <a href="../marketplace-payout-comparison-calculator/" class="opt">Payouts</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-narrow">
+  <div class="tool-head">
+    <p class="crumbs"><a href="../">FreeToolBay</a><span>/</span>Finance &amp; Tax</p>
+    <h1>Stripe Refund Cost Calculator — Stripe Keeps Its Fee, So What Does a Refund Cost?</h1>
+    <p class="lead">When you refund a payment, Stripe does not return the processing fee. Enter the order, the return costs and what resale really loses — see the true cost of one refund and how many new sales it takes to earn it back.</p>
+    <p class="basis-line">US Stripe card-payment rates, checked 2026-12-23 · inputs stay in your browser</p>
+  </div>
+
+  <section class="howto no-print" aria-label="How to use">
+    <p class="howto-lead">A refund is not just the money going back — <b>Stripe keeps its fee, and the item comes back worth less</b>. This shows what one refund truly costs you.</p>
+    <ol>
+      <li>Enter the <b>original charge amount</b> and how much you are <b>refunding</b> (all or part).</li>
+      <li>Add what the return costs you: <b>return shipping</b>, <b>inspection/restocking</b> and the <b>resale value drop</b> in percent.</li>
+      <li>Read the <b>true cost of this refund</b> — then check how many new sales it takes to earn it back.</li>
+    </ol>
+    <div class="howto-foot">
+      <button type="button" class="btn" id="exampleBtn">Try an example</button>
+      <span class="hint" id="exampleMsg">Fills a $100.00 order refunded in full with $8.00 return shipping, $2.00 inspection and a 10% resale drop.</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Stripe refund cost calculator">
+    <h2>The order you are refunding</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="charge">Original charge amount</label>
+        <div class="input-wrap">
+          <input class="input" id="charge" type="text" inputmode="decimal" autocomplete="off" value="100.00" aria-describedby="chargeHint">
+          <span class="unit">USD</span>
+        </div>
+        <span class="hint" id="chargeHint">What the customer was charged (item + tax + shipping).</span>
+      </div>
+      <div class="field">
+        <label for="refundAmt">Amount you are refunding</label>
+        <div class="input-wrap">
+          <input class="input" id="refundAmt" type="text" inputmode="decimal" autocomplete="off" value="100.00">
+          <span class="unit">USD</span>
+        </div>
+        <span class="hint">Full or partial. Stripe keeps the fee either way.</span>
+      </div>
+    </div>
+
+    <div class="field-row" style="margin-top:12px">
+      <label class="check"><input type="checkbox" id="intl"><span>International card (+1.5% kept too)</span></label>
+      <label class="check"><input type="checkbox" id="fx"><span>Currency conversion (+1% kept too)</span></label>
+    </div>
+
+    <h2 style="margin-top:18px">What the return costs you</h2>
+    <div class="field-row three">
+      <div class="field">
+        <label for="retShip">Return shipping you pay</label>
+        <div class="input-wrap">
+          <input class="input" id="retShip" type="text" inputmode="decimal" autocomplete="off" value="8.00">
+          <span class="unit">USD</span>
+        </div>
+        <span class="hint">Label or postage for the return.</span>
+      </div>
+      <div class="field">
+        <label for="inspect">Inspection / restocking</label>
+        <div class="input-wrap">
+          <input class="input" id="inspect" type="text" inputmode="decimal" autocomplete="off" value="2.00">
+          <span class="unit">USD</span>
+        </div>
+        <span class="hint">Labor to check and repack it.</span>
+      </div>
+      <div class="field">
+        <label for="resalePct">Resale value drop</label>
+        <div class="input-wrap">
+          <input class="input" id="resalePct" type="number" inputmode="decimal" min="0" max="100" step="1" value="10">
+          <span class="unit">%</span>
+        </div>
+        <span class="hint">Opened item sells for less, or can't be sold as new.</span>
+      </div>
+    </div>
+
+    <div class="field-row three" style="margin-top:12px">
+      <div class="field">
+        <label for="lostCost">Product cost lost (not resellable)</label>
+        <div class="input-wrap">
+          <input class="input" id="lostCost" type="text" inputmode="decimal" autocomplete="off" value="0">
+          <span class="unit">USD</span>
+        </div>
+        <span class="hint">Leave 0 if the item goes back on the shelf.</span>
+      </div>
+      <div class="field">
+        <label for="restockFee">Restocking fee you keep</label>
+        <div class="input-wrap">
+          <input class="input" id="restockFee" type="text" inputmode="decimal" autocomplete="off" value="0">
+          <span class="unit">USD</span>
+        </div>
+        <span class="hint">Charged to the customer, if your policy discloses it.</span>
+      </div>
+      <div class="field">
+        <label for="profitPer">Profit per new order</label>
+        <div class="input-wrap">
+          <input class="input" id="profitPer" type="text" inputmode="decimal" autocomplete="off" value="20.00">
+          <span class="unit">USD</span>
+        </div>
+        <span class="hint">Used to show how many sales earn the refund back.</span>
+      </div>
+    </div>
+
+    <div class="field-row" style="margin-top:12px">
+      <div class="field">
+        <label for="perMonth">Refunds like this per month</label>
+        <input class="input" id="perMonth" type="number" inputmode="numeric" min="0" step="1" value="8">
+        <span class="hint">Turns one refund into a monthly and yearly number.</span>
+      </div>
+      <div class="field" style="justify-content:flex-end">
+        <button type="button" class="btn secondary small" id="clearBtn" style="align-self:flex-start">Clear return costs (fee only)</button>
+        <span class="hint">See what the refund costs if the item comes back perfect and free.</span>
+      </div>
+    </div>
+
+    <div class="result-hero" aria-live="polite">
+      <div class="k">True cost of this refund</div>
+      <div class="fig"><b id="heroVal">$0.00</b></div>
+      <div class="sub" id="heroSub"></div>
+      <div class="result-tiles">
+        <div><span>Stripe fee kept</span><b id="tFee">$0.00</b></div>
+        <div><span>Return + inspection</span><b id="tReturn">$0.00</b></div>
+        <div><span>Resale / product loss</span><b id="tResale">$0.00</b></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary small" id="copyBtn">Copy summary</button>
+      <span class="hint" id="copyMsg" style="align-self:center;font-size:13px;color:var(--ok);font-weight:700"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Refund cost breakdown">
+    <h2>Where the money goes</h2>
+    <div class="tbl-scroll">
+      <table class="tbl">
+        <thead><tr><th>Line</th><th class="num">Amount</th></tr></thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>Why the fee does not come back.</b>
+      <ul>
+        <li>Stripe's US online card rate is 2.9% + $0.30; international cards add 1.5% and currency conversion adds 1%. The processing fee is earned when the payment is processed and is not returned on a refund, full or partial.</li>
+        <li>The <b>cash going back</b> to the customer is shown for context but is not counted as a "cost" here — what you lose on top of that is the fee kept, the return logistics and the resale value drop.</li>
+        <li>If you already refunded the sales tax Stripe collected, that portion returns to the customer through Stripe; this tool treats the whole charge as your sale.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <div class="section-head" style="margin-top:26px"><h2 style="font-size:20px;font-weight:800">Frequently asked questions</h2></div>
+    <div class="faq">
+      <details><summary>Does Stripe refund its processing fee when I issue a refund?</summary><div class="a">No. Stripe does not return the processing fee on a payment when you refund it, in full or in part. On a US card payment at 2.9% + $0.30, a $100 charge that is refunded still costs you $3.20 in Stripe fees.</div></details>
+      <details><summary>How much does a $100 refund really cost?</summary><div class="a">With the example inputs: Stripe keeps $3.20, return shipping is $8.00, inspection and restocking is $2.00, and a 10% resale value drop is $10.00, for a true cost of $23.20 — about 23% of the order — before any product that cannot be resold.</div></details>
+      <details><summary>Does a partial refund get part of the Stripe fee back?</summary><div class="a">No. For card payments Stripe keeps the processing fee from the original charge even if you refund only part of it. What changes is how much you send back and how much of the return costs you avoid.</div></details>
+      <details><summary>What extra Stripe fees apply to international cards or currency conversion?</summary><div class="a">Stripe's US standard online card rate is 2.9% + $0.30. An international card adds 1.5%, and currency conversion adds 1%. Those added percentages are also kept when the payment is refunded.</div></details>
+      <details><summary>How can I lower what a refund costs me?</summary><div class="a">Offer an exchange or store credit, charge a restocking fee where disclosed up front, stop refunds after a set return window, and list resellable returns again quickly. Each of these lowers one line in the refund cost breakdown.</div></details>
+    </div>
+  </section>
+
+  <section class="other-tools">
+    <h2>More free tools on FreeToolBay</h2>
+    <div class="other-grid">
+      <a href="../stripe-fee-calculator/"><b>Stripe Fee Calculator</b><span>2.9% + $0.30 and reverse</span></a>
+      <a href="../etsy-fee-calculator/"><b>Etsy Fee Calculator</b><span>Every Etsy fee on one order</span></a>
+      <a href="../marketplace-payout-comparison-calculator/"><b>Marketplace Payout Comparison</b><span>Etsy vs TikTok Shop vs Shopify</span></a>
+      <a href="../youtube-sponsorship-rate-calculator/"><b>YouTube Sponsorship Rate Calculator</b><span>What to charge for a brand deal</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <p>FreeToolBay — free calculators that run in your browser. Estimates only; not tax, legal or accounting advice. Stripe rates are US rates as published on 2026-12-23 and can change; verify with Stripe before relying on a result. Nothing you type leaves this page.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function num(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(/[$,\s]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function money(n) {
+    var neg = n < 0;
+    var s = Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (neg ? '-$' : '$') + s;
+  }
+  function pct(n) { return (n * 100).toFixed(1) + '%'; }
+  function row(label, val, cls) {
+    return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + label + '</td><td class="num">' + val + '</td></tr>';
+  }
+
+  function read() {
+    return {
+      charge: num($('charge').value),
+      refund: num($('refundAmt').value),
+      intl: $('intl').checked,
+      fx: $('fx').checked,
+      retShip: num($('retShip').value),
+      inspect: num($('inspect').value),
+      resalePct: Math.min(100, num($('resalePct').value)),
+      lostCost: num($('lostCost').value),
+      restockFee: num($('restockFee').value),
+      profitPer: num($('profitPer').value),
+      perMonth: Math.floor(num($('perMonth').value))
+    };
+  }
+
+  function calc(x) {
+    var rate = 0.029 + (x.intl ? 0.015 : 0) + (x.fx ? 0.01 : 0);
+    var fee = x.charge > 0 ? x.charge * rate + 0.30 : 0;
+    var resaleLoss = x.charge * x.resalePct / 100;
+    var ret = x.retShip + x.inspect;
+    var trueCost = Math.max(0, fee + ret + resaleLoss + x.lostCost - x.restockFee);
+    var profitPer = x.profitPer;
+    var salesNeeded = (trueCost > 0 && profitPer > 0) ? Math.ceil(trueCost / profitPer) : 0;
+    var monthly = trueCost * x.perMonth;
+    return { rate: rate, fee: fee, resaleLoss: resaleLoss, ret: ret, trueCost: trueCost,
+             salesNeeded: salesNeeded, monthly: monthly, annual: monthly * 12,
+             share: x.charge > 0 ? trueCost / x.charge : 0 };
+  }
+
+  function render() {
+    var x = read(), r = calc(x);
+    $('heroVal').textContent = money(r.trueCost);
+    $('heroSub').innerHTML = 'On a <b>' + money(x.charge) + '</b> order with <b>' + money(x.refund) + '</b> refunded — that is <b>' + pct(r.share) + '</b> of the order, before counting the cash you send back. Stripe keeps <b>' + money(r.fee) + '</b> (' + (r.rate * 100).toFixed(1) + '% + $0.30).';
+    $('tFee').textContent = money(r.fee);
+    $('tReturn').textContent = money(r.ret);
+    $('tResale').textContent = money(r.resaleLoss + x.lostCost);
+
+    var rows = '';
+    rows += row('Original charge', money(x.charge));
+    rows += row('Refunded to the customer (cash back)', money(x.refund) + (x.refund < x.charge ? ' <span class="sm">partial refund — Stripe still keeps the full original fee</span>' : ''));
+    rows += row('Stripe fee kept (' + (r.rate * 100).toFixed(1) + '% + $0.30 of charge)', '−' + money(r.fee));
+    rows += row('Return shipping', '−' + money(x.retShip));
+    rows += row('Inspection / restocking labor', '−' + money(x.inspect));
+    rows += row('Resale value drop (' + x.resalePct + '% of charge)', '−' + money(r.resaleLoss));
+    rows += row('Product cost lost (not resellable)', '−' + money(x.lostCost));
+    rows += row('Restocking fee recovered from customer', '+' + money(x.restockFee));
+    rows += row('<b>True cost of this refund</b>', '<b>' + money(r.trueCost) + '</b>', 'total');
+    rows += row('As a share of the order', pct(r.share));
+    rows += row('New sales needed to earn it back at ' + money(x.profitPer) + ' profit each', r.salesNeeded ? String(r.salesNeeded) + ' sale' + (r.salesNeeded === 1 ? '' : 's') : '—');
+    rows += row('If you refund like this ' + x.perMonth + '× a month', money(r.monthly) + ' / month · ' + money(r.annual) + ' / year');
+    $('breakdownBody').innerHTML = rows;
+  }
+
+  ['charge', 'refundAmt', 'intl', 'fx', 'retShip', 'inspect', 'resalePct', 'lostCost', 'restockFee', 'profitPer', 'perMonth'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  function fillExample() {
+    $('charge').value = '100.00';
+    $('refundAmt').value = '100.00';
+    $('intl').checked = false;
+    $('fx').checked = false;
+    $('retShip').value = '8.00';
+    $('inspect').value = '2.00';
+    $('resalePct').value = '10';
+    $('lostCost').value = '0';
+    $('restockFee').value = '0';
+    $('profitPer').value = '20.00';
+    $('perMonth').value = '8';
+    render();
+  }
+  $('exampleBtn').addEventListener('click', function () {
+    fillExample();
+    $('exampleMsg').textContent = 'Example loaded: $100 order, full refund, $8 return shipping, $2 inspection, 10% resale drop → true cost $23.20.';
+    $('exampleMsg').style.color = 'var(--ok)';
+  });
+  $('clearBtn').addEventListener('click', function () {
+    $('retShip').value = '0'; $('inspect').value = '0'; $('resalePct').value = '0'; $('lostCost').value = '0'; $('restockFee').value = '0';
+    render();
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    var x = read(), r = calc(x);
+    var text = 'Stripe refund cost (FreeToolBay, rates checked 2026-12-23)\n' +
+      'Order: ' + money(x.charge) + ' · refunded: ' + money(x.refund) + '\n' +
+      'Stripe fee kept: ' + money(r.fee) + '\nReturn + inspection: ' + money(r.ret) + '\nResale/product loss: ' + money(r.resaleLoss + x.lostCost) + '\n' +
+      'True cost of this refund: ' + money(r.trueCost) + ' (' + pct(r.share) + ' of the order)\n' +
+      'New sales to earn it back: ' + r.salesNeeded;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { $('copyMsg').textContent = 'Summary copied.'; });
+    } else { $('copyMsg').textContent = 'Clipboard not available in this browser.'; }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
