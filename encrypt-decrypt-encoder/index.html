@@ -22,7 +22,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which encryption should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "For anything new, pick AES-GCM 256-bit (recommended) or ChaCha20-Poly1305 — both detect tampering with an authentication tag. Use AES-CBC for compatibility with existing systems and AES-CTR only when a stream mode is required. RSA-OAEP is for short messages and key wrapping."}}, {"@type": "Question", "name": "Is my password or text sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every encryption, decryption, encoding and hash operation, including file processing, runs inside your browser (Web Crypto API and the page's own JavaScript). Nothing is sent to a server. The page loads only an analytics (GA4) tag, which never receives your inputs."}}, {"@type": "Question", "name": "Why can a hash not be decrypted?", "acceptedAnswer": {"@type": "Answer", "text": "A hash is a one-way function that compresses its input into a fixed-length value. Finding the original means trying candidates one by one, and for a long hash such as SHA-256 many inputs may share one output while the original cannot be singled out. That is why the Hash tab has no decrypt button."}}, {"@type": "Question", "name": "How is AES-192 supported?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome, Edge and other Chromium-based browsers refuse 192-bit AES keys in Web Crypto. This tool therefore uses Web Crypto for 128-bit and 256-bit keys and a local FIPS 197 implementation for 192-bit, so 128/192/256-bit all work in every browser."}}, {"@type": "Question", "name": "Does the JWT decoder verify the signature?", "acceptedAnswer": {"@type": "Answer", "text": "No. The JWT decoder base64url-decodes the header and payload, pretty-prints them and shows the expiry (exp) time, but it does not check the signature. To prove a token is genuine, verify it on the issuing server."}}, {"@type": "Question", "name": "How long a message can RSA-OAEP encrypt?", "acceptedAnswer": {"@type": "Answer", "text": "RSA-OAEP with SHA-256 encrypts at most 190 bytes with a 2048-bit key and 446 bytes with a 4096-bit key in one go. For longer text, encrypt it with AES-GCM and wrap the AES key with RSA (hybrid encryption)."}}, {"@type": "Question", "name": "Why do DES, 3DES and RC4 carry a warning?", "acceptedAnswer": {"@type": "Answer", "text": "DES has a 56-bit key and is broken by modern hardware; 3DES and RC4 also have known weaknesses and are not recommended for new data. They are provided only to open data made by old systems, and every legacy choice shows a warning badge."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FreeToolBay", "item": "https://ddaa2244-crypto.github.io/freetoolbay/"}, {"@type": "ListItem", "position": 2, "name": "Free Encrypt, Decrypt & Encode Online", "item": "https://ddaa2244-crypto.github.io/freetoolbay/encrypt-decrypt-encoder/"}]}</script>
 <style>
-/* ── 올인원 암호화 툴 전용 ── */
+/* ── All-in-one encryption tool styles ── */
 .ct-tabs-wrap { margin-top: 16px; min-width: 0; }
 .ct-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px; background: #e6ecf3; border-radius: 12px; scrollbar-width: none; }
 .ct-tabs::-webkit-scrollbar { display: none; }
@@ -87,7 +87,7 @@
     <div class="ct-tabs" role="tablist" aria-label="Tool categories"><button type="button" class="ct-tab" role="tab" id="tab-enc" data-tab="enc" aria-selected="true" aria-controls="panel-enc" tabindex="0"><span class="ct-tab-full">🔐 Encrypt / Decrypt</span><span class="ct-tab-short">🔐 Encrypt / Decrypt</span></button><button type="button" class="ct-tab" role="tab" id="tab-code" data-tab="code" aria-selected="false" aria-controls="panel-code" tabindex="-1"><span class="ct-tab-full">🔤 Encode / Decode</span><span class="ct-tab-short">🔤 Encode / Decode</span></button><button type="button" class="ct-tab" role="tab" id="tab-classic" data-tab="classic" aria-selected="false" aria-controls="panel-classic" tabindex="-1"><span class="ct-tab-full">🏛️ Classical Ciphers</span><span class="ct-tab-short">🏛️ Classical</span></button><button type="button" class="ct-tab" role="tab" id="tab-hash" data-tab="hash" aria-selected="false" aria-controls="panel-hash" tabindex="-1"><span class="ct-tab-full">#️⃣ Hash / Verify</span><span class="ct-tab-short">#️⃣ Hash / Verify</span></button><button type="button" class="ct-tab" role="tab" id="tab-file" data-tab="file" aria-selected="false" aria-controls="panel-file" tabindex="-1"><span class="ct-tab-full">📁 File Encryption</span><span class="ct-tab-short">📁 File</span></button></div>
   </div>
 
-  <!-- 🔐 양방향 암호화 / 복호화 -->
+  <!-- 🔐 Symmetric encryption / decryption -->
   <section class="panel ct-panel" id="panel-enc" role="tabpanel" data-tab="enc" aria-labelledby="tab-enc">
     <h2>Symmetric encryption / decryption</h2>
     <p class="ct-sub">Two-way encryption that needs a password or key. The same key brings the original text back.</p>
@@ -117,7 +117,7 @@
       </div>
     </div>
 
-    <!-- 현대/레거시 공용 키 블록 -->
+    <!-- Shared key block for modern / legacy ciphers -->
     <div id="encStdBlock">
       <div class="field-row" style="margin-top:12px">
         <div class="field" id="keyBitsField">
@@ -214,7 +214,7 @@
       <p class="ct-alert info">PBKDF2 is a one-way function that turns a password into a key. Keep the derived key (hex / Base64) together with the salt and iteration count.</p>
     </div>
 
-    <!-- 입력 -->
+    <!-- Input -->
     <div class="field" id="encTextBlock" style="margin-top:12px">
       <label for="encInput" id="encInputLabel">Plaintext (UTF-8 text)</label>
       <textarea class="ct-textarea" id="encInput" spellcheck="false" placeholder="Type or paste plaintext here"></textarea>
@@ -240,7 +240,7 @@
     </div>
   </section>
 
-  <!-- 🔤 인코딩 / 디코딩 -->
+  <!-- 🔤 Encode / decode -->
   <section class="panel ct-panel" id="panel-code" role="tabpanel" data-tab="code" aria-labelledby="tab-code" hidden>
     <h2>Encoding / decoding (no key needed)</h2>
     <p class="ct-sub">Changes the representation of text. Anyone can reverse it without a key, so it is not a way to hide private information.</p>
@@ -282,7 +282,7 @@
     </div>
   </section>
 
-  <!-- 🏛️ 고전 암호 -->
+  <!-- 🏛️ Classical ciphers -->
   <section class="panel ct-panel" id="panel-classic" role="tabpanel" data-tab="classic" aria-labelledby="tab-classic" hidden>
     <h2>Classical ciphers</h2>
     <p class="ct-sub">Ciphers for fun, puzzles and learning. They are not secure like modern encryption — never use them to protect real secrets.</p>
@@ -326,7 +326,7 @@
     </div>
   </section>
 
-  <!-- #️⃣ 해시 / 검증 -->
+  <!-- #️⃣ Hash / verify -->
   <section class="panel ct-panel" id="panel-hash" role="tabpanel" data-tab="hash" aria-labelledby="tab-hash" hidden>
     <h2>Hash / verify (one-way)</h2>
     <p class="ct-alert info" id="hashOneway">🔒 <b>A one-way hash cannot be reversed mathematically.</b> There is no way to recover the original input from a hash. For password storage use bcrypt, scrypt or Argon2 rather than SHA-256.</p>
@@ -369,7 +369,7 @@
     <div class="note"><b>Verification basis</b> — MD5, SHA-1, SHA-256, SHA-384, SHA-512, SHA3-256 and HMAC match standard test vectors (RFC 1321, FIPS 180-4, FIPS 202, RFC 4231). The same input always gives the same hash, which is what file integrity checks and password comparisons rely on.</div>
   </section>
 
-  <!-- 📁 파일 암호화 -->
+  <!-- 📁 File encryption -->
   <section class="panel ct-panel" id="panel-file" role="tabpanel" data-tab="file" aria-labelledby="tab-file" hidden>
     <h2>Local file encryption / decryption (AES-GCM 256 · PBKDF2)</h2>
     <p class="ct-sub">Encrypts your file in browser memory and downloads it as a <code>.stb1</code> file. Nothing is uploaded.</p>
@@ -418,18 +418,18 @@
 
 <script id="crypto-engine">
 /*
- * 생활도구함 / FreeToolBay — 올인원 암호화·복호화·인코딩·해시 엔진
- * 100% 브라우저 로컬 실행. 외부 요청 없음.
+ * FreeToolBay — all-in-one encrypt / decrypt / encode / hash engine
+ * 100% local in the browser. No external requests.
  * - Web Crypto API: AES-GCM / AES-CBC / AES-CTR / PBKDF2 / RSA-OAEP / SHA-1·256·384·512 / HMAC
- * - 로컬 구현(표준 테스트 벡터로 검증): ChaCha20-Poly1305 (RFC 8439), DES / Triple DES (FIPS 46-3),
+ * - Local implementations (verified against standard test vectors): ChaCha20-Poly1305 (RFC 8439), DES / Triple DES (FIPS 46-3),
  *   RC4, MD5 (RFC 1321), SHA3-256 (FIPS 202), Punycode (RFC 3492)
- * - 인코딩/고전 암호: Base64, Base64URL, URL, Hex, Binary, Unicode Escape, HTML Entity,
- *   UTF-8 바이트, JWT 디코더, ROT13, Caesar, Vigenère, Morse, Atbash
+ * - Encodings / classical ciphers: Base64, Base64URL, URL, Hex, Binary, Unicode Escape, HTML Entity,
+ *   UTF-8 bytes, JWT decoder, ROT13, Caesar, Vigenère, Morse, Atbash
  */
 (function (global) {
   'use strict';
 
-  // ───────────────────────── 공통 바이트 유틸 ─────────────────────────
+  // ───────────────────────── Shared byte utilities ─────────────────────────
   var TE = new TextEncoder();
   var TD = new TextDecoder('utf-8');
 
@@ -493,7 +493,7 @@
     return d === 0;
   }
 
-  // ───────────────────────── Web Crypto 래퍼 ─────────────────────────
+  // ───────────────────────── Web Crypto wrappers ─────────────────────────
   async function pbkdf2(passwordBytes, saltBytes, iterations, bits) {
     var base = await global.crypto.subtle.importKey('raw', passwordBytes, 'PBKDF2', false, ['deriveBits']);
     var buf = await global.crypto.subtle.deriveBits(
@@ -502,7 +502,7 @@
     return new Uint8Array(buf);
   }
 
-  // ── AES 순수 JS 구현 (FIPS 197) — Chromium Web Crypto가 192비트 키를 거부하므로 24바이트 키 담당 ──
+  // ── Pure-JS AES implementation (FIPS 197) — Chromium Web Crypto rejects 192-bit keys, so 24-byte keys are handled here ──
   var AES_SBOX = [
     99, 124, 119, 123, 242, 107, 111, 197, 48, 1, 103, 43, 254, 215, 171, 118,
     202, 130, 201, 125, 250, 89, 71, 240, 173, 212, 162, 175, 156, 164, 114, 192,
@@ -749,7 +749,7 @@
     return new Uint8Array(await global.crypto.subtle.decrypt({ name: 'AES-CTR', counter: counterBytes, length: 64 }, k, ctBytes));
   }
 
-  // ───────────────────────── 봉투(envelope) 형식 ─────────────────────────
+  // ───────────────────────── Envelope format ─────────────────────────
   // STB1.<ALG>.<iter>.<salt b64url>.<iv b64url>.<data b64url>
   function makeEnvelope(alg, iter, salt, iv, data) {
     return ['STB1', alg, String(iter || 0),
@@ -794,7 +794,7 @@
     return { key: key, iter: iter, salt: salt };
   }
 
-  // ───────────────────────── AES / ChaCha 고수준 ─────────────────────────
+  // ───────────────────────── AES / ChaCha high-level helpers ─────────────────────────
   async function aesEncrypt(alg, text, opts) {
     opts = opts || {};
     var bits = parseInt(opts.keyBits, 10) || 256;
@@ -1115,7 +1115,7 @@
     return out;
   }
 
-  // ───────────────────────── 레거시(3DES·DES·RC4) 고수준 ─────────────────────────
+  // ───────────────────────── Legacy (3DES / DES / RC4) high-level helpers ─────────────────────────
   function legacyKeyBytes(alg, opts) {
     opts = opts || {};
     var raw;
@@ -1308,7 +1308,7 @@
     return bytesToHex(out);
   }
 
-  // ───────────────────────── 해시 / HMAC 고수준 ─────────────────────────
+  // ───────────────────────── Hash / HMAC high-level helpers ─────────────────────────
   async function digestHex(algo, text) {
     var data = (text instanceof Uint8Array) ? text : utf8(text);
     if (algo === 'MD5') return md5(data);
@@ -1324,7 +1324,7 @@
     return bytesToHex(new Uint8Array(sig));
   }
 
-  // ───────────────────────── 인코딩 / 디코딩 ─────────────────────────
+  // ───────────────────────── Encode / decode ─────────────────────────
   function codecEncode(alg, text) {
     var s = String(text);
     switch (alg) {
@@ -1502,7 +1502,7 @@
     }).join('.');
   }
 
-  // ───────────────────────── JWT 디코더 (서명 미검증) ─────────────────────────
+  // ───────────────────────── JWT decoder (signature not verified) ─────────────────────────
   function jwtDecode(token) {
     var parts = String(token).trim().split('.');
     if (parts.length < 2) throw new Error('BAD_JWT');
@@ -1516,7 +1516,7 @@
     return { header: header, payload: payload, signature: parts[2] || '', claims: claims, partCount: parts.length };
   }
 
-  // ───────────────────────── 고전 암호 ─────────────────────────
+  // ───────────────────────── Classical ciphers ─────────────────────────
   function rot13(text) {
     return String(text).replace(/[A-Za-z]/g, function (c) {
       var base = c <= 'Z' ? 65 : 97;
@@ -1594,7 +1594,7 @@
     }).join(' ');
   }
 
-  // ───────────────────────── 통합 API ─────────────────────────
+  // ───────────────────────── Unified API ─────────────────────────
   var MODERN = ['AES-GCM', 'AES-CBC', 'AES-CTR', 'CHACHA20-POLY1305'];
   var LEGACY = ['3DES-CBC', '3DES-ECB', 'DES-CBC', 'DES-ECB', 'RC4'];
 
@@ -1645,7 +1645,7 @@
 </script>
 <script>window.__CT = {"locale": "en-US", "exampleHint": {"enc": "Fills the AES-GCM 256 example and encrypts it right away. Copy the result and use “Use result as decrypt input” to confirm the round trip.", "code": "Fills a Base64 example sentence and encodes it immediately.", "classic": "Fills the Vigenère example “ATTACKATDAWN” with key LEMON and converts it.", "hash": "Hashes the SHA-256 example sentence immediately.", "file": "In the File tab, choose a file and enter a password to try it. Files never leave your browser."}, "examples": {"encText": "FreeToolBay encryption example 2026 — this sentence is never sent to a server. 🔐", "encDone": "Example filled and encrypted with AES-GCM 256. Copy the result from the box.", "codeText": "FreeToolBay Base64 example 2026", "codeDone": "Encoded the Base64 example.", "classicDone": "Converted the Vigenère example — the result should be LXFOPVEFRNHR.", "hashText": "FreeToolBay hash example 2026", "hashDone": "Computed the SHA-256 hash.", "fileHint": "In the File tab, choose a file and enter a password to try it. Files never leave your browser."}, "working": "Working…", "done": "Done — copy the result to use it.", "copied": "Copied ✓", "copyFail": "Copy failed. Select the result box and copy it manually.", "nothingToCopy": "There is nothing to copy yet. Run it first.", "errors": {"KEY_REQUIRED": "Enter a password or key.", "BAD_ENVELOPE": "That is not a valid ciphertext. Paste a result that starts with STB1.", "ALG_MISMATCH": "This ciphertext was made with a different algorithm. Pick the matching algorithm shown in parentheses.", "BAD_KEY_LEN": "The key length is not valid.", "BAD_KEY": "Could not read that key. Enter Hex, or Base64 prefixed with b64:.", "DECRYPT_FAIL": "Decryption failed. The password or key is wrong, or the ciphertext is damaged.", "BAD_HEX": "That is not valid hex.", "BAD_BASE64": "That is not valid Base64.", "BAD_INPUT": "Could not read the input. Please check the value.", "BAD_IV": "The IV (initialization vector) length is not valid.", "BAD_ITER": "Iterations must be between 1 and 5,000,000.", "BAD_JWT": "Not a JWT. Check that it has the form header.payload.signature.", "BAD_ALG": "Unsupported algorithm.", "BAD_RSA_BITS": "Only 2048 or 4096-bit RSA keys are supported.", "RSA_KEY": "Could not read the RSA PEM key. Make sure you pasted the -----BEGIN …----- lines too.", "RSA_TOO_LONG": "The plaintext is longer than RSA can encrypt in one go (190 bytes at 2048-bit, 446 bytes at 4096-bit).", "CHAR_UNSUPPORTED": "There is a character that Morse code cannot represent.", "FILE_HEADER": "This file was not produced by this tool (missing .stb1 header)."}, "enc": {"inputPlain": "Plaintext (UTF-8 text)", "inputCipher": "Ciphertext (paste the result starting with STB1)", "inputPlainPh": "Type or paste plaintext here", "inputCipherPh": "Paste the encrypted result (STB1.…) here", "rsaInputPlain": "Plaintext (max 190 bytes @2048 · 446 bytes @4096)", "rsaInputCipher": "Ciphertext (Base64)", "runEncrypt": "Encrypt", "runDecrypt": "Decrypt", "runKdf": "Derive key", "runRsaEnc": "Encrypt with RSA", "runRsaDec": "Decrypt with RSA", "keyLegacyLabel": "Password / key", "keyLegacyPh": "DES 8 bytes · 3DES 16/24 bytes (UTF-8)", "keyLegacyHint": "Text becomes UTF-8 bytes. DES 8 bytes, 3DES 16/24 bytes, RC4 any length. Shorter keys are zero-padded.", "keyPasswordLabel": "Password", "keyPasswordPh": "Password used to encrypt and decrypt", "keyPasswordHint": "You need the same password to decrypt. A long passphrase of 12+ characters is best.", "keyPasswordHintCha": "You need the same password to decrypt. ChaCha20-Poly1305 always uses a 256-bit key.", "keyDirectLabel": "Direct key (Hex 32/48/64 chars or b64:…)", "keyDirectLabelCha": "Direct key (Hex 64 chars = 32 bytes or b64:…)", "keyDirectPh": "e.g. 00112233445566778899aabbccddeeff", "keyDirectHint": "AES-128 32 hex chars, AES-192 48, AES-256 64. Prefix a Base64 key with b64:.", "moveToDecrypt": "↔ Use result as decrypt input", "moveToEncrypt": "↔ Use result as encrypt input", "movedToDecrypt": "Moved the result into the decrypt input. Press Decrypt with the same password.", "movedToEncrypt": "Moved the result into the encrypt input. Press Encrypt with the same password.", "outLabelKdf": "Derived key (hex / Base64)", "outCipher": "Result (ciphertext)", "outPlain": "Result (plaintext)", "outCipherB64": "Result (ciphertext Base64)", "rsaGenBusy": "Generating an RSA key pair… (2048-bit usually under a second, 4096-bit takes a few seconds)", "rsaGenDone": "RSA key pair generated. Keep the private key safe and clear it when you are done."}, "code": {"runEncode": "Encode", "runDecode": "Decode", "runJwt": "Open JWT", "inputText": "Input text", "inputJwt": "JWT token (header.payload.signature)"}, "classic": {"runEnc": "Convert", "runDec": "Reverse", "runSym": "Convert (self-inverse)"}, "hash": {"runHash": "Hash", "runHmac": "HMAC", "match": "✓ Match", "noMatch": "✗ No match"}, "jwt": {"notVerified": "signature not verified", "exp": "Expires (exp)", "expired": "expired", "valid": "valid", "noExp": "no exp claim"}, "file": {"runEncrypt": "Create encrypted file", "runDecrypt": "Create decrypted file", "noFile": "Choose a file first.", "noPw": "Enter a password.", "tooBig": "This file is too large (over 300MB) for browser memory.", "working": "Processing file…", "done": "Done — press the download link:", "download": "Download", "downloadName": "Download"}};</script>
 <script id="crypto-ui">
-/* 생활도구함 / FreeToolBay — 올인원 암호화 툴 UI 컨트롤러 (공용) */
+/* FreeToolBay — all-in-one encryption tool UI controller (shared) */
 (function () {
   'use strict';
   var T = window.__CT;
@@ -1653,7 +1653,7 @@
   var byId = function (id) { return document.getElementById(id); };
   var qsa = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
-  // ───────── 탭 ─────────
+  // ───────── Tabs ─────────
   var tabBtns = qsa('[role="tab"]');
   var tabPanels = qsa('[role="tabpanel"]');
   var activeTab = 'enc';
@@ -1679,7 +1679,7 @@
     });
   });
 
-  // ───────── 공용 헬퍼 ─────────
+  // ───────── Shared helpers ─────────
   function errText(e) {
     var m = String((e && e.message) || e);
     var i = m.indexOf(':');
@@ -1717,7 +1717,7 @@
     catch (e) { return d.toISOString(); }
   }
 
-  // ───────── 🔐 암호화 / 복호화 ─────────
+  // ───────── 🔐 Encrypt / decrypt ─────────
   var encMode = 'encrypt', encKeyMode = 'password';
   var encAlg = byId('encAlg');
   qsa('#encMode [data-mode]').forEach(function (b) {
@@ -1735,7 +1735,7 @@
     });
   });
   encAlg.addEventListener('change', function () { byId('encOutput').value = ''; setMsg(byId('encMsg'), '', ''); refreshEnc(); });
-  byId('keyBits').addEventListener('change', function () { /* 선택만으로 UI 변화 없음 */ });
+  byId('keyBits').addEventListener('change', function () { /* no UI change on selection alone */ });
 
   function refreshEnc() {
     var alg = encAlg.value;
@@ -1759,7 +1759,7 @@
     byId('kdfOpts').hidden = isLegacy || encKeyMode === 'direct';
     byId('legacyKeyOpts').hidden = !isLegacy;
 
-    // 키 입력칸 라벨/안내
+    // Key field labels / hints
     var pwLabel = byId('encPasswordLabel'), pwInput = byId('encPassword'), pwHint = byId('encPasswordHint');
     if (isLegacy) {
       pwLabel.textContent = T.enc.keyLegacyLabel;
@@ -1775,7 +1775,7 @@
       pwHint.textContent = isCha ? T.enc.keyPasswordHintCha : T.enc.keyPasswordHint;
     }
 
-    // 입력/결과 라벨
+    // Input / result labels
     byId('encInputLabel').textContent = isDecrypt ? T.enc.inputCipher : T.enc.inputPlain;
     byId('encInput').placeholder = isDecrypt ? T.enc.inputCipherPh : T.enc.inputPlainPh;
     byId('rsaInputLabel').textContent = isDecrypt ? T.enc.rsaInputCipher : T.enc.rsaInputPlain;
@@ -1886,7 +1886,7 @@
     finally { b.disabled = false; }
   });
 
-  // ───────── 🔤 인코딩 / 디코딩 ─────────
+  // ───────── 🔤 Encode / decode ─────────
   var codeMode = 'encode';
   var codeAlg = byId('codeAlg');
   qsa('#codeMode [data-mode]').forEach(function (b) {
@@ -1930,7 +1930,7 @@
   byId('codeRun').addEventListener('click', runCode);
   byId('codeCopy').addEventListener('click', function () { copyText(byId('codeOutput').value, byId('codeMsg')); });
 
-  // ───────── 🏛️ 고전 암호 ─────────
+  // ───────── 🏛️ Classical ciphers ─────────
   var clMode = 'encode';
   var clAlg = byId('clAlg');
   qsa('#clMode [data-mode]').forEach(function (b) {
@@ -1961,7 +1961,7 @@
   byId('clRun').addEventListener('click', runClassic);
   byId('clCopy').addEventListener('click', function () { copyText(byId('clOutput').value, byId('clMsg')); });
 
-  // ───────── #️⃣ 해시 / 검증 ─────────
+  // ───────── #️⃣ Hash / verify ─────────
   var hashAlg = byId('hashAlg');
   function refreshHash() {
     var a = hashAlg.value;
@@ -1995,7 +1995,7 @@
   byId('hashRun').addEventListener('click', runHash);
   byId('hashCopy').addEventListener('click', function () { copyText(byId('hashOutput').value, byId('hashMsg')); });
 
-  // ───────── 📁 파일 암호화 / 복호화 ─────────
+  // ───────── 📁 File encrypt / decrypt ─────────
   var fileMode = 'encrypt';
   var fileUrl = null;
   qsa('#fileMode [data-mode]').forEach(function (b) {
@@ -2050,7 +2050,7 @@
     finally { btn.disabled = false; }
   });
 
-  // ───────── 예시 값으로 해보기 ─────────
+  // ───────── Try an example ─────────
   byId('exampleBtn').addEventListener('click', function () {
     var em = byId('exampleMsg');
     if (activeTab === 'enc') {
@@ -2084,7 +2084,7 @@
     }
   });
 
-  // 초기화
+  // Initialise
   refreshEnc();
   refreshCode();
   refreshClassic();
