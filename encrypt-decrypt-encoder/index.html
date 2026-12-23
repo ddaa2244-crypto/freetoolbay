@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-HRHTVW77CN');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Encrypt, Decrypt & Encode Online — AES, RSA, Base64, JWT, Hash | FreeToolBay</title>
+<meta name="description" content="Encrypt and decrypt with AES-GCM, AES-CBC, AES-CTR, ChaCha20-Poly1305, RSA-OAEP and legacy 3DES, DES, RC4. Encode and decode Base64, Base64URL, URL, Hex, Binary, Unicode, HTML entities, UTF-8 bytes and Punycode, decode JWTs, try classical ciphers (ROT13, Caesar, Vigenère, Morse, Atbash), hash with SHA-256, SHA3-256, MD5 and HMAC, and encrypt files — all in your browser. Nothing is uploaded.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/encrypt-decrypt-encoder/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="Free Encrypt, Decrypt & Encode Online — AES, RSA, Base64, JWT, Hash | FreeToolBay">
+<meta property="og:description" content="Encrypt and decrypt with AES-GCM, AES-CBC, AES-CTR, ChaCha20-Poly1305, RSA-OAEP and legacy 3DES, DES, RC4. Encode and decode Base64, Base64URL, URL, Hex, Binary, Unicode, HTML entities, UTF-8 bytes and Punycode, decode JWTs, try classical ciphers (ROT13, Caesar, Vigenère, Morse, Atbash), hash with SHA-256, SHA3-256, MD5 and HMAC, and encrypt files — all in your browser. Nothing is uploaded.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/encrypt-decrypt-encoder/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Encrypt, Decrypt & Encode Online", "url": "https://ddaa2244-crypto.github.io/freetoolbay/encrypt-decrypt-encoder/", "description": "Encrypt and decrypt with AES-GCM, AES-CBC, AES-CTR, ChaCha20-Poly1305, RSA-OAEP and legacy 3DES, DES, RC4. Encode and decode Base64, Base64URL, URL, Hex, Binary, Unicode, HTML entities, UTF-8 bytes and Punycode, decode JWTs, try classical ciphers (ROT13, Caesar, Vigenère, Morse, Atbash), hash with SHA-256, SHA3-256, MD5 and HMAC, and encrypt files — all in your browser. Nothing is uploaded.", "inLanguage": "en", "applicationCategory": "SecurityApplication", "operatingSystem": "Web browser (desktop, tablet, mobile)", "browserRequirements": "Requires JavaScript and the Web Crypto API", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["AES-GCM, AES-CBC and AES-CTR 128/192/256 encrypt & decrypt", "ChaCha20-Poly1305 (RFC 8439)", "RSA-OAEP 2048/4096 key pair, encrypt, decrypt", "PBKDF2-HMAC-SHA256 key derivation", "Legacy compatibility: Triple DES, DES, RC4", "Base64, Base64URL, URL, Hex, Binary, Unicode Escape, HTML Entity, UTF-8 bytes, Punycode", "JWT decoder (header, payload, expiry)", "ROT13, Caesar, Vigenère, Morse, Atbash", "SHA-256, SHA-384, SHA-512, SHA-1, MD5, SHA3-256, HMAC-SHA256/512", "Local file encryption/decryption with AES-GCM"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which encryption should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "For anything new, pick AES-GCM 256-bit (recommended) or ChaCha20-Poly1305 — both detect tampering with an authentication tag. Use AES-CBC for compatibility with existing systems and AES-CTR only when a stream mode is required. RSA-OAEP is for short messages and key wrapping."}}, {"@type": "Question", "name": "Is my password or text sent to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every encryption, decryption, encoding and hash operation, including file processing, runs inside your browser (Web Crypto API and the page's own JavaScript). Nothing is sent to a server. The page loads only an analytics (GA4) tag, which never receives your inputs."}}, {"@type": "Question", "name": "Why can a hash not be decrypted?", "acceptedAnswer": {"@type": "Answer", "text": "A hash is a one-way function that compresses its input into a fixed-length value. Finding the original means trying candidates one by one, and for a long hash such as SHA-256 many inputs may share one output while the original cannot be singled out. That is why the Hash tab has no decrypt button."}}, {"@type": "Question", "name": "How is AES-192 supported?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome, Edge and other Chromium-based browsers refuse 192-bit AES keys in Web Crypto. This tool therefore uses Web Crypto for 128-bit and 256-bit keys and a local FIPS 197 implementation for 192-bit, so 128/192/256-bit all work in every browser."}}, {"@type": "Question", "name": "Does the JWT decoder verify the signature?", "acceptedAnswer": {"@type": "Answer", "text": "No. The JWT decoder base64url-decodes the header and payload, pretty-prints them and shows the expiry (exp) time, but it does not check the signature. To prove a token is genuine, verify it on the issuing server."}}, {"@type": "Question", "name": "How long a message can RSA-OAEP encrypt?", "acceptedAnswer": {"@type": "Answer", "text": "RSA-OAEP with SHA-256 encrypts at most 190 bytes with a 2048-bit key and 446 bytes with a 4096-bit key in one go. For longer text, encrypt it with AES-GCM and wrap the AES key with RSA (hybrid encryption)."}}, {"@type": "Question", "name": "Why do DES, 3DES and RC4 carry a warning?", "acceptedAnswer": {"@type": "Answer", "text": "DES has a 56-bit key and is broken by modern hardware; 3DES and RC4 also have known weaknesses and are not recommended for new data. They are provided only to open data made by old systems, and every legacy choice shows a warning badge."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "FreeToolBay", "item": "https://ddaa2244-crypto.github.io/freetoolbay/"}, {"@type": "ListItem", "position": 2, "name": "Free Encrypt, Decrypt & Encode Online", "item": "https://ddaa2244-crypto.github.io/freetoolbay/encrypt-decrypt-encoder/"}]}</script>
+<style>
+/* ── 올인원 암호화 툴 전용 ── */
+.ct-tabs-wrap { margin-top: 16px; min-width: 0; }
+.ct-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px; background: #e6ecf3; border-radius: 12px; scrollbar-width: none; }
+.ct-tabs::-webkit-scrollbar { display: none; }
+.ct-tab { flex: 1 0 auto; min-height: 48px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; font-size: 14px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.ct-tab[aria-selected="true"] { background: #fff; color: var(--brand-dark); box-shadow: 0 1px 2px rgba(16,24,40,.14); }
+.ct-tab-short { display: none; }
+@media (max-width: 520px) {
+  .ct-tab-full { display: none; }
+  .ct-tab-short { display: inline; }
+}
+.ct-panel { margin-top: 12px; }
+.ct-sub { font-size: 13.5px; color: var(--muted); margin: -6px 0 12px; line-height: 1.55; }
+.ct-textarea { width: 100%; min-height: 116px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 14.5px; line-height: 1.55; resize: vertical; }
+.ct-textarea.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 13.5px; }
+.ct-textarea:focus, .ct-file:focus { border-color: var(--brand); }
+.ct-textarea[readonly] { background: #f7f9fb; }
+.ct-msg { margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--muted); line-height: 1.5; }
+.ct-msg.ok { color: var(--ok); }
+.ct-msg.bad { color: var(--bad); }
+.ct-alert { margin-top: 10px; border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.55; }
+.ct-alert.warn { background: var(--warn-soft); border: 1px solid #f0dcbe; color: #6b4a16; }
+.ct-alert.bad { background: var(--bad-soft); border: 1px solid #f0c9c5; color: var(--bad); font-weight: 700; }
+.ct-alert.info { background: #f7f9fb; border: 1px solid var(--line-soft); color: var(--muted); }
+.ct-alert b { color: inherit; }
+.ct-file { width: 100%; min-height: 50px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font-size: 14.5px; }
+.ct-file::file-selector-button { min-height: 40px; padding: 8px 14px; margin-right: 10px; border-radius: 8px; border: 1px solid var(--brand); background: var(--brand-soft); color: var(--brand-dark); font-weight: 700; cursor: pointer; }
+.ct-download { display: inline-flex; align-items: center; justify-content: center; margin-top: 10px; min-height: 46px; padding: 0 16px; border-radius: 10px; background: var(--ok); color: #fff; font-weight: 700; font-size: 14.5px; text-decoration: none; }
+.ct-download:hover { text-decoration: none; filter: brightness(1.05); }
+.ct-code { display: inline-block; padding: 1px 5px; border-radius: 5px; background: #eef2f7; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
+.ct-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 560px) { .ct-two { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .site-nav a.opt { display: none; } }
+</style>
+</head>
+<body>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">F</span>FreeToolBay</a>
+    <nav class="site-nav" aria-label="Free tools"><a href="../">All tools</a><a href="../etsy-fee-calculator/">Etsy fees</a><a href="../stripe-fee-calculator/" class="opt">Stripe fees</a><a href="../stripe-refund-fee-calculator/" class="opt">Refunds</a></nav>
+  </div>
+</header>
+
+<main class="wrap-narrow">
+  <div class="tool-head">
+    <p class="crumbs"><a href="../">FreeToolBay</a><span>/</span>Security & Converters</p>
+    <h1>Encrypt, Decrypt, Encode & Hash — Free All-in-One Converter</h1>
+    <p class="lead">Modern ciphers (AES, ChaCha20-Poly1305, RSA-OAEP), encoders (Base64, JWT, Punycode), classical ciphers, hashes and HMAC, plus local file encryption — all on one page. Your text, passwords and files never leave your browser.</p>
+    <p class="basis-line">100% in-browser processing · nothing uploaded · only algorithms verified against standard test vectors (NIST/RFC/FIPS) are enabled · checked 2026-12-23</p>
+  </div>
+
+  <section class="howto no-print" aria-label="How to use">
+    <p class="howto-lead"><b>Encrypt or decrypt</b> with a password or key, and handle encoding, classical ciphers and hashes on the same page.</p>
+    <ol><li>Pick a <b>tab</b>: 🔐 Encrypt / Decrypt · 🔤 Encode / Decode · 🏛️ Classical · #️⃣ Hash · 📁 File.</li><li>Choose the <b>algorithm</b> and direction (encrypt / decrypt), then paste your text into the input box.</li><li>Enter your <b>password or key</b> and press the run button — the result appears instantly below.</li><li>Copy the result, then switch direction and decrypt with the <b>same password</b> to confirm it round-trips. Everything runs on your device.</li></ol>
+    <div class="howto-foot">
+      <button type="button" class="btn" id="exampleBtn">Try an example</button>
+      <span class="hint" id="exampleMsg">Fills the current tab with example values and runs it right away.</span>
+    </div>
+  </section>
+
+  <div class="ct-tabs-wrap no-print">
+    <div class="ct-tabs" role="tablist" aria-label="Tool categories"><button type="button" class="ct-tab" role="tab" id="tab-enc" data-tab="enc" aria-selected="true" aria-controls="panel-enc" tabindex="0"><span class="ct-tab-full">🔐 Encrypt / Decrypt</span><span class="ct-tab-short">🔐 Encrypt / Decrypt</span></button><button type="button" class="ct-tab" role="tab" id="tab-code" data-tab="code" aria-selected="false" aria-controls="panel-code" tabindex="-1"><span class="ct-tab-full">🔤 Encode / Decode</span><span class="ct-tab-short">🔤 Encode / Decode</span></button><button type="button" class="ct-tab" role="tab" id="tab-classic" data-tab="classic" aria-selected="false" aria-controls="panel-classic" tabindex="-1"><span class="ct-tab-full">🏛️ Classical Ciphers</span><span class="ct-tab-short">🏛️ Classical</span></button><button type="button" class="ct-tab" role="tab" id="tab-hash" data-tab="hash" aria-selected="false" aria-controls="panel-hash" tabindex="-1"><span class="ct-tab-full">#️⃣ Hash / Verify</span><span class="ct-tab-short">#️⃣ Hash / Verify</span></button><button type="button" class="ct-tab" role="tab" id="tab-file" data-tab="file" aria-selected="false" aria-controls="panel-file" tabindex="-1"><span class="ct-tab-full">📁 File Encryption</span><span class="ct-tab-short">📁 File</span></button></div>
+  </div>
+
+  <!-- 🔐 양방향 암호화 / 복호화 -->
+  <section class="panel ct-panel" id="panel-enc" role="tabpanel" data-tab="enc" aria-labelledby="tab-enc">
+    <h2>Symmetric encryption / decryption</h2>
+    <p class="ct-sub">Two-way encryption that needs a password or key. The same key brings the original text back.</p>
+
+    <div class="field">
+      <label for="encAlg">Algorithm</label>
+      <select class="select" id="encAlg">
+        <optgroup label="Modern ciphers (verified against standard vectors)">
+          <option value="AES-GCM" selected>AES-GCM (authenticated · recommended)</option>
+          <option value="AES-CBC">AES-CBC (PKCS#7 padding)</option>
+          <option value="AES-CTR">AES-CTR (stream mode)</option>
+          <option value="CHACHA20-POLY1305">ChaCha20-Poly1305 (RFC 8439 · local implementation)</option>
+          <option value="RSA-OAEP">RSA-OAEP (2048/4096 · SHA-256)</option>
+          <option value="PBKDF2">PBKDF2 key derivation (HMAC-SHA256)</option>
+        </optgroup>
+        <optgroup label="⚠️ Legacy compatibility — not recommended for new security"><option value="3DES-CBC">Triple DES (3DES) CBC</option><option value="3DES-ECB">Triple DES (3DES) ECB</option><option value="DES-CBC">DES CBC</option><option value="DES-ECB">DES ECB</option><option value="RC4">RC4 (stream)</option></optgroup>
+      </select>
+    </div>
+    <p class="ct-alert bad" id="legacyBadge" hidden>⚠️ Legacy compatibility — not recommended for new security</p>
+    <p class="ct-alert warn" id="legacyNote" hidden><b>DES, 3DES and RC4 are kept for legacy compatibility only.</b> Use them just to open data produced by old systems. For anything new, use AES-GCM or ChaCha20-Poly1305.</p>
+
+    <div class="field" id="encModeField" style="margin-top:12px">
+      <span class="label">Direction</span>
+      <div class="seg" role="group" id="encMode" aria-label="Direction">
+        <button type="button" data-mode="encrypt" aria-pressed="true">Encrypt</button>
+        <button type="button" data-mode="decrypt" aria-pressed="false">Decrypt</button>
+      </div>
+    </div>
+
+    <!-- 현대/레거시 공용 키 블록 -->
+    <div id="encStdBlock">
+      <div class="field-row" style="margin-top:12px">
+        <div class="field" id="keyBitsField">
+          <label for="keyBits">AES key size</label>
+          <select class="select" id="keyBits">
+            <option value="128">128-bit (16 bytes · fast)</option>
+            <option value="192">192-bit (24 bytes)</option>
+            <option value="256" selected>256-bit (32 bytes · recommended)</option>
+          </select>
+        </div>
+        <div class="field" id="keyModeField">
+          <span class="label">Key input</span>
+          <div class="seg" role="group" id="encKeyMode" aria-label="Key input">
+            <button type="button" data-keymode="password" aria-pressed="true">Password (PBKDF2 derivation)</button>
+            <button type="button" data-keymode="direct" aria-pressed="false">Direct key (Hex)</button>
+          </div>
+        </div>
+      </div>
+      <div class="field" id="encPasswordField" style="margin-top:12px">
+        <label for="encPassword" id="encPasswordLabel">Password</label>
+        <input class="input" id="encPassword" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Password used to encrypt and decrypt">
+        <span class="hint" id="encPasswordHint">You need the same password to decrypt. A long passphrase of 12+ characters is best.</span>
+      </div>
+      <div class="field-row" id="kdfOpts" style="margin-top:12px">
+        <div class="field">
+          <label for="encIter">PBKDF2 iterations</label>
+          <input class="input" id="encIter" type="number" inputmode="numeric" min="1" max="5000000" step="1000" value="100000">
+          <span class="hint">More iterations are slower but safer. Default 100,000 — decrypting uses the value stored in the ciphertext automatically.</span>
+        </div>
+        <div class="field">
+          <label for="encSalt">Salt (optional · empty = random 16 bytes each time)</label>
+          <input class="input" id="encSalt" type="text" autocomplete="off" placeholder="Leave empty to auto-generate">
+        </div>
+      </div>
+      <label class="check" id="legacyKeyOpts" hidden style="margin-top:8px">
+        <input type="checkbox" id="encHexKey"> Interpret the key as hex
+      </label>
+    </div>
+
+    <!-- RSA -->
+    <div id="rsaBlock" hidden style="margin-top:12px">
+      <div class="field-row">
+        <div class="field">
+          <label for="rsaBits">RSA key size</label>
+          <select class="select" id="rsaBits">
+            <option value="2048" selected>2048-bit</option>
+            <option value="4096">4096-bit</option>
+          </select>
+        </div>
+        <div class="field">
+          <span class="label">&nbsp;</span>
+          <button type="button" class="btn secondary" id="rsaGenBtn">Generate RSA key pair</button>
+        </div>
+      </div>
+      <p class="ct-msg" id="rsaGenMsg" aria-live="polite"></p>
+      <div class="field" style="margin-top:8px">
+        <label for="rsaPub">Public key (PEM)</label>
+        <textarea class="ct-textarea mono" id="rsaPub" spellcheck="false" placeholder="-----BEGIN PUBLIC KEY----- …"></textarea>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="rsaPriv">Private key (PEM)</label>
+        <textarea class="ct-textarea mono" id="rsaPriv" spellcheck="false" autocomplete="off"></textarea>
+      </div>
+      <p class="ct-alert info">The private key is never stored or sent outside this browser. Clear the boxes when you are done. RSA-OAEP is for short messages and key wrapping — encrypt long text with AES-GCM.</p>
+      <div class="field" style="margin-top:12px">
+        <label for="rsaInput" id="rsaInputLabel">Plaintext (max 190 bytes @2048 · 446 bytes @4096)</label>
+        <textarea class="ct-textarea" id="rsaInput" spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <!-- PBKDF2 -->
+    <div id="kdfBlock" hidden style="margin-top:12px">
+      <div class="field">
+        <label for="kdfPw">Password</label>
+        <input class="input" id="kdfPw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="field-row" style="margin-top:12px">
+        <div class="field">
+          <label for="kdfSalt">Salt (text · empty = random 16 bytes)</label>
+          <input class="input" id="kdfSalt" type="text" autocomplete="off" placeholder="Leave empty to auto-generate">
+        </div>
+        <div class="field">
+          <label for="kdfIter">Iterations</label>
+          <input class="input" id="kdfIter" type="number" inputmode="numeric" min="1" max="5000000" step="1000" value="100000">
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="kdfBits">Derived key length</label>
+        <select class="select" id="kdfBits">
+          <option value="128">128-bit (16 bytes)</option>
+          <option value="256" selected>256-bit (32 bytes)</option>
+        </select>
+      </div>
+      <p class="ct-alert info">PBKDF2 is a one-way function that turns a password into a key. Keep the derived key (hex / Base64) together with the salt and iteration count.</p>
+    </div>
+
+    <!-- 입력 -->
+    <div class="field" id="encTextBlock" style="margin-top:12px">
+      <label for="encInput" id="encInputLabel">Plaintext (UTF-8 text)</label>
+      <textarea class="ct-textarea" id="encInput" spellcheck="false" placeholder="Type or paste plaintext here"></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="encRun">Encrypt</button>
+      <button type="button" class="btn secondary" id="encMoveBtn">↔ Use result as decrypt input</button>
+      <button type="button" class="btn secondary" id="encCopy">Copy result</button>
+    </div>
+    <p class="ct-msg" id="encMsg" aria-live="polite"></p>
+
+    <div class="field" id="encOutField" style="margin-top:10px">
+      <label for="encOutput" id="encOutLabel">Result (ciphertext)</label>
+      <textarea class="ct-textarea mono" id="encOutput" readonly spellcheck="false"></textarea>
+    </div>
+
+    <div class="note">
+      <b>About the ciphertext format</b> — <b>Ciphertext format</b> <code>STB1.&lt;algorithm&gt;.&lt;iterations&gt;.&lt;salt&gt;.&lt;IV&gt;.&lt;data&gt;</code> — the salt, IV and iteration count travel inside the ciphertext, so this tool decrypts it with the same password alone. AES-GCM and ChaCha20-Poly1305 detect tampering through an authentication tag, but <b>AES-CTR</b> has no integrity check: a wrong key produces garbage without an error. When decryption fails it is almost always a different password or key, or a truncated ciphertext.
+    </div>
+    <div class="note">
+      <b>Algorithm basis (verified)</b> <ul><li><b>AES-GCM / AES-CBC / AES-CTR</b> — Web Crypto API (FIPS 197 · SP 800-38D). Chromium Web Crypto rejects 192-bit AES keys, so <b>AES-192</b> runs on a local implementation of the same standard (FIPS 197).</li><li><b>ChaCha20-Poly1305</b> — RFC 8439 local implementation (matches the RFC 8439 §2.8.2 test vector).</li><li><b>RSA-OAEP</b> — Web Crypto API, SHA-256, public exponent 65537. Max plaintext: 190 bytes for 2048-bit, 446 bytes for 4096-bit.</li><li><b>PBKDF2</b> — HMAC-SHA256, Web Crypto API.</li><li><b>3DES · DES · RC4</b> — FIPS 46-3 DES/3DES (EDE) and RC4 local implementations, for legacy compatibility only.</li><li>Only algorithms that pass standard test vectors and round-trip (encrypt → decrypt) checks are enabled.</li></ul>
+    </div>
+  </section>
+
+  <!-- 🔤 인코딩 / 디코딩 -->
+  <section class="panel ct-panel" id="panel-code" role="tabpanel" data-tab="code" aria-labelledby="tab-code" hidden>
+    <h2>Encoding / decoding (no key needed)</h2>
+    <p class="ct-sub">Changes the representation of text. Anyone can reverse it without a key, so it is not a way to hide private information.</p>
+    <div class="field">
+      <label for="codeAlg">Conversion</label>
+      <select class="select" id="codeAlg">
+        <option value="base64" selected>Base64 (RFC 4648)</option>
+        <option value="base64url">Base64URL (URL-safe · no padding)</option>
+        <option value="url">URL encoding (encodeURIComponent)</option>
+        <option value="hex">Hex</option>
+        <option value="binary">Binary (8-bit)</option>
+        <option value="unicode">Unicode Escape (\uXXXX)</option>
+        <option value="html">HTML Entity</option>
+        <option value="bytes">ASCII / UTF-8 bytes (decimal)</option>
+        <option value="punycode">Punycode (internationalized domains)</option>
+        <option value="jwt">JWT decoder (view header & payload · signature not verified)</option>
+      </select>
+    </div>
+    <div class="field" id="codeModeField" style="margin-top:12px">
+      <span class="label">Direction</span>
+      <div class="seg" role="group" id="codeMode" aria-label="Direction">
+        <button type="button" data-mode="encode" aria-pressed="true">Encode</button>
+        <button type="button" data-mode="decode" aria-pressed="false">Decode</button>
+      </div>
+    </div>
+    <p class="ct-alert warn" id="codeJwtNote" hidden>⚠️ The JWT decoder only opens the header and payload — it <b>does not verify the signature</b>. Verify the token on your server before trusting it.</p>
+    <div class="field" style="margin-top:12px">
+      <label for="codeInput" id="codeInputLabel">Input text</label>
+      <textarea class="ct-textarea" id="codeInput" spellcheck="false" placeholder="Type the text to convert"></textarea>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="codeRun">Encode</button>
+      <button type="button" class="btn secondary" id="codeCopy">Copy result</button>
+    </div>
+    <p class="ct-msg" id="codeMsg" aria-live="polite"></p>
+    <div class="field" style="margin-top:10px">
+      <label for="codeOutput">Result</label>
+      <textarea class="ct-textarea mono" id="codeOutput" readonly spellcheck="false"></textarea>
+    </div>
+  </section>
+
+  <!-- 🏛️ 고전 암호 -->
+  <section class="panel ct-panel" id="panel-classic" role="tabpanel" data-tab="classic" aria-labelledby="tab-classic" hidden>
+    <h2>Classical ciphers</h2>
+    <p class="ct-sub">Ciphers for fun, puzzles and learning. They are not secure like modern encryption — never use them to protect real secrets.</p>
+    <div class="field">
+      <label for="clAlg">Cipher</label>
+      <select class="select" id="clAlg">
+        <option value="caesar" selected>Caesar cipher (custom shift)</option>
+        <option value="rot13">ROT13 (rotate alphabet by 13)</option>
+        <option value="vigenere">Vigenère cipher (keyword)</option>
+        <option value="morse">Morse code</option>
+        <option value="atbash">Atbash (A↔Z mirror)</option>
+      </select>
+    </div>
+    <div class="field" id="clModeField" style="margin-top:12px">
+      <span class="label">Direction</span>
+      <div class="seg" role="group" id="clMode" aria-label="Direction">
+        <button type="button" data-mode="encode" aria-pressed="true">Encode</button>
+        <button type="button" data-mode="decode" aria-pressed="false">Reverse</button>
+      </div>
+    </div>
+    <div class="field" id="clShiftField" style="margin-top:12px">
+      <label for="clShift">Shift (-25 to 25)</label>
+      <input class="input" id="clShift" type="number" inputmode="numeric" min="-25" max="25" step="1" value="3">
+    </div>
+    <div class="field" id="clKeyField" style="margin-top:12px" hidden>
+      <label for="clKey">Keyword (letters only · e.g. LEMON)</label>
+      <input class="input" id="clKey" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" value="LEMON">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="clInput">Input text</label>
+      <textarea class="ct-textarea" id="clInput" spellcheck="false" placeholder="Type the text to convert"></textarea>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="clRun">Convert</button>
+      <button type="button" class="btn secondary" id="clCopy">Copy result</button>
+    </div>
+    <p class="ct-msg" id="clMsg" aria-live="polite"></p>
+    <div class="field" style="margin-top:10px">
+      <label for="clOutput">Result</label>
+      <textarea class="ct-textarea mono" id="clOutput" readonly spellcheck="false"></textarea>
+    </div>
+  </section>
+
+  <!-- #️⃣ 해시 / 검증 -->
+  <section class="panel ct-panel" id="panel-hash" role="tabpanel" data-tab="hash" aria-labelledby="tab-hash" hidden>
+    <h2>Hash / verify (one-way)</h2>
+    <p class="ct-alert info" id="hashOneway">🔒 <b>A one-way hash cannot be reversed mathematically.</b> There is no way to recover the original input from a hash. For password storage use bcrypt, scrypt or Argon2 rather than SHA-256.</p>
+    <div class="field" style="margin-top:12px">
+      <label for="hashAlg">Hash algorithm</label>
+      <select class="select" id="hashAlg">
+        <option value="SHA-256" selected>SHA-256 (recommended)</option>
+        <option value="SHA-384">SHA-384</option>
+        <option value="SHA-512">SHA-512</option>
+        <option value="SHA-1">SHA-1 (⚠️ weak)</option>
+        <option value="MD5">MD5 (⚠️ weak · RFC 1321)</option>
+        <option value="SHA3-256">SHA3-256 (FIPS 202 · local implementation)</option>
+        <option value="HMAC-SHA256">HMAC-SHA256 (key required)</option>
+        <option value="HMAC-SHA512">HMAC-SHA512 (key required)</option>
+      </select>
+    </div>
+    <p class="ct-alert bad" id="hashWeakBadge" hidden>⚠️ Weak — collision attacks are known; do not use for passwords or signatures</p>
+    <div class="field" id="hashKeyField" style="margin-top:12px" hidden>
+      <label for="hashKey">HMAC key (secret)</label>
+      <input class="input" id="hashKey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Secret key for HMAC">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="hashInput">Text to hash</label>
+      <textarea class="ct-textarea" id="hashInput" spellcheck="false" placeholder="Type the text to hash"></textarea>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="hashRun">Hash</button>
+      <button type="button" class="btn secondary" id="hashCopy">Copy result</button>
+    </div>
+    <p class="ct-msg" id="hashMsg" aria-live="polite"></p>
+    <div class="field" style="margin-top:10px">
+      <label for="hashOutput">Hash (hex)</label>
+      <textarea class="ct-textarea mono" id="hashOutput" readonly spellcheck="false" style="min-height:74px"></textarea>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="hashCompare">Compare with an existing hash (optional)</label>
+      <input class="input" id="hashCompare" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste a hash to check whether it matches">
+      <span class="ct-msg" id="hashCompareMsg" aria-live="polite"></span>
+    </div>
+    <div class="note"><b>Verification basis</b> — MD5, SHA-1, SHA-256, SHA-384, SHA-512, SHA3-256 and HMAC match standard test vectors (RFC 1321, FIPS 180-4, FIPS 202, RFC 4231). The same input always gives the same hash, which is what file integrity checks and password comparisons rely on.</div>
+  </section>
+
+  <!-- 📁 파일 암호화 -->
+  <section class="panel ct-panel" id="panel-file" role="tabpanel" data-tab="file" aria-labelledby="tab-file" hidden>
+    <h2>Local file encryption / decryption (AES-GCM 256 · PBKDF2)</h2>
+    <p class="ct-sub">Encrypts your file in browser memory and downloads it as a <code>.stb1</code> file. Nothing is uploaded.</p>
+    <div class="field">
+      <span class="label">Direction</span>
+      <div class="seg" role="group" id="fileMode" aria-label="Direction">
+        <button type="button" data-mode="encrypt" aria-pressed="true">Encrypt file</button>
+        <button type="button" data-mode="decrypt" aria-pressed="false">Decrypt file</button>
+      </div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="fileInput">Choose a file</label>
+      <input class="ct-file" id="fileInput" type="file">
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="filePw">Password</label>
+      <input class="input" id="filePw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Password to lock the file">
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="fileRun">Create encrypted file</button>
+    </div>
+    <p class="ct-msg" id="fileMsg" aria-live="polite"></p>
+    <a class="ct-download" id="fileDownload" hidden download></a>
+    <div class="note"><b>Browser memory limit</b> — the whole file is loaded into memory, so <b>keep it under 100MB</b> (about 300MB max depending on the device). File contents are never sent to a server, and the download link is lost if you reload the page. The encrypted file gets <code>.stb1</code> appended and starts with the header <code>STB1F.AES-GCM.150000.&lt;salt&gt;.&lt;IV&gt;</code> followed by the ciphertext. It will not decrypt without the same password.</div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq no-print">
+    <h2 style="font-size:18px;font-weight:800;margin-bottom:10px">Frequently asked questions</h2>
+    <details><summary>Which encryption should I choose?</summary><div class="a">For anything new, pick <b>AES-GCM 256-bit</b> (recommended) or <b>ChaCha20-Poly1305</b> — both detect tampering with an authentication tag. Use AES-CBC for compatibility with existing systems and AES-CTR only when a stream mode is required. RSA-OAEP is for short messages and key wrapping.</div></details><details><summary>Is my password or text sent to a server?</summary><div class="a">No. Every encryption, decryption, encoding and hash operation, including file processing, runs inside your browser (Web Crypto API and the page's own JavaScript). Nothing is sent to a server. The page loads only an analytics (GA4) tag, which never receives your inputs.</div></details><details><summary>Why can a hash not be decrypted?</summary><div class="a">A hash is a <b>one-way function</b> that compresses its input into a fixed-length value. Finding the original means trying candidates one by one, and for a long hash such as SHA-256 many inputs may share one output while the original cannot be singled out. That is why the Hash tab has no decrypt button.</div></details><details><summary>How is AES-192 supported?</summary><div class="a">Chrome, Edge and other Chromium-based browsers refuse 192-bit AES keys in Web Crypto. This tool therefore uses Web Crypto for 128-bit and 256-bit keys and a local FIPS 197 implementation for 192-bit, so 128/192/256-bit all work in every browser.</div></details><details><summary>Does the JWT decoder verify the signature?</summary><div class="a">No. The JWT decoder base64url-decodes the header and payload, pretty-prints them and shows the expiry (exp) time, but it does not check the signature. To prove a token is genuine, verify it on the issuing server.</div></details><details><summary>How long a message can RSA-OAEP encrypt?</summary><div class="a">RSA-OAEP with SHA-256 encrypts at most 190 bytes with a 2048-bit key and 446 bytes with a 4096-bit key in one go. For longer text, encrypt it with AES-GCM and wrap the AES key with RSA (hybrid encryption).</div></details><details><summary>Why do DES, 3DES and RC4 carry a warning?</summary><div class="a">DES has a 56-bit key and is broken by modern hardware; 3DES and RC4 also have known weaknesses and are not recommended for new data. They are provided only to open data made by old systems, and every legacy choice shows a warning badge.</div></details>
+  </section>
+
+  <section class="other-tools no-print">
+    <h2>More free tools</h2>
+    <div class="other-grid"><a href="../etsy-fee-calculator/"><b>Etsy Fee Calculator</b><span>Listing, transaction, processing, Offsite Ads</span></a><a href="../stripe-fee-calculator/"><b>Stripe Fee Calculator</b><span>Fees and what lands in your bank</span></a><a href="../stripe-refund-fee-calculator/"><b>Stripe Refund Fee Calculator</b><span>What a refund really costs</span></a><a href="../marketplace-payout-comparison-calculator/"><b>Marketplace Payout Comparison</b><span>Etsy vs TikTok Shop vs Shopify</span></a><a href="../youtube-sponsorship-rate-calculator/"><b>YouTube Sponsorship Rate Calculator</b><span>What to charge for a sponsored video</span></a><a href="../"><b>FreeToolBay home</b><span>All free browser tools</span></a></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div class="foot-links"><a href="../">FreeToolBay home</a><a href="../#catalog">All tools</a></div>
+    <p>FreeToolBay — free tools that run in your browser. Your inputs, passwords and files never reach a server.</p>
+    <p>Algorithm basis checked 2026-12-23 · every cryptographic operation runs on your device.</p>
+  </div>
+</footer>
+
+<script id="crypto-engine">
+/*
+ * 생활도구함 / FreeToolBay — 올인원 암호화·복호화·인코딩·해시 엔진
+ * 100% 브라우저 로컬 실행. 외부 요청 없음.
+ * - Web Crypto API: AES-GCM / AES-CBC / AES-CTR / PBKDF2 / RSA-OAEP / SHA-1·256·384·512 / HMAC
+ * - 로컬 구현(표준 테스트 벡터로 검증): ChaCha20-Poly1305 (RFC 8439), DES / Triple DES (FIPS 46-3),
+ *   RC4, MD5 (RFC 1321), SHA3-256 (FIPS 202), Punycode (RFC 3492)
+ * - 인코딩/고전 암호: Base64, Base64URL, URL, Hex, Binary, Unicode Escape, HTML Entity,
+ *   UTF-8 바이트, JWT 디코더, ROT13, Caesar, Vigenère, Morse, Atbash
+ */
+(function (global) {
+  'use strict';
+
+  // ───────────────────────── 공통 바이트 유틸 ─────────────────────────
+  var TE = new TextEncoder();
+  var TD = new TextDecoder('utf-8');
+
+  function utf8(s) { return TE.encode(String(s)); }
+  function fromUtf8(b) { return TD.decode(b); }
+
+  function concatBytes() {
+    var total = 0, i, off = 0;
+    for (i = 0; i < arguments.length; i++) total += arguments[i].length;
+    var out = new Uint8Array(total);
+    for (i = 0; i < arguments.length; i++) { out.set(arguments[i], off); off += arguments[i].length; }
+    return out;
+  }
+
+  function bytesToB64(bytes) {
+    var s = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) {
+      s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(s);
+  }
+  function b64ToBytes(str) {
+    var clean = String(str).replace(/\s+/g, '');
+    if (!/^[A-Za-z0-9+/]*={0,2}$/.test(clean)) throw new Error('BAD_BASE64');
+    var bin;
+    try { bin = atob(clean); } catch (e) { throw new Error('BAD_BASE64'); }
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function bytesToB64url(bytes) {
+    return bytesToB64(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function b64urlToBytes(str) {
+    var s = String(str).replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    return b64ToBytes(s);
+  }
+  function bytesToHex(bytes) {
+    var out = new Array(bytes.length);
+    for (var i = 0; i < bytes.length; i++) out[i] = ('0' + bytes[i].toString(16)).slice(-2);
+    return out.join('');
+  }
+  function hexToBytes(str) {
+    var s = String(str).replace(/0x/gi, '').replace(/[\s:_,-]/g, '');
+    if (s.length % 2) s = '0' + s;
+    if (!/^[0-9a-fA-F]*$/.test(s)) throw new Error('BAD_HEX');
+    var out = new Uint8Array(s.length / 2);
+    for (var i = 0; i < out.length; i++) out[i] = parseInt(s.substr(i * 2, 2), 16);
+    return out;
+  }
+  function randomBytes(n) {
+    var b = new Uint8Array(n);
+    global.crypto.getRandomValues(b);
+    return b;
+  }
+  function equalBytes(a, b) {
+    if (a.length !== b.length) return false;
+    var d = 0;
+    for (var i = 0; i < a.length; i++) d |= a[i] ^ b[i];
+    return d === 0;
+  }
+
+  // ───────────────────────── Web Crypto 래퍼 ─────────────────────────
+  async function pbkdf2(passwordBytes, saltBytes, iterations, bits) {
+    var base = await global.crypto.subtle.importKey('raw', passwordBytes, 'PBKDF2', false, ['deriveBits']);
+    var buf = await global.crypto.subtle.deriveBits(
+      { name: 'PBKDF2', salt: saltBytes, iterations: iterations, hash: 'SHA-256' },
+      base, bits);
+    return new Uint8Array(buf);
+  }
+
+  // ── AES 순수 JS 구현 (FIPS 197) — Chromium Web Crypto가 192비트 키를 거부하므로 24바이트 키 담당 ──
+  var AES_SBOX = [
+    99, 124, 119, 123, 242, 107, 111, 197, 48, 1, 103, 43, 254, 215, 171, 118,
+    202, 130, 201, 125, 250, 89, 71, 240, 173, 212, 162, 175, 156, 164, 114, 192,
+    183, 253, 147, 38, 54, 63, 247, 204, 52, 165, 229, 241, 113, 216, 49, 21,
+    4, 199, 35, 195, 24, 150, 5, 154, 7, 18, 128, 226, 235, 39, 178, 117,
+    9, 131, 44, 26, 27, 110, 90, 160, 82, 59, 214, 179, 41, 227, 47, 132,
+    83, 209, 0, 237, 32, 252, 177, 91, 106, 203, 190, 57, 74, 76, 88, 207,
+    208, 239, 170, 251, 67, 77, 51, 133, 69, 249, 2, 127, 80, 60, 159, 168,
+    81, 163, 64, 143, 146, 157, 56, 245, 188, 182, 218, 33, 16, 255, 243, 210,
+    205, 12, 19, 236, 95, 151, 68, 23, 196, 167, 126, 61, 100, 93, 25, 115,
+    96, 129, 79, 220, 34, 42, 144, 136, 70, 238, 184, 20, 222, 94, 11, 219,
+    224, 50, 58, 10, 73, 6, 36, 92, 194, 211, 172, 98, 145, 149, 228, 121,
+    231, 200, 55, 109, 141, 213, 78, 169, 108, 86, 244, 234, 101, 122, 174, 8,
+    186, 120, 37, 46, 28, 166, 180, 198, 232, 221, 116, 31, 75, 189, 139, 138,
+    112, 62, 181, 102, 72, 3, 246, 14, 97, 53, 87, 185, 134, 193, 29, 158,
+    225, 248, 152, 17, 105, 217, 142, 148, 155, 30, 135, 233, 206, 85, 40, 223,
+    140, 161, 137, 13, 191, 230, 66, 104, 65, 153, 45, 15, 176, 84, 187, 22
+  ];
+  var AES_INV_SBOX = (function () {
+    var arr = new Uint8Array(256);
+    for (var i = 0; i < 256; i++) arr[AES_SBOX[i]] = i;
+    return arr;
+  })();
+  function xtime(x) { return ((x << 1) ^ ((x & 0x80) ? 0x1b : 0)) & 0xff; }
+  function gmul(a, b) {
+    var p = 0;
+    for (var i = 0; i < 8; i++) {
+      if (b & 1) p ^= a;
+      var hi = a & 0x80;
+      a = (a << 1) & 0xff;
+      if (hi) a ^= 0x1b;
+      b >>= 1;
+    }
+    return p;
+  }
+  var aesKeyCache = {};
+  function aesExpandKey(key) {
+    var ck = bytesToHex(key);
+    if (aesKeyCache[ck]) return aesKeyCache[ck];
+    var nk = key.length / 4, nr = nk + 6;
+    var w = new Uint8Array(16 * (nr + 1));
+    w.set(key);
+    var rcon = 1;
+    for (var i = nk; i < 4 * (nr + 1); i++) {
+      var t0 = w[(i - 1) * 4], t1 = w[(i - 1) * 4 + 1], t2 = w[(i - 1) * 4 + 2], t3 = w[(i - 1) * 4 + 3];
+      if (i % nk === 0) {
+        var tmp = t0;
+        t0 = AES_SBOX[t1] ^ rcon; t1 = AES_SBOX[t2]; t2 = AES_SBOX[t3]; t3 = AES_SBOX[tmp];
+        rcon = xtime(rcon);
+      } else if (nk > 6 && i % nk === 4) {
+        t0 = AES_SBOX[t0]; t1 = AES_SBOX[t1]; t2 = AES_SBOX[t2]; t3 = AES_SBOX[t3];
+      }
+      w[i * 4] = w[(i - nk) * 4] ^ t0; w[i * 4 + 1] = w[(i - nk) * 4 + 1] ^ t1;
+      w[i * 4 + 2] = w[(i - nk) * 4 + 2] ^ t2; w[i * 4 + 3] = w[(i - nk) * 4 + 3] ^ t3;
+    }
+    var ks = { w: w, nr: nr };
+    aesKeyCache[ck] = ks;
+    return ks;
+  }
+  function aesSubBytes(s) { var t = new Uint8Array(16); for (var i = 0; i < 16; i++) t[i] = AES_SBOX[s[i]]; return t; }
+  function aesInvSubBytes(s) { var t = new Uint8Array(16); for (var i = 0; i < 16; i++) t[i] = AES_INV_SBOX[s[i]]; return t; }
+  function aesShiftRows(s) {
+    var t = new Uint8Array(16);
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) t[r + 4 * c] = s[r + 4 * ((c + r) % 4)];
+    return t;
+  }
+  function aesInvShiftRows(s) {
+    var t = new Uint8Array(16);
+    for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) t[r + 4 * c] = s[r + 4 * ((c - r + 4) % 4)];
+    return t;
+  }
+  function aesMixColumns(s) {
+    for (var c = 0; c < 4; c++) {
+      var a0 = s[4 * c], a1 = s[4 * c + 1], a2 = s[4 * c + 2], a3 = s[4 * c + 3];
+      s[4 * c] = xtime(a0) ^ xtime(a1) ^ a1 ^ a2 ^ a3;
+      s[4 * c + 1] = a0 ^ xtime(a1) ^ xtime(a2) ^ a2 ^ a3;
+      s[4 * c + 2] = a0 ^ a1 ^ xtime(a2) ^ xtime(a3) ^ a3;
+      s[4 * c + 3] = xtime(a0) ^ a0 ^ a1 ^ a2 ^ xtime(a3);
+    }
+  }
+  function aesInvMixColumns(s) {
+    for (var c = 0; c < 4; c++) {
+      var a0 = s[4 * c], a1 = s[4 * c + 1], a2 = s[4 * c + 2], a3 = s[4 * c + 3];
+      s[4 * c] = gmul(a0, 14) ^ gmul(a1, 11) ^ gmul(a2, 13) ^ gmul(a3, 9);
+      s[4 * c + 1] = gmul(a0, 9) ^ gmul(a1, 14) ^ gmul(a2, 11) ^ gmul(a3, 13);
+      s[4 * c + 2] = gmul(a0, 13) ^ gmul(a1, 9) ^ gmul(a2, 14) ^ gmul(a3, 11);
+      s[4 * c + 3] = gmul(a0, 11) ^ gmul(a1, 13) ^ gmul(a2, 9) ^ gmul(a3, 14);
+    }
+  }
+  function aesAddRoundKey(s, w, round) { for (var i = 0; i < 16; i++) s[i] ^= w[round * 16 + i]; }
+  function aesEncryptBlockJs(keyBytes, block) {
+    var ks = aesExpandKey(keyBytes), w = ks.w, s = new Uint8Array(block);
+    aesAddRoundKey(s, w, 0);
+    for (var round = 1; round < ks.nr; round++) {
+      s = aesSubBytes(s); s = aesShiftRows(s); aesMixColumns(s); aesAddRoundKey(s, w, round);
+    }
+    s = aesSubBytes(s); s = aesShiftRows(s); aesAddRoundKey(s, w, ks.nr);
+    return s;
+  }
+  function aesDecryptBlockJs(keyBytes, block) {
+    var ks = aesExpandKey(keyBytes), w = ks.w, s = new Uint8Array(block);
+    aesAddRoundKey(s, w, ks.nr);
+    for (var round = ks.nr - 1; round >= 1; round--) {
+      s = aesInvShiftRows(s); s = aesInvSubBytes(s); aesAddRoundKey(s, w, round); aesInvMixColumns(s);
+    }
+    s = aesInvShiftRows(s); s = aesInvSubBytes(s); aesAddRoundKey(s, w, 0);
+    return s;
+  }
+  function aesJsCbcEncrypt(key, iv, pt) {
+    var padded = pkcs7Pad(pt, 16), out = new Uint8Array(padded.length), prev = iv;
+    for (var off = 0; off < padded.length; off += 16) {
+      var blk = new Uint8Array(16);
+      for (var i = 0; i < 16; i++) blk[i] = padded[off + i] ^ prev[i];
+      var enc = aesEncryptBlockJs(key, blk);
+      out.set(enc, off); prev = enc;
+    }
+    return out;
+  }
+  function aesJsCbcDecrypt(key, iv, ct) {
+    if (!ct.length || ct.length % 16) throw new Error('DECRYPT_FAIL');
+    var out = new Uint8Array(ct.length), prev = iv;
+    for (var off = 0; off < ct.length; off += 16) {
+      var blk = ct.subarray(off, off + 16);
+      var dec = aesDecryptBlockJs(key, blk);
+      for (var i = 0; i < 16; i++) out[off + i] = dec[i] ^ prev[i];
+      prev = blk;
+    }
+    return pkcs7Unpad(out, 16);
+  }
+  function inc128(counter) {
+    for (var i = 15; i >= 0; i--) { counter[i] = (counter[i] + 1) & 0xff; if (counter[i] !== 0) break; }
+  }
+  function inc32(counter) {
+    for (var i = 15; i >= 12; i--) { counter[i] = (counter[i] + 1) & 0xff; if (counter[i] !== 0) break; }
+  }
+  function aesJsCtr(key, counter, pt) {
+    var ctr = new Uint8Array(counter), out = new Uint8Array(pt.length);
+    for (var off = 0; off < pt.length; off += 16) {
+      var ks = aesEncryptBlockJs(key, ctr);
+      var n = Math.min(16, pt.length - off);
+      for (var i = 0; i < n; i++) out[off + i] = pt[off + i] ^ ks[i];
+      inc128(ctr);
+    }
+    return out;
+  }
+  function ghashMul(x, y) {
+    var R = 0xe1000000000000000000000000000000n;
+    var z = 0n, v = y;
+    for (var i = 0; i < 128; i++) {
+      if ((x >> BigInt(127 - i)) & 1n) z ^= v;
+      if (v & 1n) v = (v >> 1n) ^ R; else v >>= 1n;
+    }
+    return z;
+  }
+  function bytesToBig128(b) {
+    var v = 0n;
+    for (var i = 0; i < 16; i++) v = (v << 8n) | BigInt(b[i]);
+    return v;
+  }
+  function bigToBytes16(v) {
+    var out = new Uint8Array(16);
+    for (var i = 15; i >= 0; i--) { out[i] = Number(v & 0xffn); v >>= 8n; }
+    return out;
+  }
+  function ghash(H, aad, ct) {
+    var h = bytesToBig128(H), x = 0n;
+    function feed(buf) {
+      for (var off = 0; off < buf.length; off += 16) {
+        var blk = new Uint8Array(16);
+        blk.set(buf.subarray(off, Math.min(off + 16, buf.length)));
+        x = ghashMul(x ^ bytesToBig128(blk), h);
+      }
+    }
+    feed(aad); feed(ct);
+    var lens = new Uint8Array(16);
+    var aBits = aad.length * 8, cBits = ct.length * 8;
+    var dv = new DataView(lens.buffer);
+    dv.setUint32(0, Math.floor(aBits / 4294967296), false); dv.setUint32(4, aBits >>> 0, false);
+    dv.setUint32(8, Math.floor(cBits / 4294967296), false); dv.setUint32(12, cBits >>> 0, false);
+    x = ghashMul(x ^ bytesToBig128(lens), h);
+    return bigToBytes16(x);
+  }
+  function aesJsGcmEncrypt(key, iv, pt, aad) {
+    aad = aad || new Uint8Array(0);
+    var H = aesEncryptBlockJs(key, new Uint8Array(16));
+    var j0 = new Uint8Array(16);
+    j0.set(iv, 0); j0[15] = 1;
+    var ctr = new Uint8Array(j0); inc32(ctr);
+    var ct = aesJsCtr(key, ctr, pt);
+    var s = ghash(H, aad, ct);
+    var ej0 = aesEncryptBlockJs(key, j0);
+    var tag = new Uint8Array(16);
+    for (var i = 0; i < 16; i++) tag[i] = s[i] ^ ej0[i];
+    return concatBytes(ct, tag);
+  }
+  function aesJsGcmDecrypt(key, iv, ctTag, aad) {
+    aad = aad || new Uint8Array(0);
+    if (ctTag.length < 16) throw new Error('DECRYPT_FAIL');
+    var ct = ctTag.subarray(0, ctTag.length - 16), tag = ctTag.subarray(ctTag.length - 16);
+    var H = aesEncryptBlockJs(key, new Uint8Array(16));
+    var j0 = new Uint8Array(16);
+    j0.set(iv, 0); j0[15] = 1;
+    var s = ghash(H, aad, ct);
+    var ej0 = aesEncryptBlockJs(key, j0);
+    var expect = new Uint8Array(16);
+    for (var i = 0; i < 16; i++) expect[i] = s[i] ^ ej0[i];
+    if (!equalBytes(expect, tag)) throw new Error('DECRYPT_FAIL');
+    var ctr = new Uint8Array(j0); inc32(ctr);
+    return aesJsCtr(key, ctr, ct);
+  }
+
+  async function aesGcmEncryptRaw(keyBytes, ivBytes, ptBytes, aadBytes) {
+    if (keyBytes.length === 24) return aesJsGcmEncrypt(keyBytes, ivBytes, ptBytes, aadBytes);
+    var k = await global.crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['encrypt']);
+    var p = { name: 'AES-GCM', iv: ivBytes, tagLength: 128 };
+    if (aadBytes && aadBytes.length) p.additionalData = aadBytes;
+    return new Uint8Array(await global.crypto.subtle.encrypt(p, k, ptBytes));
+  }
+  async function aesGcmDecryptRaw(keyBytes, ivBytes, ctBytes, aadBytes) {
+    if (keyBytes.length === 24) return aesJsGcmDecrypt(keyBytes, ivBytes, ctBytes, aadBytes);
+    var k = await global.crypto.subtle.importKey('raw', keyBytes, 'AES-GCM', false, ['decrypt']);
+    var p = { name: 'AES-GCM', iv: ivBytes, tagLength: 128 };
+    if (aadBytes && aadBytes.length) p.additionalData = aadBytes;
+    return new Uint8Array(await global.crypto.subtle.decrypt(p, k, ctBytes));
+  }
+  async function aesCbcEncryptRaw(keyBytes, ivBytes, ptBytes) {
+    if (keyBytes.length === 24) return aesJsCbcEncrypt(keyBytes, ivBytes, ptBytes);
+    var k = await global.crypto.subtle.importKey('raw', keyBytes, 'AES-CBC', false, ['encrypt']);
+    return new Uint8Array(await global.crypto.subtle.encrypt({ name: 'AES-CBC', iv: ivBytes }, k, ptBytes));
+  }
+  async function aesCbcDecryptRaw(keyBytes, ivBytes, ctBytes) {
+    if (keyBytes.length === 24) return aesJsCbcDecrypt(keyBytes, ivBytes, ctBytes);
+    var k = await global.crypto.subtle.importKey('raw', keyBytes, 'AES-CBC', false, ['decrypt']);
+    return new Uint8Array(await global.crypto.subtle.decrypt({ name: 'AES-CBC', iv: ivBytes }, k, ctBytes));
+  }
+  async function aesCtrEncryptRaw(keyBytes, counterBytes, ptBytes) {
+    if (keyBytes.length === 24) return aesJsCtr(keyBytes, counterBytes, ptBytes);
+    var k = await global.crypto.subtle.importKey('raw', keyBytes, 'AES-CTR', false, ['encrypt']);
+    return new Uint8Array(await global.crypto.subtle.encrypt({ name: 'AES-CTR', counter: counterBytes, length: 64 }, k, ptBytes));
+  }
+  async function aesCtrDecryptRaw(keyBytes, counterBytes, ctBytes) {
+    if (keyBytes.length === 24) return aesJsCtr(keyBytes, counterBytes, ctBytes);
+    var k = await global.crypto.subtle.importKey('raw', keyBytes, 'AES-CTR', false, ['decrypt']);
+    return new Uint8Array(await global.crypto.subtle.decrypt({ name: 'AES-CTR', counter: counterBytes, length: 64 }, k, ctBytes));
+  }
+
+  // ───────────────────────── 봉투(envelope) 형식 ─────────────────────────
+  // STB1.<ALG>.<iter>.<salt b64url>.<iv b64url>.<data b64url>
+  function makeEnvelope(alg, iter, salt, iv, data) {
+    return ['STB1', alg, String(iter || 0),
+      salt && salt.length ? bytesToB64url(salt) : '',
+      iv && iv.length ? bytesToB64url(iv) : '',
+      data && data.length ? bytesToB64url(data) : ''].join('.');
+  }
+  function parseEnvelope(str) {
+    var parts = String(str).trim().split('.');
+    if (parts.length !== 6 || parts[0] !== 'STB1') throw new Error('BAD_ENVELOPE');
+    return {
+      alg: parts[1],
+      iter: parseInt(parts[2], 10) || 0,
+      salt: parts[3] ? b64urlToBytes(parts[3]) : new Uint8Array(0),
+      iv: parts[4] ? b64urlToBytes(parts[4]) : new Uint8Array(0),
+      data: parts[5] ? b64urlToBytes(parts[5]) : new Uint8Array(0)
+    };
+  }
+
+  function parseDirectKey(str) {
+    var s = String(str).trim();
+    if (!s) throw new Error('KEY_REQUIRED');
+    if (/^b64:/i.test(s)) return b64ToBytes(s.slice(4));
+    if (/^[0-9a-fA-F\s:]+$/.test(s)) return hexToBytes(s);
+    try { return b64ToBytes(s); } catch (e) { throw new Error('BAD_KEY'); }
+  }
+
+  async function resolveKey(opts, bits) {
+    opts = opts || {};
+    if (opts.directKey) {
+      var kb = parseDirectKey(opts.directKey);
+      if (kb.length * 8 !== bits) throw new Error('BAD_KEY_LEN');
+      return { key: kb, iter: 0, salt: new Uint8Array(0) };
+    }
+    if (!opts.password) throw new Error('KEY_REQUIRED');
+    var salt;
+    if (opts.salt && opts.salt.length) salt = (typeof opts.salt === 'string') ? utf8(opts.salt) : opts.salt;
+    else salt = randomBytes(16);
+    var iter = opts.iterations ? Math.max(1, parseInt(opts.iterations, 10)) : 100000;
+    if (!isFinite(iter) || iter > 5000000) throw new Error('BAD_ITER');
+    var key = await pbkdf2(utf8(opts.password), salt, iter, bits);
+    return { key: key, iter: iter, salt: salt };
+  }
+
+  // ───────────────────────── AES / ChaCha 고수준 ─────────────────────────
+  async function aesEncrypt(alg, text, opts) {
+    opts = opts || {};
+    var bits = parseInt(opts.keyBits, 10) || 256;
+    if ([128, 192, 256].indexOf(bits) === -1) throw new Error('BAD_KEY_LEN');
+    var r = await resolveKey(opts, bits);
+    var ivLen = alg === 'AES-GCM' ? 12 : 16;
+    var iv = opts.iv ? hexToBytes(opts.iv) : randomBytes(ivLen);
+    if (iv.length !== ivLen) throw new Error('BAD_IV');
+    var pt = utf8(text);
+    var ct;
+    if (alg === 'AES-GCM') ct = await aesGcmEncryptRaw(r.key, iv, pt);
+    else if (alg === 'AES-CBC') ct = await aesCbcEncryptRaw(r.key, iv, pt);
+    else if (alg === 'AES-CTR') ct = await aesCtrEncryptRaw(r.key, iv, pt);
+    else throw new Error('BAD_ALG');
+    return makeEnvelope(alg + '-' + bits, r.iter, r.salt, iv, ct);
+  }
+
+  async function aesDecrypt(alg, envelope, opts) {
+    opts = opts || {};
+    var env = parseEnvelope(envelope);
+    var m = /^(AES-(?:GCM|CBC|CTR))-(128|192|256)$/.exec(env.alg);
+    if (!m || m[1] !== alg) throw new Error('ALG_MISMATCH:' + env.alg);
+    var bits = parseInt(m[2], 10);
+    var key;
+    if (env.iter === 0) {
+      if (!opts.directKey) throw new Error('KEY_REQUIRED');
+      key = parseDirectKey(opts.directKey);
+      if (key.length * 8 !== bits) throw new Error('BAD_KEY_LEN');
+    } else {
+      if (!opts.password) throw new Error('KEY_REQUIRED');
+      key = await pbkdf2(utf8(opts.password), env.salt, env.iter, bits);
+    }
+    var pt;
+    try {
+      if (alg === 'AES-GCM') pt = await aesGcmDecryptRaw(key, env.iv, env.data);
+      else if (alg === 'AES-CBC') pt = await aesCbcDecryptRaw(key, env.iv, env.data);
+      else pt = await aesCtrDecryptRaw(key, env.iv, env.data);
+    } catch (e) { throw new Error('DECRYPT_FAIL'); }
+    return fromUtf8(pt);
+  }
+
+  async function chachaEncrypt(text, opts) {
+    opts = opts || {};
+    var r = await resolveKey(opts, 256);
+    if (r.key.length !== 32) throw new Error('BAD_KEY_LEN');
+    var nonce = opts.iv ? hexToBytes(opts.iv) : randomBytes(12);
+    if (nonce.length !== 12) throw new Error('BAD_IV');
+    var out = chacha20poly1305Encrypt(r.key, nonce, utf8(text), new Uint8Array(0));
+    return makeEnvelope('CHACHA20-POLY1305', r.iter, r.salt, nonce, out);
+  }
+  async function chachaDecrypt(envelope, opts) {
+    opts = opts || {};
+    var env = parseEnvelope(envelope);
+    if (env.alg !== 'CHACHA20-POLY1305') throw new Error('ALG_MISMATCH:' + env.alg);
+    var key;
+    if (env.iter === 0) {
+      if (!opts.directKey) throw new Error('KEY_REQUIRED');
+      key = parseDirectKey(opts.directKey);
+      if (key.length !== 32) throw new Error('BAD_KEY_LEN');
+    } else {
+      if (!opts.password) throw new Error('KEY_REQUIRED');
+      key = await pbkdf2(utf8(opts.password), env.salt, env.iter, 256);
+    }
+    var pt;
+    try { pt = chacha20poly1305Decrypt(key, env.iv, env.data, new Uint8Array(0)); }
+    catch (e) { throw new Error('DECRYPT_FAIL'); }
+    return fromUtf8(pt);
+  }
+
+  // ───────────────────────── ChaCha20-Poly1305 (RFC 8439) ─────────────────────────
+  function rotl32(v, n) { return ((v << n) | (v >>> (32 - n))) >>> 0; }
+  function chachaQuarter(s, a, b, c, d) {
+    s[a] = (s[a] + s[b]) >>> 0; s[d] = rotl32(s[d] ^ s[a], 16);
+    s[c] = (s[c] + s[d]) >>> 0; s[b] = rotl32(s[b] ^ s[c], 12);
+    s[a] = (s[a] + s[b]) >>> 0; s[d] = rotl32(s[d] ^ s[a], 8);
+    s[c] = (s[c] + s[d]) >>> 0; s[b] = rotl32(s[b] ^ s[c], 7);
+  }
+  function le32(b, i) { return (b[i] | (b[i + 1] << 8) | (b[i + 2] << 16) | (b[i + 3] << 24)) >>> 0; }
+  function chachaBlockWords(keyBytes, counter, nonceBytes) {
+    var st = new Uint32Array(16);
+    st[0] = 0x61707865; st[1] = 0x3320646e; st[2] = 0x79622d32; st[3] = 0x6b206574;
+    for (var i = 0; i < 8; i++) st[4 + i] = le32(keyBytes, i * 4);
+    st[12] = counter >>> 0;
+    st[13] = le32(nonceBytes, 0); st[14] = le32(nonceBytes, 4); st[15] = le32(nonceBytes, 8);
+    var x = new Uint32Array(st);
+    for (i = 0; i < 10; i++) {
+      chachaQuarter(x, 0, 4, 8, 12); chachaQuarter(x, 1, 5, 9, 13);
+      chachaQuarter(x, 2, 6, 10, 14); chachaQuarter(x, 3, 7, 11, 15);
+      chachaQuarter(x, 0, 5, 10, 15); chachaQuarter(x, 1, 6, 11, 12);
+      chachaQuarter(x, 2, 7, 8, 13); chachaQuarter(x, 3, 4, 9, 14);
+    }
+    for (i = 0; i < 16; i++) x[i] = (x[i] + st[i]) >>> 0;
+    return x;
+  }
+  function wordsToBytes(w) {
+    var out = new Uint8Array(w.length * 4);
+    for (var i = 0; i < w.length; i++) {
+      out[i * 4] = w[i] & 255; out[i * 4 + 1] = (w[i] >>> 8) & 255;
+      out[i * 4 + 2] = (w[i] >>> 16) & 255; out[i * 4 + 3] = (w[i] >>> 24) & 255;
+    }
+    return out;
+  }
+  function chachaXor(keyBytes, counter, nonceBytes, input) {
+    var out = new Uint8Array(input.length);
+    var idx = 0;
+    for (var off = 0; off < input.length; off += 64) {
+      var block = wordsToBytes(chachaBlockWords(keyBytes, (counter + idx) >>> 0, nonceBytes));
+      var n = Math.min(64, input.length - off);
+      for (var j = 0; j < n; j++) out[off + j] = input[off + j] ^ block[j];
+      idx++;
+    }
+    return out;
+  }
+  function leBig(bytes, len) {
+    var v = 0n;
+    var n = (len === undefined) ? bytes.length : len;
+    for (var i = n - 1; i >= 0; i--) v = (v << 8n) | BigInt(bytes[i]);
+    return v;
+  }
+  function poly1305(msg, key32) {
+    var r = leBig(key32, 16) & 0x0ffffffc0ffffffc0ffffffc0fffffffn;
+    var s = leBig(key32.subarray(16, 32), 16);
+    var p = (1n << 130n) - 5n;
+    var acc = 0n;
+    for (var off = 0; off < msg.length; off += 16) {
+      var chunk = msg.subarray(off, Math.min(off + 16, msg.length));
+      var n = leBig(chunk, chunk.length) + (1n << BigInt(8 * chunk.length));
+      acc = ((acc + n) * r) % p;
+    }
+    acc = (acc + s) & ((1n << 128n) - 1n);
+    var tag = new Uint8Array(16);
+    for (var i = 0; i < 16; i++) { tag[i] = Number(acc & 255n); acc >>= 8n; }
+    return tag;
+  }
+  function pad16(buf) {
+    var r = buf.length % 16;
+    return r === 0 ? new Uint8Array(0) : new Uint8Array(16 - r);
+  }
+  function le64(n) {
+    var out = new Uint8Array(8);
+    var v = BigInt(n);
+    for (var i = 0; i < 8; i++) { out[i] = Number(v & 255n); v >>= 8n; }
+    return out;
+  }
+  function polyInput(aad, ct) {
+    return concatBytes(aad, pad16(aad), ct, pad16(ct), le64(aad.length), le64(ct.length));
+  }
+  function chacha20poly1305Encrypt(keyBytes, nonceBytes, ptBytes, aadBytes) {
+    if (keyBytes.length !== 32 || nonceBytes.length !== 12) throw new Error('BAD_KEY_LEN');
+    aadBytes = aadBytes || new Uint8Array(0);
+    var keyBlock = wordsToBytes(chachaBlockWords(keyBytes, 0, nonceBytes));
+    var ct = chachaXor(keyBytes, 1, nonceBytes, ptBytes);
+    var tag = poly1305(polyInput(aadBytes, ct), keyBlock.subarray(0, 32));
+    return concatBytes(ct, tag);
+  }
+  function chacha20poly1305Decrypt(keyBytes, nonceBytes, ctTagBytes, aadBytes) {
+    if (keyBytes.length !== 32 || nonceBytes.length !== 12 || ctTagBytes.length < 16) throw new Error('DECRYPT_FAIL');
+    aadBytes = aadBytes || new Uint8Array(0);
+    var ct = ctTagBytes.subarray(0, ctTagBytes.length - 16);
+    var tag = ctTagBytes.subarray(ctTagBytes.length - 16);
+    var keyBlock = wordsToBytes(chachaBlockWords(keyBytes, 0, nonceBytes));
+    var expect = poly1305(polyInput(aadBytes, ct), keyBlock.subarray(0, 32));
+    if (!equalBytes(expect, tag)) throw new Error('DECRYPT_FAIL');
+    return chachaXor(keyBytes, 1, nonceBytes, ct);
+  }
+
+  // ───────────────────────── DES / Triple DES (FIPS 46-3) ─────────────────────────
+  var DES_IP = [58, 50, 42, 34, 26, 18, 10, 2, 60, 52, 44, 36, 28, 20, 12, 4, 62, 54, 46, 38, 30, 22, 14, 6, 64, 56, 48, 40, 32, 24, 16, 8, 57, 49, 41, 33, 25, 17, 9, 1, 59, 51, 43, 35, 27, 19, 11, 3, 61, 53, 45, 37, 29, 21, 13, 5, 63, 55, 47, 39, 31, 23, 15, 7];
+  var DES_FP = [40, 8, 48, 16, 56, 24, 64, 32, 39, 7, 47, 15, 55, 23, 63, 31, 38, 6, 46, 14, 54, 22, 62, 30, 37, 5, 45, 13, 53, 21, 61, 29, 36, 4, 44, 12, 52, 20, 60, 28, 35, 3, 43, 11, 51, 19, 59, 27, 34, 2, 42, 10, 50, 18, 58, 26, 33, 1, 41, 9, 49, 17, 57, 25];
+  var DES_E = [32, 1, 2, 3, 4, 5, 4, 5, 6, 7, 8, 9, 8, 9, 10, 11, 12, 13, 12, 13, 14, 15, 16, 17, 16, 17, 18, 19, 20, 21, 20, 21, 22, 23, 24, 25, 24, 25, 26, 27, 28, 29, 28, 29, 30, 31, 32, 1];
+  var DES_P = [16, 7, 20, 21, 29, 12, 28, 17, 1, 15, 23, 26, 5, 18, 31, 10, 2, 8, 24, 14, 32, 27, 3, 9, 19, 13, 30, 6, 22, 11, 4, 25];
+  var DES_PC1 = [57, 49, 41, 33, 25, 17, 9, 1, 58, 50, 42, 34, 26, 18, 10, 2, 59, 51, 43, 35, 27, 19, 11, 3, 60, 52, 44, 36, 63, 55, 47, 39, 31, 23, 15, 7, 62, 54, 46, 38, 30, 22, 14, 6, 61, 53, 45, 37, 29, 21, 13, 5, 28, 20, 12, 4];
+  var DES_PC2 = [14, 17, 11, 24, 1, 5, 3, 28, 15, 6, 21, 10, 23, 19, 12, 4, 26, 8, 16, 7, 27, 20, 13, 2, 41, 52, 31, 37, 47, 55, 30, 40, 51, 45, 33, 48, 44, 49, 39, 56, 34, 53, 46, 42, 50, 36, 29, 32];
+  var DES_SHIFTS = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1];
+  var DES_SBOX = [
+    [14, 4, 13, 1, 2, 15, 11, 8, 3, 10, 6, 12, 5, 9, 0, 7, 0, 15, 7, 4, 14, 2, 13, 1, 10, 6, 12, 11, 9, 5, 3, 8, 4, 1, 14, 8, 13, 6, 2, 11, 15, 12, 9, 7, 3, 10, 5, 0, 15, 12, 8, 2, 4, 9, 1, 7, 5, 11, 3, 14, 10, 0, 6, 13],
+    [15, 1, 8, 14, 6, 11, 3, 4, 9, 7, 2, 13, 12, 0, 5, 10, 3, 13, 4, 7, 15, 2, 8, 14, 12, 0, 1, 10, 6, 9, 11, 5, 0, 14, 7, 11, 10, 4, 13, 1, 5, 8, 12, 6, 9, 3, 2, 15, 13, 8, 10, 1, 3, 15, 4, 2, 11, 6, 7, 12, 0, 5, 14, 9],
+    [10, 0, 9, 14, 6, 3, 15, 5, 1, 13, 12, 7, 11, 4, 2, 8, 13, 7, 0, 9, 3, 4, 6, 10, 2, 8, 5, 14, 12, 11, 15, 1, 13, 6, 4, 9, 8, 15, 3, 0, 11, 1, 2, 12, 5, 10, 14, 7, 1, 10, 13, 0, 6, 9, 8, 7, 4, 15, 14, 3, 11, 5, 2, 12],
+    [7, 13, 14, 3, 0, 6, 9, 10, 1, 2, 8, 5, 11, 12, 4, 15, 13, 8, 11, 5, 6, 15, 0, 3, 4, 7, 2, 12, 1, 10, 14, 9, 10, 6, 9, 0, 12, 11, 7, 13, 15, 1, 3, 14, 5, 2, 8, 4, 3, 15, 0, 6, 10, 1, 13, 8, 9, 4, 5, 11, 12, 7, 2, 14],
+    [2, 12, 4, 1, 7, 10, 11, 6, 8, 5, 3, 15, 13, 0, 14, 9, 14, 11, 2, 12, 4, 7, 13, 1, 5, 0, 15, 10, 3, 9, 8, 6, 4, 2, 1, 11, 10, 13, 7, 8, 15, 9, 12, 5, 6, 3, 0, 14, 11, 8, 12, 7, 1, 14, 2, 13, 6, 15, 0, 9, 10, 4, 5, 3],
+    [12, 1, 10, 15, 9, 2, 6, 8, 0, 13, 3, 4, 14, 7, 5, 11, 10, 15, 4, 2, 7, 12, 9, 5, 6, 1, 13, 14, 0, 11, 3, 8, 9, 14, 15, 5, 2, 8, 12, 3, 7, 0, 4, 10, 1, 13, 11, 6, 4, 3, 2, 12, 9, 5, 15, 10, 11, 14, 1, 7, 6, 0, 8, 13],
+    [4, 11, 2, 14, 15, 0, 8, 13, 3, 12, 9, 7, 5, 10, 6, 1, 13, 0, 11, 7, 4, 9, 1, 10, 14, 3, 5, 12, 2, 15, 8, 6, 1, 4, 11, 13, 12, 3, 7, 14, 10, 15, 6, 8, 0, 5, 9, 2, 6, 11, 13, 8, 1, 4, 10, 7, 9, 5, 0, 15, 14, 2, 3, 12],
+    [13, 2, 8, 4, 6, 15, 11, 1, 10, 9, 3, 14, 5, 0, 12, 7, 1, 15, 13, 8, 10, 3, 7, 4, 12, 5, 6, 11, 0, 14, 9, 2, 7, 11, 4, 1, 9, 12, 14, 2, 0, 6, 10, 13, 15, 3, 5, 8, 2, 1, 14, 7, 4, 10, 8, 13, 15, 12, 9, 0, 3, 5, 6, 11]
+  ];
+  function bitsOf(bytes) {
+    var out = new Array(bytes.length * 8);
+    for (var i = 0; i < bytes.length; i++)
+      for (var b = 0; b < 8; b++) out[i * 8 + b] = (bytes[i] >> (7 - b)) & 1;
+    return out;
+  }
+  function bytesOf(bits) {
+    var out = new Uint8Array(bits.length / 8);
+    for (var i = 0; i < out.length; i++) {
+      var v = 0;
+      for (var b = 0; b < 8; b++) v = (v << 1) | bits[i * 8 + b];
+      out[i] = v;
+    }
+    return out;
+  }
+  function permute(bits, table) {
+    var out = new Array(table.length);
+    for (var i = 0; i < table.length; i++) out[i] = bits[table[i] - 1];
+    return out;
+  }
+  function rotlBits(arr, n) {
+    n = n % arr.length;
+    return arr.slice(n).concat(arr.slice(0, n));
+  }
+  var desKeyCache = {};
+  function desSubkeys(key8) {
+    var ck = bytesToHex(key8);
+    if (desKeyCache[ck]) return desKeyCache[ck];
+    var cd = permute(bitsOf(key8), DES_PC1);
+    var C = cd.slice(0, 28), D = cd.slice(28);
+    var keys = [];
+    for (var r = 0; r < 16; r++) {
+      C = rotlBits(C, DES_SHIFTS[r]); D = rotlBits(D, DES_SHIFTS[r]);
+      keys.push(permute(C.concat(D), DES_PC2));
+    }
+    desKeyCache[ck] = keys;
+    return keys;
+  }
+  function desF(R, sk) {
+    var e = permute(R, DES_E);
+    var sOut = [];
+    for (var i = 0; i < 8; i++) {
+      var x = [e[i * 6], e[i * 6 + 1], e[i * 6 + 2], e[i * 6 + 3], e[i * 6 + 4], e[i * 6 + 5]];
+      for (var j = 0; j < 6; j++) x[j] ^= sk[i * 6 + j];
+      var row = (x[0] << 1) | x[5];
+      var col = (x[1] << 3) | (x[2] << 2) | (x[3] << 1) | x[4];
+      var val = DES_SBOX[i][row * 16 + col];
+      for (var b = 3; b >= 0; b--) sOut.push((val >> b) & 1);
+    }
+    return permute(sOut, DES_P);
+  }
+  function desCryptBlock(block8, subkeys, decrypt) {
+    var b = permute(bitsOf(block8), DES_IP);
+    var L = b.slice(0, 32), R = b.slice(32);
+    for (var r = 0; r < 16; r++) {
+      var sk = decrypt ? subkeys[15 - r] : subkeys[r];
+      var f = desF(R, sk);
+      var nR = new Array(32);
+      for (var i = 0; i < 32; i++) nR[i] = L[i] ^ f[i];
+      L = R; R = nR;
+    }
+    return bytesOf(permute(R.concat(L), DES_FP));
+  }
+  function desEncryptBlock(key8, block8) { return desCryptBlock(block8, desSubkeys(key8), false); }
+  function desDecryptBlock(key8, block8) { return desCryptBlock(block8, desSubkeys(key8), true); }
+  function tdesEncryptBlock(key, block8) {
+    var k1 = key.subarray(0, 8), k2 = key.subarray(8, 16);
+    var k3 = key.length >= 24 ? key.subarray(16, 24) : k1;
+    return desEncryptBlock(k3, desDecryptBlock(k2, desEncryptBlock(k1, block8)));
+  }
+  function tdesDecryptBlock(key, block8) {
+    var k1 = key.subarray(0, 8), k2 = key.subarray(8, 16);
+    var k3 = key.length >= 24 ? key.subarray(16, 24) : k1;
+    return desDecryptBlock(k1, desEncryptBlock(k2, desDecryptBlock(k3, block8)));
+  }
+  function pkcs7Pad(data, block) {
+    var pad = block - (data.length % block);
+    var out = new Uint8Array(data.length + pad);
+    out.set(data); out.fill(pad, data.length);
+    return out;
+  }
+  function pkcs7Unpad(data, block) {
+    if (!data.length || data.length % block) throw new Error('DECRYPT_FAIL');
+    var pad = data[data.length - 1];
+    if (pad < 1 || pad > block) throw new Error('DECRYPT_FAIL');
+    for (var i = data.length - pad; i < data.length; i++) if (data[i] !== pad) throw new Error('DECRYPT_FAIL');
+    return data.subarray(0, data.length - pad);
+  }
+  function blockCipherCbcEncrypt(cryptFn, iv8, pt, block) {
+    var padded = pkcs7Pad(pt, block), out = new Uint8Array(padded.length), prev = iv8;
+    for (var off = 0; off < padded.length; off += block) {
+      var blk = new Uint8Array(block);
+      for (var i = 0; i < block; i++) blk[i] = padded[off + i] ^ prev[i];
+      var enc = cryptFn(blk);
+      out.set(enc, off); prev = enc;
+    }
+    return out;
+  }
+  function blockCipherCbcDecrypt(cryptFn, iv8, ct, block) {
+    if (!ct.length || ct.length % block) throw new Error('DECRYPT_FAIL');
+    var out = new Uint8Array(ct.length), prev = iv8;
+    for (var off = 0; off < ct.length; off += block) {
+      var blk = ct.subarray(off, off + block);
+      var dec = cryptFn(blk);
+      for (var i = 0; i < block; i++) out[off + i] = dec[i] ^ prev[i];
+      prev = blk;
+    }
+    return pkcs7Unpad(out, block);
+  }
+  function blockCipherEcbEncrypt(cryptFn, pt, block) {
+    var padded = pkcs7Pad(pt, block), out = new Uint8Array(padded.length);
+    for (var off = 0; off < padded.length; off += block) out.set(cryptFn(padded.subarray(off, off + block)), off);
+    return out;
+  }
+  function blockCipherEcbDecrypt(cryptFn, ct, block) {
+    if (!ct.length || ct.length % block) throw new Error('DECRYPT_FAIL');
+    var out = new Uint8Array(ct.length);
+    for (var off = 0; off < ct.length; off += block) out.set(cryptFn(ct.subarray(off, off + block)), off);
+    return pkcs7Unpad(out, block);
+  }
+
+  // ───────────────────────── RC4 ─────────────────────────
+  function rc4(keyBytes, data) {
+    if (!keyBytes || !keyBytes.length) throw new Error('KEY_REQUIRED');
+    var S = new Uint8Array(256), i, j = 0, t;
+    for (i = 0; i < 256; i++) S[i] = i;
+    for (i = 0; i < 256; i++) { j = (j + S[i] + keyBytes[i % keyBytes.length]) & 255; t = S[i]; S[i] = S[j]; S[j] = t; }
+    var out = new Uint8Array(data.length);
+    i = 0; j = 0;
+    for (var k = 0; k < data.length; k++) {
+      i = (i + 1) & 255; j = (j + S[i]) & 255; t = S[i]; S[i] = S[j]; S[j] = t;
+      out[k] = data[k] ^ S[(S[i] + S[j]) & 255];
+    }
+    return out;
+  }
+
+  // ───────────────────────── 레거시(3DES·DES·RC4) 고수준 ─────────────────────────
+  function legacyKeyBytes(alg, opts) {
+    opts = opts || {};
+    var raw;
+    if (opts.hexKey) raw = hexToBytes(opts.hexKey);
+    else raw = utf8(opts.password || '');
+    if (!raw.length) throw new Error('KEY_REQUIRED');
+    if (alg === 'DES-CBC' || alg === 'DES-ECB') {
+      if (raw.length > 8) throw new Error('BAD_KEY_LEN:DES=8');
+      var k8 = new Uint8Array(8); k8.set(raw); return k8;
+    }
+    if (alg === '3DES-CBC' || alg === '3DES-ECB') {
+      if (raw.length > 24) throw new Error('BAD_KEY_LEN:3DES=16|24');
+      if (raw.length > 16 && raw.length < 24) throw new Error('BAD_KEY_LEN:3DES=16|24');
+      var k24 = new Uint8Array(24);
+      if (raw.length === 16) { k24.set(raw, 0); k24.set(raw.subarray(0, 8), 16); }
+      else k24.set(raw, 0);
+      return k24;
+    }
+    return raw; // RC4
+  }
+
+  async function legacyEncrypt(alg, text, opts) {
+    opts = opts || {};
+    var key = legacyKeyBytes(alg, opts);
+    var pt = utf8(text);
+    var iv = new Uint8Array(0), ct;
+    if (alg === 'RC4') ct = rc4(key, pt);
+    else if (alg === 'DES-CBC') { iv = randomBytes(8); ct = blockCipherCbcEncrypt(function (b) { return desEncryptBlock(key, b); }, iv, pt, 8); }
+    else if (alg === 'DES-ECB') ct = blockCipherEcbEncrypt(function (b) { return desEncryptBlock(key, b); }, pt, 8);
+    else if (alg === '3DES-CBC') { iv = randomBytes(8); ct = blockCipherCbcEncrypt(function (b) { return tdesEncryptBlock(key, b); }, iv, pt, 8); }
+    else if (alg === '3DES-ECB') ct = blockCipherEcbEncrypt(function (b) { return tdesEncryptBlock(key, b); }, pt, 8);
+    else throw new Error('BAD_ALG');
+    return makeEnvelope(alg, 0, new Uint8Array(0), iv, ct);
+  }
+  async function legacyDecrypt(alg, envelope, opts) {
+    opts = opts || {};
+    var env = parseEnvelope(envelope);
+    if (env.alg !== alg) throw new Error('ALG_MISMATCH:' + env.alg);
+    var key = legacyKeyBytes(alg, opts);
+    var pt;
+    try {
+      if (alg === 'RC4') pt = rc4(key, env.data);
+      else if (alg === 'DES-CBC') pt = blockCipherCbcDecrypt(function (b) { return desDecryptBlock(key, b); }, env.iv, env.data, 8);
+      else if (alg === 'DES-ECB') pt = blockCipherEcbDecrypt(function (b) { return desDecryptBlock(key, b); }, env.data, 8);
+      else if (alg === '3DES-CBC') pt = blockCipherCbcDecrypt(function (b) { return tdesDecryptBlock(key, b); }, env.iv, env.data, 8);
+      else if (alg === '3DES-ECB') pt = blockCipherEcbDecrypt(function (b) { return tdesDecryptBlock(key, b); }, env.data, 8);
+      else throw new Error('BAD_ALG');
+    } catch (e) { if (e && e.message === 'BAD_ALG') throw e; throw new Error('DECRYPT_FAIL'); }
+    return fromUtf8(pt);
+  }
+
+  // ───────────────────────── RSA-OAEP ─────────────────────────
+  function abToB64(ab) { return bytesToB64(new Uint8Array(ab)); }
+  function pemWrap(b64, label) {
+    var lines = b64.match(/.{1,64}/g) || [];
+    return '-----BEGIN ' + label + '-----\n' + lines.join('\n') + '\n-----END ' + label + '-----';
+  }
+  function pemUnwrap(pem) {
+    return String(pem).replace(/-----BEGIN [^-]+-----/g, '').replace(/-----END [^-]+-----/g, '').replace(/\s+/g, '');
+  }
+  async function rsaGenerate(bits) {
+    bits = parseInt(bits, 10) || 2048;
+    if (bits !== 2048 && bits !== 4096) throw new Error('BAD_RSA_BITS');
+    var kp = await global.crypto.subtle.generateKey(
+      { name: 'RSA-OAEP', modulusLength: bits, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' },
+      true, ['encrypt', 'decrypt']);
+    var spki = await global.crypto.subtle.exportKey('spki', kp.publicKey);
+    var pkcs8 = await global.crypto.subtle.exportKey('pkcs8', kp.privateKey);
+    return {
+      publicKeyPem: pemWrap(abToB64(spki), 'PUBLIC KEY'),
+      privateKeyPem: pemWrap(abToB64(pkcs8), 'PRIVATE KEY'),
+      bits: bits
+    };
+  }
+  async function rsaEncrypt(publicKeyPem, text) {
+    var der = b64ToBytes(pemUnwrap(publicKeyPem));
+    var key;
+    try { key = await global.crypto.subtle.importKey('spki', der, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['encrypt']); }
+    catch (e) { throw new Error('RSA_KEY'); }
+    var data = utf8(text);
+    if (!data.length) throw new Error('BAD_INPUT');
+    try {
+      var ct = await global.crypto.subtle.encrypt({ name: 'RSA-OAEP' }, key, data);
+      return abToB64(ct);
+    } catch (e) { throw new Error('RSA_TOO_LONG'); }
+  }
+  async function rsaDecrypt(privateKeyPem, cipherB64) {
+    var der = b64ToBytes(pemUnwrap(privateKeyPem));
+    var key;
+    try { key = await global.crypto.subtle.importKey('pkcs8', der, { name: 'RSA-OAEP', hash: 'SHA-256' }, false, ['decrypt']); }
+    catch (e) { throw new Error('RSA_KEY'); }
+    var ct = b64ToBytes(String(cipherB64).trim());
+    try {
+      var pt = await global.crypto.subtle.decrypt({ name: 'RSA-OAEP' }, key, ct);
+      return fromUtf8(new Uint8Array(pt));
+    } catch (e) { throw new Error('DECRYPT_FAIL'); }
+  }
+
+  // ───────────────────────── MD5 (RFC 1321) ─────────────────────────
+  function md5(bytes) {
+    var K = new Array(64), i;
+    for (i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296) >>> 0;
+    var S = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22,
+      5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20,
+      4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
+      6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21];
+    var len = bytes.length;
+    var padLen = (((len + 8) >> 6) + 1) << 6;
+    var msg = new Uint8Array(padLen);
+    msg.set(bytes); msg[len] = 0x80;
+    var dv = new DataView(msg.buffer);
+    var bitLen = len * 8;
+    dv.setUint32(padLen - 8, bitLen >>> 0, true);
+    dv.setUint32(padLen - 4, Math.floor(bitLen / 4294967296), true);
+    var a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+    var M = new Uint32Array(16);
+    for (var off = 0; off < padLen; off += 64) {
+      for (i = 0; i < 16; i++) M[i] = dv.getUint32(off + i * 4, true);
+      var A = a0, B = b0, C = c0, D = d0;
+      for (i = 0; i < 64; i++) {
+        var F, g;
+        if (i < 16) { F = (B & C) | (~B & D); g = i; }
+        else if (i < 32) { F = (D & B) | (~D & C); g = (5 * i + 1) % 16; }
+        else if (i < 48) { F = B ^ C ^ D; g = (3 * i + 5) % 16; }
+        else { F = C ^ (B | ~D); g = (7 * i) % 16; }
+        F = (F + A + K[i] + M[g]) >>> 0;
+        A = D; D = C; C = B;
+        B = (B + rotl32(F, S[i])) >>> 0;
+      }
+      a0 = (a0 + A) >>> 0; b0 = (b0 + B) >>> 0; c0 = (c0 + C) >>> 0; d0 = (d0 + D) >>> 0;
+    }
+    var out = new Uint8Array(16);
+    var odv = new DataView(out.buffer);
+    odv.setUint32(0, a0, true); odv.setUint32(4, b0, true); odv.setUint32(8, c0, true); odv.setUint32(12, d0, true);
+    return bytesToHex(out);
+  }
+
+  // ───────────────────────── SHA3-256 (FIPS 202, Keccak-f[1600]) ─────────────────────────
+  var KECCAK_RC = [
+    0x0000000000000001n, 0x0000000000008082n, 0x800000000000808an, 0x8000000080008000n,
+    0x000000000000808bn, 0x0000000080000001n, 0x8000000080008081n, 0x8000000000008009n,
+    0x000000000000008an, 0x0000000000000088n, 0x0000000080008009n, 0x000000008000000an,
+    0x000000008000808bn, 0x800000000000008bn, 0x8000000000008089n, 0x8000000000008003n,
+    0x8000000000008002n, 0x8000000000000080n, 0x000000000000800an, 0x800000008000000an,
+    0x8000000080008081n, 0x8000000000008080n, 0x0000000080000001n, 0x8000000080008008n];
+  var KECCAK_ROT = [
+    [0, 36, 3, 41, 18],
+    [1, 44, 10, 45, 2],
+    [62, 6, 43, 15, 61],
+    [28, 55, 25, 21, 56],
+    [27, 20, 39, 8, 14]];
+  var MASK64 = (1n << 64n) - 1n;
+  function rotl64(v, n) {
+    if (n === 0) return v & MASK64;
+    var bn = BigInt(n);
+    return ((v << bn) | (v >> (64n - bn))) & MASK64;
+  }
+  function keccakF(S) {
+    for (var round = 0; round < 24; round++) {
+      var C = new Array(5), D = new Array(5), x, y;
+      for (x = 0; x < 5; x++) C[x] = S[x][0] ^ S[x][1] ^ S[x][2] ^ S[x][3] ^ S[x][4];
+      for (x = 0; x < 5; x++) D[x] = C[(x + 4) % 5] ^ rotl64(C[(x + 1) % 5], 1);
+      for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) S[x][y] = (S[x][y] ^ D[x]) & MASK64;
+      var B = [[], [], [], [], []];
+      for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) B[y][(2 * x + 3 * y) % 5] = rotl64(S[x][y], KECCAK_ROT[x][y]);
+      for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) S[x][y] = B[x][y] ^ ((~B[(x + 1) % 5][y] & MASK64) & B[(x + 2) % 5][y]);
+      S[0][0] = (S[0][0] ^ KECCAK_RC[round]) & MASK64;
+    }
+  }
+  function sha3_256(bytes) {
+    var rate = 136;
+    var S = [[0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n], [0n, 0n, 0n, 0n, 0n]];
+    var padded = new Uint8Array((Math.floor(bytes.length / rate) + 1) * rate);
+    padded.set(bytes);
+    padded[bytes.length] ^= 0x06;
+    padded[padded.length - 1] ^= 0x80;
+    for (var off = 0; off < padded.length; off += rate) {
+      for (var i = 0; i < rate; i++) {
+        var lane = Math.floor(i / 8), sh = BigInt(8 * (i % 8));
+        var lx = lane % 5, ly = Math.floor(lane / 5);
+        S[lx][ly] = (S[lx][ly] ^ (BigInt(padded[off + i]) << sh)) & MASK64;
+      }
+      keccakF(S);
+    }
+    var out = new Uint8Array(32);
+    for (var j = 0; j < 32; j++) {
+      var ln = Math.floor(j / 8), sh2 = BigInt(8 * (j % 8));
+      out[j] = Number((S[ln % 5][Math.floor(ln / 5)] >> sh2) & 0xffn);
+    }
+    return bytesToHex(out);
+  }
+
+  // ───────────────────────── 해시 / HMAC 고수준 ─────────────────────────
+  async function digestHex(algo, text) {
+    var data = (text instanceof Uint8Array) ? text : utf8(text);
+    if (algo === 'MD5') return md5(data);
+    if (algo === 'SHA3-256') return sha3_256(data);
+    if (['SHA-1', 'SHA-256', 'SHA-384', 'SHA-512'].indexOf(algo) === -1) throw new Error('BAD_ALG');
+    var buf = await global.crypto.subtle.digest(algo, data);
+    return bytesToHex(new Uint8Array(buf));
+  }
+  async function hmacHex(hashAlgo, keyText, text) {
+    if (!keyText) throw new Error('KEY_REQUIRED');
+    var k = await global.crypto.subtle.importKey('raw', utf8(keyText), { name: 'HMAC', hash: hashAlgo }, false, ['sign']);
+    var sig = await global.crypto.subtle.sign('HMAC', k, utf8(text));
+    return bytesToHex(new Uint8Array(sig));
+  }
+
+  // ───────────────────────── 인코딩 / 디코딩 ─────────────────────────
+  function codecEncode(alg, text) {
+    var s = String(text);
+    switch (alg) {
+      case 'base64': return bytesToB64(utf8(s));
+      case 'base64url': return bytesToB64url(utf8(s));
+      case 'url': return encodeURIComponent(s);
+      case 'hex': return bytesToHex(utf8(s));
+      case 'binary': {
+        var b = utf8(s), parts = [];
+        for (var i = 0; i < b.length; i++) parts.push(('00000000' + b[i].toString(2)).slice(-8));
+        return parts.join(' ');
+      }
+      case 'unicode': {
+        var out = '';
+        for (var j = 0; j < s.length; j++) {
+          var c = s.charCodeAt(j);
+          if (c >= 0x20 && c <= 0x7e) out += s.charAt(j);
+          else out += '\\u' + ('0000' + c.toString(16)).slice(-4);
+        }
+        return out;
+      }
+      case 'html': {
+        var map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        var h = '';
+        for (var k = 0; k < s.length; k++) {
+          var ch = s.charAt(k), code = s.charCodeAt(k);
+          if (map[ch]) h += map[ch];
+          else if (code > 0x7e || code < 0x20) h += '&#' + code + ';';
+          else h += ch;
+        }
+        return h;
+      }
+      case 'bytes': {
+        var u = utf8(s), arr = [];
+        for (var m = 0; m < u.length; m++) arr.push(u[m]);
+        return arr.join(' ');
+      }
+      case 'punycode': return punycodeEncode(s);
+      default: throw new Error('BAD_ALG');
+    }
+  }
+  function codecDecode(alg, text) {
+    var s = String(text);
+    switch (alg) {
+      case 'base64': return fromUtf8(b64ToBytes(s));
+      case 'base64url': return fromUtf8(b64urlToBytes(s));
+      case 'url': try { return decodeURIComponent(s.replace(/\+/g, '%20')); } catch (e) { throw new Error('BAD_INPUT'); }
+      case 'hex': return fromUtf8(hexToBytes(s));
+      case 'binary': {
+        var t = s.replace(/[^01]/g, '');
+        if (!t.length) throw new Error('BAD_INPUT');
+        while (t.length % 8) t = '0' + t;
+        var b = new Uint8Array(t.length / 8);
+        for (var i = 0; i < b.length; i++) b[i] = parseInt(t.substr(i * 8, 8), 2);
+        return fromUtf8(b);
+      }
+      case 'unicode': {
+        return s.replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})/g, function (m, p1, p2) {
+          var cp = parseInt(p1 || p2, 16);
+          return String.fromCodePoint(cp);
+        });
+      }
+      case 'html': {
+        var named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: '\u00a0' };
+        return s.replace(/&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);/g, function (m, body) {
+          if (body.charAt(0) === '#') {
+            var cp = body.charAt(1) === 'x' || body.charAt(1) === 'X' ? parseInt(body.slice(2), 16) : parseInt(body.slice(1), 10);
+            try { return String.fromCodePoint(cp); } catch (e) { return m; }
+          }
+          return named[body] !== undefined ? named[body] : m;
+        });
+      }
+      case 'bytes': {
+        var parts = s.trim().split(/[\s,]+/).filter(function (x) { return x !== ''; });
+        if (!parts.length) throw new Error('BAD_INPUT');
+        var u = new Uint8Array(parts.length);
+        for (var k = 0; k < parts.length; k++) {
+          var v = parseInt(parts[k], 10);
+          if (!(v >= 0 && v <= 255)) throw new Error('BAD_INPUT');
+          u[k] = v;
+        }
+        return fromUtf8(u);
+      }
+      case 'punycode': return punycodeDecode(s);
+      default: throw new Error('BAD_ALG');
+    }
+  }
+
+  // ───────────────────────── Punycode (RFC 3492) ─────────────────────────
+  var PUNY_BASE = 36, PUNY_TMIN = 1, PUNY_TMAX = 26, PUNY_SKEW = 38, PUNY_DAMP = 700, PUNY_INITIAL_BIAS = 72, PUNY_INITIAL_N = 128;
+  function punyAdapt(delta, numPoints, firstTime) {
+    delta = firstTime ? Math.floor(delta / PUNY_DAMP) : Math.floor(delta / 2);
+    delta += Math.floor(delta / numPoints);
+    var k = 0;
+    while (delta > 455) { delta = Math.floor(delta / PUNY_BASE); k += PUNY_BASE; }
+    return k + Math.floor((PUNY_BASE * delta) / (delta + PUNY_SKEW));
+  }
+  function punyDigit(d) { return String.fromCharCode(d < 26 ? 97 + d : 22 + d); }
+  function punyDecodeDigit(c) {
+    var code = c.charCodeAt(0);
+    if (code >= 48 && code <= 57) return code - 22;
+    if (code >= 65 && code <= 90) return code - 65;
+    if (code >= 97 && code <= 122) return code - 97;
+    return PUNY_BASE;
+  }
+  function punycodeLabelEncode(input) {
+    var cps = Array.from(input).map(function (c) { return c.codePointAt(0); });
+    var out = '', b = 0, i;
+    for (i = 0; i < cps.length; i++) if (cps[i] < 128) { out += String.fromCharCode(cps[i]); b++; }
+    var h = b;
+    if (b > 0 && h < cps.length) out += '-';
+    var n = PUNY_INITIAL_N, delta = 0, bias = PUNY_INITIAL_BIAS;
+    while (h < cps.length) {
+      var m = Infinity;
+      for (i = 0; i < cps.length; i++) if (cps[i] >= n && cps[i] < m) m = cps[i];
+      delta += (m - n) * (h + 1);
+      n = m;
+      for (i = 0; i < cps.length; i++) {
+        var c = cps[i];
+        if (c < n) delta++;
+        if (c === n) {
+          var q = delta;
+          for (var k = PUNY_BASE; ; k += PUNY_BASE) {
+            var t = k <= bias ? PUNY_TMIN : (k >= bias + PUNY_TMAX ? PUNY_TMAX : k - bias);
+            if (q < t) break;
+            out += punyDigit(t + ((q - t) % (PUNY_BASE - t)));
+            q = Math.floor((q - t) / (PUNY_BASE - t));
+          }
+          out += punyDigit(q);
+          bias = punyAdapt(delta, h + 1, h === b);
+          delta = 0; h++;
+        }
+      }
+      delta++; n++;
+    }
+    return out;
+  }
+  function punycodeLabelDecode(input) {
+    var output = [];
+    var delim = input.lastIndexOf('-');
+    var pos = 0, j;
+    if (delim >= 0) { for (j = 0; j < delim; j++) output.push(input.charCodeAt(j)); pos = delim + 1; }
+    var n = PUNY_INITIAL_N, i = 0, bias = PUNY_INITIAL_BIAS;
+    while (pos < input.length) {
+      var oldi = i, w = 1;
+      for (var k = PUNY_BASE; ; k += PUNY_BASE) {
+        if (pos >= input.length) throw new Error('BAD_INPUT');
+        var digit = punyDecodeDigit(input.charAt(pos++));
+        if (digit >= PUNY_BASE) throw new Error('BAD_INPUT');
+        i += digit * w;
+        var t = k <= bias ? PUNY_TMIN : (k >= bias + PUNY_TMAX ? PUNY_TMAX : k - bias);
+        if (digit < t) break;
+        w *= (PUNY_BASE - t);
+      }
+      var outLen = output.length + 1;
+      bias = punyAdapt(i - oldi, outLen, oldi === 0);
+      n += Math.floor(i / outLen);
+      i = i % outLen;
+      output.splice(i, 0, n);
+      i++;
+    }
+    return output.map(function (c) { return String.fromCodePoint(c); }).join('');
+  }
+  function punycodeEncode(text) {
+    return String(text).split('.').map(function (label) {
+      if (!label) return label;
+      if (/^[\x00-\x7f]*$/.test(label)) return label;
+      return 'xn--' + punycodeLabelEncode(label);
+    }).join('.');
+  }
+  function punycodeDecode(text) {
+    return String(text).split('.').map(function (label) {
+      if (/^xn--/i.test(label)) return punycodeLabelDecode(label.slice(4));
+      return label;
+    }).join('.');
+  }
+
+  // ───────────────────────── JWT 디코더 (서명 미검증) ─────────────────────────
+  function jwtDecode(token) {
+    var parts = String(token).trim().split('.');
+    if (parts.length < 2) throw new Error('BAD_JWT');
+    var header, payload;
+    try { header = JSON.parse(fromUtf8(b64urlToBytes(parts[0]))); } catch (e) { throw new Error('BAD_JWT'); }
+    try { payload = JSON.parse(fromUtf8(b64urlToBytes(parts[1]))); } catch (e) { throw new Error('BAD_JWT'); }
+    var claims = {};
+    ['exp', 'iat', 'nbf'].forEach(function (k) {
+      if (typeof payload[k] === 'number') claims[k] = new Date(payload[k] * 1000);
+    });
+    return { header: header, payload: payload, signature: parts[2] || '', claims: claims, partCount: parts.length };
+  }
+
+  // ───────────────────────── 고전 암호 ─────────────────────────
+  function rot13(text) {
+    return String(text).replace(/[A-Za-z]/g, function (c) {
+      var base = c <= 'Z' ? 65 : 97;
+      return String.fromCharCode(((c.charCodeAt(0) - base + 13) % 26) + base);
+    });
+  }
+  function caesar(text, shift, decode) {
+    var n = ((parseInt(shift, 10) || 0) % 26 + 26) % 26;
+    if (decode) n = (26 - n) % 26;
+    return String(text).replace(/[A-Za-z]/g, function (c) {
+      var base = c <= 'Z' ? 65 : 97;
+      return String.fromCharCode(((c.charCodeAt(0) - base + n) % 26) + base);
+    });
+  }
+  function atbash(text) {
+    return String(text).replace(/[A-Za-z]/g, function (c) {
+      var base = c <= 'Z' ? 65 : 97;
+      var top = c <= 'Z' ? 90 : 122;
+      return String.fromCharCode(top - (c.charCodeAt(0) - base));
+    });
+  }
+  function vigenere(text, key, decode) {
+    var k = String(key || '').toUpperCase().replace(/[^A-Z]/g, '');
+    if (!k.length) throw new Error('KEY_REQUIRED');
+    var ki = 0, out = '';
+    for (var i = 0; i < text.length; i++) {
+      var c = text.charAt(i), code = text.charCodeAt(i);
+      if (code >= 65 && code <= 90 || code >= 97 && code <= 122) {
+        var base = code <= 90 ? 65 : 97;
+        var shift = k.charCodeAt(ki % k.length) - 65;
+        if (decode) shift = (26 - shift) % 26;
+        out += String.fromCharCode(((code - base + shift) % 26) + base);
+        ki++;
+      } else out += c;
+    }
+    return out;
+  }
+  var MORSE = {
+    'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.', 'F': '..-.', 'G': '--.', 'H': '....', 'I': '..', 'J': '.---',
+    'K': '-.-', 'L': '.-..', 'M': '--', 'N': '-.', 'O': '---', 'P': '.--.', 'Q': '--.-', 'R': '.-.', 'S': '...', 'T': '-',
+    'U': '..-', 'V': '...-', 'W': '.--', 'X': '-..-', 'Y': '-.--', 'Z': '--..',
+    '0': '-----', '1': '.----', '2': '..---', '3': '...--', '4': '....-', '5': '.....', '6': '-....', '7': '--...', '8': '---..', '9': '----.',
+    '.': '.-.-.-', ',': '--..--', '?': '..--..', "'": '.----.', '!': '-.-.--', '/': '-..-.', '(': '-.--.', ')': '-.--.-',
+    '&': '.-...', ':': '---...', ';': '-.-.-.', '=': '-...-', '+': '.-.-.', '-': '-....-', '_': '..--.-', '"': '.-..-.', '$': '...-..-', '@': '.--.-.'
+  };
+  var MORSE_REV = (function () {
+    var r = {};
+    for (var k in MORSE) r[MORSE[k]] = k;
+    return r;
+  })();
+  function morseEncode(text) {
+    var s = String(text).toUpperCase().trim();
+    if (!s) return '';
+    var words = s.split(/\s+/);
+    return words.map(function (w) {
+      var codes = [];
+      for (var i = 0; i < w.length; i++) {
+        var code = MORSE[w.charAt(i)];
+        if (code === undefined) throw new Error('CHAR_UNSUPPORTED:' + w.charAt(i));
+        codes.push(code);
+      }
+      return codes.join(' ');
+    }).join(' / ');
+  }
+  function morseDecode(text) {
+    var s = String(text).replace(/[\u00b7\u2219\u2022]/g, '.').replace(/[\u2212\u2013\u2014\u2015]/g, '-').trim();
+    if (!s) return '';
+    return s.split(/\s*\/\s*/).map(function (word) {
+      return word.trim().split(/\s+/).map(function (code) {
+        if (code === '') return '';
+        var ch = MORSE_REV[code];
+        if (ch === undefined) throw new Error('BAD_INPUT:' + code);
+        return ch;
+      }).join('');
+    }).join(' ');
+  }
+
+  // ───────────────────────── 통합 API ─────────────────────────
+  var MODERN = ['AES-GCM', 'AES-CBC', 'AES-CTR', 'CHACHA20-POLY1305'];
+  var LEGACY = ['3DES-CBC', '3DES-ECB', 'DES-CBC', 'DES-ECB', 'RC4'];
+
+  async function encryptText(alg, text, opts) {
+    if (alg === 'AES-GCM' || alg === 'AES-CBC' || alg === 'AES-CTR') return aesEncrypt(alg, text, opts);
+    if (alg === 'CHACHA20-POLY1305') return chachaEncrypt(text, opts);
+    if (LEGACY.indexOf(alg) !== -1) return legacyEncrypt(alg, text, opts);
+    throw new Error('BAD_ALG');
+  }
+  async function decryptText(alg, envelope, opts) {
+    if (alg === 'AES-GCM' || alg === 'AES-CBC' || alg === 'AES-CTR') return aesDecrypt(alg, envelope, opts);
+    if (alg === 'CHACHA20-POLY1305') return chachaDecrypt(envelope, opts);
+    if (LEGACY.indexOf(alg) !== -1) return legacyDecrypt(alg, envelope, opts);
+    throw new Error('BAD_ALG');
+  }
+
+  global.CryptoEngine = {
+    // utils
+    utf8: utf8, fromUtf8: fromUtf8, bytesToB64: bytesToB64, b64ToBytes: b64ToBytes,
+    bytesToB64url: bytesToB64url, b64urlToBytes: b64urlToBytes, bytesToHex: bytesToHex, hexToBytes: hexToBytes,
+    randomBytes: randomBytes, concatBytes: concatBytes,
+    // low level primitives
+    pbkdf2: pbkdf2,
+    aesGcmEncryptRaw: aesGcmEncryptRaw, aesGcmDecryptRaw: aesGcmDecryptRaw,
+    aesCbcEncryptRaw: aesCbcEncryptRaw, aesCbcDecryptRaw: aesCbcDecryptRaw,
+    aesCtrEncryptRaw: aesCtrEncryptRaw, aesCtrDecryptRaw: aesCtrDecryptRaw,
+    chachaBlockWords: chachaBlockWords, chacha20poly1305Encrypt: chacha20poly1305Encrypt, chacha20poly1305Decrypt: chacha20poly1305Decrypt,
+    desEncryptBlock: desEncryptBlock, desDecryptBlock: desDecryptBlock,
+    tdesEncryptBlock: tdesEncryptBlock, tdesDecryptBlock: tdesDecryptBlock,
+    rc4: rc4, md5: md5, sha3_256: sha3_256,
+    aesEncryptBlockJs: aesEncryptBlockJs, aesDecryptBlockJs: aesDecryptBlockJs,
+    digestHex: digestHex, hmacHex: hmacHex,
+    rsaGenerate: rsaGenerate, rsaEncrypt: rsaEncrypt, rsaDecrypt: rsaDecrypt,
+    // high level
+    makeEnvelope: makeEnvelope, parseEnvelope: parseEnvelope,
+    encryptText: encryptText, decryptText: decryptText,
+    aesEncrypt: aesEncrypt, aesDecrypt: aesDecrypt, chachaEncrypt: chachaEncrypt, chachaDecrypt: chachaDecrypt,
+    legacyEncrypt: legacyEncrypt, legacyDecrypt: legacyDecrypt,
+    // codecs & classical
+    codecEncode: codecEncode, codecDecode: codecDecode,
+    punycodeEncode: punycodeEncode, punycodeDecode: punycodeDecode,
+    jwtDecode: jwtDecode,
+    rot13: rot13, caesar: caesar, atbash: atbash, vigenere: vigenere, morseEncode: morseEncode, morseDecode: morseDecode,
+    MODERN: MODERN, LEGACY: LEGACY
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>window.__CT = {"locale": "en-US", "exampleHint": {"enc": "Fills the AES-GCM 256 example and encrypts it right away. Copy the result and use “Use result as decrypt input” to confirm the round trip.", "code": "Fills a Base64 example sentence and encodes it immediately.", "classic": "Fills the Vigenère example “ATTACKATDAWN” with key LEMON and converts it.", "hash": "Hashes the SHA-256 example sentence immediately.", "file": "In the File tab, choose a file and enter a password to try it. Files never leave your browser."}, "examples": {"encText": "FreeToolBay encryption example 2026 — this sentence is never sent to a server. 🔐", "encDone": "Example filled and encrypted with AES-GCM 256. Copy the result from the box.", "codeText": "FreeToolBay Base64 example 2026", "codeDone": "Encoded the Base64 example.", "classicDone": "Converted the Vigenère example — the result should be LXFOPVEFRNHR.", "hashText": "FreeToolBay hash example 2026", "hashDone": "Computed the SHA-256 hash.", "fileHint": "In the File tab, choose a file and enter a password to try it. Files never leave your browser."}, "working": "Working…", "done": "Done — copy the result to use it.", "copied": "Copied ✓", "copyFail": "Copy failed. Select the result box and copy it manually.", "nothingToCopy": "There is nothing to copy yet. Run it first.", "errors": {"KEY_REQUIRED": "Enter a password or key.", "BAD_ENVELOPE": "That is not a valid ciphertext. Paste a result that starts with STB1.", "ALG_MISMATCH": "This ciphertext was made with a different algorithm. Pick the matching algorithm shown in parentheses.", "BAD_KEY_LEN": "The key length is not valid.", "BAD_KEY": "Could not read that key. Enter Hex, or Base64 prefixed with b64:.", "DECRYPT_FAIL": "Decryption failed. The password or key is wrong, or the ciphertext is damaged.", "BAD_HEX": "That is not valid hex.", "BAD_BASE64": "That is not valid Base64.", "BAD_INPUT": "Could not read the input. Please check the value.", "BAD_IV": "The IV (initialization vector) length is not valid.", "BAD_ITER": "Iterations must be between 1 and 5,000,000.", "BAD_JWT": "Not a JWT. Check that it has the form header.payload.signature.", "BAD_ALG": "Unsupported algorithm.", "BAD_RSA_BITS": "Only 2048 or 4096-bit RSA keys are supported.", "RSA_KEY": "Could not read the RSA PEM key. Make sure you pasted the -----BEGIN …----- lines too.", "RSA_TOO_LONG": "The plaintext is longer than RSA can encrypt in one go (190 bytes at 2048-bit, 446 bytes at 4096-bit).", "CHAR_UNSUPPORTED": "There is a character that Morse code cannot represent.", "FILE_HEADER": "This file was not produced by this tool (missing .stb1 header)."}, "enc": {"inputPlain": "Plaintext (UTF-8 text)", "inputCipher": "Ciphertext (paste the result starting with STB1)", "inputPlainPh": "Type or paste plaintext here", "inputCipherPh": "Paste the encrypted result (STB1.…) here", "rsaInputPlain": "Plaintext (max 190 bytes @2048 · 446 bytes @4096)", "rsaInputCipher": "Ciphertext (Base64)", "runEncrypt": "Encrypt", "runDecrypt": "Decrypt", "runKdf": "Derive key", "runRsaEnc": "Encrypt with RSA", "runRsaDec": "Decrypt with RSA", "keyLegacyLabel": "Password / key", "keyLegacyPh": "DES 8 bytes · 3DES 16/24 bytes (UTF-8)", "keyLegacyHint": "Text becomes UTF-8 bytes. DES 8 bytes, 3DES 16/24 bytes, RC4 any length. Shorter keys are zero-padded.", "keyPasswordLabel": "Password", "keyPasswordPh": "Password used to encrypt and decrypt", "keyPasswordHint": "You need the same password to decrypt. A long passphrase of 12+ characters is best.", "keyPasswordHintCha": "You need the same password to decrypt. ChaCha20-Poly1305 always uses a 256-bit key.", "keyDirectLabel": "Direct key (Hex 32/48/64 chars or b64:…)", "keyDirectLabelCha": "Direct key (Hex 64 chars = 32 bytes or b64:…)", "keyDirectPh": "e.g. 00112233445566778899aabbccddeeff", "keyDirectHint": "AES-128 32 hex chars, AES-192 48, AES-256 64. Prefix a Base64 key with b64:.", "moveToDecrypt": "↔ Use result as decrypt input", "moveToEncrypt": "↔ Use result as encrypt input", "movedToDecrypt": "Moved the result into the decrypt input. Press Decrypt with the same password.", "movedToEncrypt": "Moved the result into the encrypt input. Press Encrypt with the same password.", "outLabelKdf": "Derived key (hex / Base64)", "outCipher": "Result (ciphertext)", "outPlain": "Result (plaintext)", "outCipherB64": "Result (ciphertext Base64)", "rsaGenBusy": "Generating an RSA key pair… (2048-bit usually under a second, 4096-bit takes a few seconds)", "rsaGenDone": "RSA key pair generated. Keep the private key safe and clear it when you are done."}, "code": {"runEncode": "Encode", "runDecode": "Decode", "runJwt": "Open JWT", "inputText": "Input text", "inputJwt": "JWT token (header.payload.signature)"}, "classic": {"runEnc": "Convert", "runDec": "Reverse", "runSym": "Convert (self-inverse)"}, "hash": {"runHash": "Hash", "runHmac": "HMAC", "match": "✓ Match", "noMatch": "✗ No match"}, "jwt": {"notVerified": "signature not verified", "exp": "Expires (exp)", "expired": "expired", "valid": "valid", "noExp": "no exp claim"}, "file": {"runEncrypt": "Create encrypted file", "runDecrypt": "Create decrypted file", "noFile": "Choose a file first.", "noPw": "Enter a password.", "tooBig": "This file is too large (over 300MB) for browser memory.", "working": "Processing file…", "done": "Done — press the download link:", "download": "Download", "downloadName": "Download"}};</script>
+<script id="crypto-ui">
+/* 생활도구함 / FreeToolBay — 올인원 암호화 툴 UI 컨트롤러 (공용) */
+(function () {
+  'use strict';
+  var T = window.__CT;
+  var E = window.CryptoEngine;
+  var byId = function (id) { return document.getElementById(id); };
+  var qsa = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  // ───────── 탭 ─────────
+  var tabBtns = qsa('[role="tab"]');
+  var tabPanels = qsa('[role="tabpanel"]');
+  var activeTab = 'enc';
+  function activateTab(name) {
+    activeTab = name;
+    tabBtns.forEach(function (b) {
+      var on = b.getAttribute('data-tab') === name;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    tabPanels.forEach(function (p) { p.hidden = p.getAttribute('data-tab') !== name; });
+    var em = byId('exampleMsg');
+    em.textContent = T.exampleHint[name] || T.exampleHint.enc;
+    em.className = 'hint';
+  }
+  tabBtns.forEach(function (b, idx) {
+    b.addEventListener('click', function () { activateTab(b.getAttribute('data-tab')); });
+    b.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+      var n = (idx + (ev.key === 'ArrowRight' ? 1 : tabBtns.length - 1)) % tabBtns.length;
+      tabBtns[n].focus();
+      activateTab(tabBtns[n].getAttribute('data-tab'));
+    });
+  });
+
+  // ───────── 공용 헬퍼 ─────────
+  function errText(e) {
+    var m = String((e && e.message) || e);
+    var i = m.indexOf(':');
+    var code = i >= 0 ? m.slice(0, i) : m;
+    var extra = i >= 0 ? m.slice(i + 1) : '';
+    if (T.errors[code]) return T.errors[code] + (extra ? ' (' + extra + ')' : '');
+    return m;
+  }
+  function setMsg(el, text, kind) {
+    if (!el) return;
+    el.textContent = text;
+    el.className = 'ct-msg' + (kind ? ' ' + kind : '');
+  }
+  function copyText(text, msgEl) {
+    if (!text) { setMsg(msgEl, T.nothingToCopy, 'bad'); return; }
+    function done(ok) { setMsg(msgEl, ok ? T.copied : T.copyFail, ok ? 'ok' : 'bad'); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta); done(!!ok);
+      } catch (err) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  }
+  function syncSeg(sel, attr, val) {
+    qsa(sel + ' [' + attr + ']').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute(attr) === val ? 'true' : 'false'); });
+  }
+  function fmtDate(d) {
+    try { return d.toLocaleString(T.locale, { dateStyle: 'medium', timeStyle: 'medium' }); }
+    catch (e) { return d.toISOString(); }
+  }
+
+  // ───────── 🔐 암호화 / 복호화 ─────────
+  var encMode = 'encrypt', encKeyMode = 'password';
+  var encAlg = byId('encAlg');
+  qsa('#encMode [data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      encMode = b.getAttribute('data-mode');
+      syncSeg('#encMode', 'data-mode', encMode);
+      refreshEnc();
+    });
+  });
+  qsa('#encKeyMode [data-keymode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      encKeyMode = b.getAttribute('data-keymode');
+      syncSeg('#encKeyMode', 'data-keymode', encKeyMode);
+      refreshEnc();
+    });
+  });
+  encAlg.addEventListener('change', function () { byId('encOutput').value = ''; setMsg(byId('encMsg'), '', ''); refreshEnc(); });
+  byId('keyBits').addEventListener('change', function () { /* 선택만으로 UI 변화 없음 */ });
+
+  function refreshEnc() {
+    var alg = encAlg.value;
+    var isRsa = alg === 'RSA-OAEP';
+    var isKdf = alg === 'PBKDF2';
+    var isLegacy = E.LEGACY.indexOf(alg) !== -1;
+    var isAes = /^AES/.test(alg);
+    var isCha = alg === 'CHACHA20-POLY1305';
+    var isDecrypt = encMode === 'decrypt';
+
+    byId('legacyBadge').hidden = !isLegacy;
+    byId('legacyNote').hidden = !isLegacy;
+    byId('encModeField').hidden = isKdf;
+    byId('encStdBlock').hidden = isRsa || isKdf;
+    byId('rsaBlock').hidden = !isRsa;
+    byId('kdfBlock').hidden = !isKdf;
+    byId('encTextBlock').hidden = isKdf || isRsa;
+
+    byId('keyBitsField').hidden = !isAes || isDecrypt;
+    byId('keyModeField').hidden = !(isAes || isCha) || isKdf;
+    byId('kdfOpts').hidden = isLegacy || encKeyMode === 'direct';
+    byId('legacyKeyOpts').hidden = !isLegacy;
+
+    // 키 입력칸 라벨/안내
+    var pwLabel = byId('encPasswordLabel'), pwInput = byId('encPassword'), pwHint = byId('encPasswordHint');
+    if (isLegacy) {
+      pwLabel.textContent = T.enc.keyLegacyLabel;
+      pwInput.placeholder = T.enc.keyLegacyPh;
+      pwHint.textContent = T.enc.keyLegacyHint;
+    } else if (encKeyMode === 'direct') {
+      pwLabel.textContent = isCha ? T.enc.keyDirectLabelCha : T.enc.keyDirectLabel;
+      pwInput.placeholder = T.enc.keyDirectPh;
+      pwHint.textContent = T.enc.keyDirectHint;
+    } else {
+      pwLabel.textContent = T.enc.keyPasswordLabel;
+      pwInput.placeholder = T.enc.keyPasswordPh;
+      pwHint.textContent = isCha ? T.enc.keyPasswordHintCha : T.enc.keyPasswordHint;
+    }
+
+    // 입력/결과 라벨
+    byId('encInputLabel').textContent = isDecrypt ? T.enc.inputCipher : T.enc.inputPlain;
+    byId('encInput').placeholder = isDecrypt ? T.enc.inputCipherPh : T.enc.inputPlainPh;
+    byId('rsaInputLabel').textContent = isDecrypt ? T.enc.rsaInputCipher : T.enc.rsaInputPlain;
+    byId('rsaInput').placeholder = isDecrypt ? T.enc.inputCipherPh : T.enc.inputPlainPh;
+
+    var runBtn = byId('encRun');
+    if (isKdf) runBtn.textContent = T.enc.runKdf;
+    else if (isRsa) runBtn.textContent = isDecrypt ? T.enc.runRsaDec : T.enc.runRsaEnc;
+    else runBtn.textContent = isDecrypt ? T.enc.runDecrypt : T.enc.runEncrypt;
+
+    var moveBtn = byId('encMoveBtn');
+    moveBtn.hidden = isKdf || isRsa;
+    moveBtn.textContent = isDecrypt ? T.enc.moveToEncrypt : T.enc.moveToDecrypt;
+
+    byId('encOutLabel').textContent = isKdf ? T.enc.outLabelKdf : (isRsa ? (isDecrypt ? T.enc.outPlain : T.enc.outCipherB64) : (isDecrypt ? T.enc.outPlain : T.enc.outCipher));
+  }
+
+  function encOpts() {
+    var alg = encAlg.value;
+    var isLegacy = E.LEGACY.indexOf(alg) !== -1;
+    var opts = {};
+    if (isLegacy) {
+      var val = byId('encPassword').value;
+      if (byId('encHexKey').checked) opts.hexKey = val; else opts.password = val;
+      return opts;
+    }
+    if (encKeyMode === 'direct') {
+      opts.directKey = byId('encPassword').value;
+    } else {
+      opts.password = byId('encPassword').value;
+      var it = parseInt(byId('encIter').value, 10);
+      if (it) opts.iterations = it;
+      var salt = byId('encSalt').value.trim();
+      if (salt) opts.salt = salt;
+    }
+    opts.keyBits = parseInt(byId('keyBits').value, 10) || 256;
+    return opts;
+  }
+
+  async function runEnc() {
+    var alg = encAlg.value;
+    var msg = byId('encMsg');
+    var btn = byId('encRun');
+    btn.disabled = true;
+    try {
+      setMsg(msg, T.working, '');
+      var out, input;
+      if (alg === 'PBKDF2') {
+        var pw = byId('kdfPw').value;
+        if (!pw) throw new Error('KEY_REQUIRED');
+        var saltStr = byId('kdfSalt').value;
+        var saltBytes = saltStr ? E.utf8(saltStr) : E.randomBytes(16);
+        var iter = parseInt(byId('kdfIter').value, 10) || 100000;
+        var bits = parseInt(byId('kdfBits').value, 10) || 256;
+        var key = await E.pbkdf2(E.utf8(pw), saltBytes, iter, bits);
+        out = 'HEX: ' + E.bytesToHex(key) + '\nBASE64: ' + E.bytesToB64(key) +
+          '\nSALT(hex): ' + E.bytesToHex(saltBytes) + '\nITERATIONS: ' + iter + '\nHASH: PBKDF2-HMAC-SHA256';
+        byId('encOutput').value = out;
+        setMsg(msg, T.done, 'ok');
+      } else if (alg === 'RSA-OAEP') {
+        input = byId('rsaInput').value;
+        if (encMode === 'encrypt') {
+          out = await E.rsaEncrypt(byId('rsaPub').value, input);
+        } else {
+          out = await E.rsaDecrypt(byId('rsaPriv').value, input);
+        }
+        byId('encOutput').value = out;
+        setMsg(msg, T.done, 'ok');
+      } else {
+        input = byId('encInput').value;
+        if (encMode === 'encrypt') {
+          out = await E.encryptText(alg, input, encOpts());
+        } else {
+          out = await E.decryptText(alg, input, encOpts());
+        }
+        byId('encOutput').value = out;
+        setMsg(msg, T.done, 'ok');
+      }
+    } catch (e) {
+      setMsg(msg, errText(e), 'bad');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+  byId('encRun').addEventListener('click', runEnc);
+  byId('encCopy').addEventListener('click', function () { copyText(byId('encOutput').value, byId('encMsg')); });
+  byId('encMoveBtn').addEventListener('click', function () {
+    var out = byId('encOutput').value;
+    if (!out) { setMsg(byId('encMsg'), T.nothingToCopy, 'bad'); return; }
+    encMode = encMode === 'encrypt' ? 'decrypt' : 'encrypt';
+    syncSeg('#encMode', 'data-mode', encMode);
+    byId('encInput').value = out;
+    byId('encOutput').value = '';
+    refreshEnc();
+    setMsg(byId('encMsg'), encMode === 'decrypt' ? T.enc.movedToDecrypt : T.enc.movedToEncrypt, 'ok');
+    byId('encInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  byId('rsaGenBtn').addEventListener('click', async function () {
+    var b = byId('rsaGenBtn'), m = byId('rsaGenMsg');
+    b.disabled = true;
+    try {
+      setMsg(m, T.enc.rsaGenBusy, '');
+      var kp = await E.rsaGenerate(byId('rsaBits').value);
+      byId('rsaPub').value = kp.publicKeyPem;
+      byId('rsaPriv').value = kp.privateKeyPem;
+      setMsg(m, T.enc.rsaGenDone, 'ok');
+    } catch (e) { setMsg(m, errText(e), 'bad'); }
+    finally { b.disabled = false; }
+  });
+
+  // ───────── 🔤 인코딩 / 디코딩 ─────────
+  var codeMode = 'encode';
+  var codeAlg = byId('codeAlg');
+  qsa('#codeMode [data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { codeMode = b.getAttribute('data-mode'); syncSeg('#codeMode', 'data-mode', codeMode); });
+  });
+  function refreshCode() {
+    var jwt = codeAlg.value === 'jwt';
+    byId('codeModeField').hidden = jwt;
+    byId('codeJwtNote').hidden = !jwt;
+    byId('codeRun').textContent = jwt ? T.code.runJwt : (codeMode === 'encode' ? T.code.runEncode : T.code.runDecode);
+    byId('codeInputLabel').textContent = jwt ? T.code.inputJwt : T.code.inputText;
+  }
+  codeAlg.addEventListener('change', function () { byId('codeOutput').value = ''; setMsg(byId('codeMsg'), '', ''); refreshCode(); });
+  function runCode() {
+    var alg = codeAlg.value;
+    var msg = byId('codeMsg');
+    try {
+      if (alg === 'jwt') {
+        var j = E.jwtDecode(byId('codeInput').value);
+        var lines = [];
+        lines.push('HEADER'); lines.push(JSON.stringify(j.header, null, 2)); lines.push('');
+        lines.push('PAYLOAD'); lines.push(JSON.stringify(j.payload, null, 2)); lines.push('');
+        lines.push('SIGNATURE (' + T.jwt.notVerified + ')'); lines.push(j.signature || '(none)');
+        byId('codeOutput').value = lines.join('\n');
+        var meta = [];
+        if (j.header && j.header.alg) meta.push('alg: ' + j.header.alg);
+        var expired = false;
+        if (j.claims.exp) {
+          expired = j.claims.exp.getTime() < Date.now();
+          meta.push(T.jwt.exp + ': ' + fmtDate(j.claims.exp) + ' — ' + (expired ? T.jwt.expired : T.jwt.valid));
+        } else meta.push(T.jwt.noExp);
+        meta.push(T.jwt.notVerified);
+        setMsg(msg, meta.join(' · '), expired ? 'bad' : 'ok');
+      } else {
+        var out = codeMode === 'encode' ? E.codecEncode(alg, byId('codeInput').value) : E.codecDecode(alg, byId('codeInput').value);
+        byId('codeOutput').value = out;
+        setMsg(msg, T.done, 'ok');
+      }
+    } catch (e) { setMsg(msg, errText(e), 'bad'); }
+  }
+  byId('codeRun').addEventListener('click', runCode);
+  byId('codeCopy').addEventListener('click', function () { copyText(byId('codeOutput').value, byId('codeMsg')); });
+
+  // ───────── 🏛️ 고전 암호 ─────────
+  var clMode = 'encode';
+  var clAlg = byId('clAlg');
+  qsa('#clMode [data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { clMode = b.getAttribute('data-mode'); syncSeg('#clMode', 'data-mode', clMode); });
+  });
+  function refreshClassic() {
+    var a = clAlg.value;
+    var sym = a === 'rot13' || a === 'atbash';
+    byId('clModeField').hidden = sym;
+    byId('clShiftField').hidden = a !== 'caesar';
+    byId('clKeyField').hidden = a !== 'vigenere';
+    byId('clRun').textContent = sym ? T.classic.runSym : (clMode === 'encode' ? T.classic.runEnc : T.classic.runDec);
+  }
+  clAlg.addEventListener('change', function () { byId('clOutput').value = ''; setMsg(byId('clMsg'), '', ''); refreshClassic(); });
+  function runClassic() {
+    var a = clAlg.value, input = byId('clInput').value, out;
+    try {
+      if (a === 'rot13') out = E.rot13(input);
+      else if (a === 'atbash') out = E.atbash(input);
+      else if (a === 'caesar') out = E.caesar(input, byId('clShift').value, clMode === 'decode');
+      else if (a === 'vigenere') out = E.vigenere(input, byId('clKey').value, clMode === 'decode');
+      else if (a === 'morse') out = clMode === 'encode' ? E.morseEncode(input) : E.morseDecode(input);
+      else throw new Error('BAD_ALG');
+      byId('clOutput').value = out;
+      setMsg(byId('clMsg'), T.done, 'ok');
+    } catch (e) { setMsg(byId('clMsg'), errText(e), 'bad'); }
+  }
+  byId('clRun').addEventListener('click', runClassic);
+  byId('clCopy').addEventListener('click', function () { copyText(byId('clOutput').value, byId('clMsg')); });
+
+  // ───────── #️⃣ 해시 / 검증 ─────────
+  var hashAlg = byId('hashAlg');
+  function refreshHash() {
+    var a = hashAlg.value;
+    var weak = a === 'SHA-1' || a === 'MD5';
+    var hmac = a === 'HMAC-SHA256' || a === 'HMAC-SHA512';
+    byId('hashWeakBadge').hidden = !weak;
+    byId('hashKeyField').hidden = !hmac;
+    byId('hashRun').textContent = hmac ? T.hash.runHmac : T.hash.runHash;
+  }
+  hashAlg.addEventListener('change', function () { byId('hashOutput').value = ''; byId('hashCompareMsg').textContent = ''; setMsg(byId('hashMsg'), '', ''); refreshHash(); });
+  async function runHash() {
+    var a = hashAlg.value;
+    var msg = byId('hashMsg');
+    try {
+      setMsg(msg, T.working, '');
+      var out;
+      if (a === 'HMAC-SHA256') out = await E.hmacHex('SHA-256', byId('hashKey').value, byId('hashInput').value);
+      else if (a === 'HMAC-SHA512') out = await E.hmacHex('SHA-512', byId('hashKey').value, byId('hashInput').value);
+      else out = await E.digestHex(a, byId('hashInput').value);
+      byId('hashOutput').value = out;
+      setMsg(msg, T.done, 'ok');
+      var cmp = byId('hashCompare').value.trim().toLowerCase().replace(/\s+/g, '');
+      var cm = byId('hashCompareMsg');
+      if (cmp) {
+        var same = cmp === out.toLowerCase();
+        cm.textContent = same ? T.hash.match : T.hash.noMatch;
+        cm.className = 'ct-msg ' + (same ? 'ok' : 'bad');
+      } else { cm.textContent = ''; cm.className = 'ct-msg'; }
+    } catch (e) { setMsg(msg, errText(e), 'bad'); }
+  }
+  byId('hashRun').addEventListener('click', runHash);
+  byId('hashCopy').addEventListener('click', function () { copyText(byId('hashOutput').value, byId('hashMsg')); });
+
+  // ───────── 📁 파일 암호화 / 복호화 ─────────
+  var fileMode = 'encrypt';
+  var fileUrl = null;
+  qsa('#fileMode [data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      fileMode = b.getAttribute('data-mode');
+      syncSeg('#fileMode', 'data-mode', fileMode);
+      byId('fileRun').textContent = fileMode === 'encrypt' ? T.file.runEncrypt : T.file.runDecrypt;
+      byId('fileDownload').hidden = true;
+      setMsg(byId('fileMsg'), '', '');
+    });
+  });
+  byId('fileRun').addEventListener('click', async function () {
+    var msg = byId('fileMsg');
+    var f = byId('fileInput').files && byId('fileInput').files[0];
+    var pw = byId('filePw').value;
+    var btn = this;
+    if (!f) { setMsg(msg, T.file.noFile, 'bad'); return; }
+    if (!pw) { setMsg(msg, T.file.noPw, 'bad'); return; }
+    if (f.size > 300 * 1024 * 1024) { setMsg(msg, T.file.tooBig, 'bad'); return; }
+    btn.disabled = true;
+    try {
+      setMsg(msg, T.file.working + ' ' + f.name + ' (' + f.size.toLocaleString() + ' B)', '');
+      var buf = new Uint8Array(await f.arrayBuffer());
+      var outBytes, outName;
+      if (fileMode === 'encrypt') {
+        var salt = E.randomBytes(16), iv = E.randomBytes(12), iter = 150000;
+        var key = await E.pbkdf2(E.utf8(pw), salt, iter, 256);
+        var ct = await E.aesGcmEncryptRaw(key, iv, buf);
+        var header = E.utf8('STB1F.AES-GCM.' + iter + '.' + E.bytesToB64url(salt) + '.' + E.bytesToB64url(iv) + '\n');
+        outBytes = E.concatBytes(header, ct);
+        outName = f.name + '.stb1';
+      } else {
+        var nl = -1;
+        for (var i = 0; i < Math.min(buf.length, 200); i++) if (buf[i] === 10) { nl = i; break; }
+        if (nl < 0) throw new Error('FILE_HEADER');
+        var hp = E.fromUtf8(buf.subarray(0, nl)).split('.');
+        if (hp.length !== 5 || hp[0] !== 'STB1F' || hp[1] !== 'AES-GCM') throw new Error('FILE_HEADER');
+        var iter2 = parseInt(hp[2], 10), salt2 = E.b64urlToBytes(hp[3]), iv2 = E.b64urlToBytes(hp[4]);
+        var key2 = await E.pbkdf2(E.utf8(pw), salt2, iter2, 256);
+        try { outBytes = await E.aesGcmDecryptRaw(key2, iv2, buf.subarray(nl + 1)); }
+        catch (e) { throw new Error('DECRYPT_FAIL'); }
+        outName = /\.stb1$/i.test(f.name) ? f.name.replace(/\.stb1$/i, '') : ('decrypted-' + f.name);
+      }
+      var blob = new Blob([outBytes], { type: 'application/octet-stream' });
+      if (fileUrl) URL.revokeObjectURL(fileUrl);
+      fileUrl = URL.createObjectURL(blob);
+      var a = byId('fileDownload');
+      a.href = fileUrl; a.download = outName; a.hidden = false;
+      a.textContent = T.file.download + ': ' + outName + ' (' + outBytes.length.toLocaleString() + ' B)';
+      setMsg(msg, T.file.done + ' ' + outName + ' · ' + outBytes.length.toLocaleString() + ' B', 'ok');
+    } catch (e) { setMsg(msg, errText(e), 'bad'); }
+    finally { btn.disabled = false; }
+  });
+
+  // ───────── 예시 값으로 해보기 ─────────
+  byId('exampleBtn').addEventListener('click', function () {
+    var em = byId('exampleMsg');
+    if (activeTab === 'enc') {
+      encAlg.value = 'AES-GCM'; encMode = 'encrypt'; encKeyMode = 'password';
+      byId('keyBits').value = '256';
+      syncSeg('#encMode', 'data-mode', 'encrypt'); syncSeg('#encKeyMode', 'data-keymode', 'password');
+      byId('encPassword').value = 'correct-horse-2026';
+      byId('encInput').value = T.examples.encText;
+      refreshEnc();
+      runEnc();
+      em.textContent = T.examples.encDone; em.className = 'ct-msg ok';
+    } else if (activeTab === 'code') {
+      codeAlg.value = 'base64'; codeMode = 'encode'; syncSeg('#codeMode', 'data-mode', 'encode');
+      byId('codeInput').value = T.examples.codeText;
+      refreshCode(); runCode();
+      em.textContent = T.examples.codeDone; em.className = 'ct-msg ok';
+    } else if (activeTab === 'classic') {
+      clAlg.value = 'vigenere'; clMode = 'encode'; syncSeg('#clMode', 'data-mode', 'encode');
+      byId('clKey').value = 'LEMON';
+      byId('clInput').value = 'ATTACKATDAWN';
+      refreshClassic(); runClassic();
+      em.textContent = T.examples.classicDone; em.className = 'ct-msg ok';
+    } else if (activeTab === 'hash') {
+      hashAlg.value = 'SHA-256';
+      byId('hashInput').value = T.examples.hashText;
+      byId('hashCompare').value = '';
+      refreshHash(); runHash();
+      em.textContent = T.examples.hashDone; em.className = 'ct-msg ok';
+    } else if (activeTab === 'file') {
+      em.textContent = T.examples.fileHint; em.className = 'hint';
+    }
+  });
+
+  // 초기화
+  refreshEnc();
+  refreshCode();
+  refreshClassic();
+  refreshHash();
+  activateTab('enc');
+  window.__cryptoUIReady = true;
+})();
+
+</script>
+</body>
+</html>

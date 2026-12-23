@@ -115,6 +115,7 @@ button { cursor: pointer; }
 .tag-live { background: var(--ok-soft); color: var(--ok); }
 .tag-soon { background: #eef0f3; color: var(--muted); }
 .tag-top { background: var(--brand-soft); color: var(--brand-dark); }
+.tag-new { background: #efe6fb; color: #5a21b0; }
 .card h3 { font-size: 17px; line-height: 1.38; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
 .card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
 .card-foot { margin-top: auto; padding-top: 4px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
