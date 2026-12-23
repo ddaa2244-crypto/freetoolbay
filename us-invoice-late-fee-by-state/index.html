@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRHTVW77CN');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>US Invoice Late Fee Calculator by State (2026) — Statutory Interest &amp; Late Fee Reference</title>
+<meta name="description" content="Find your state&#x27;s legal late-payment interest rate and calculate the late fee on an overdue invoice: statutory vs contract rate, simple or monthly compounding, and a 50-state plus DC reference table with statutes.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/us-invoice-late-fee-by-state/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="US Invoice Late Fee Calculator by State (2026) — Statutory Interest &amp; Late Fee Reference">
+<meta property="og:description" content="Find your state&#x27;s legal late-payment interest rate and calculate the late fee on an overdue invoice: statutory vs contract rate, simple or monthly compounding, and a 50-state plus DC reference table with statutes.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/us-invoice-late-fee-by-state/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23184b84'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"US Invoice Late Fee Calculator by State","url":"https://ddaa2244-crypto.github.io/freetoolbay/us-invoice-late-fee-by-state/","description":"Find your state's legal late-payment interest rate and calculate the late fee on an overdue invoice: statutory vs contract rate, simple or monthly compounding, and a 50-state plus DC reference table with statutes.","inLanguage":"en","applicationCategory":"FinanceApplication","operatingSystem":"Web browser (desktop, tablet, mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Statutory legal interest rate for all 50 states and DC with statute citations","Contract rate override with simple or monthly compounding","Grace period and optional flat late fee","Late fee, total due, daily interest and 30–180 day horizon table","Filterable state reference table and copy summary"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What interest rate can I charge on an overdue invoice?","acceptedAnswer":{"@type":"Answer","text":"If your contract or invoice terms state a late-payment interest rate, that rate generally controls within your state's limits. If the contract is silent, the state's statutory legal rate applies to commercial accounts when no rate was agreed — mostly between 5% and 12% a year in 2026. In California, for example, the rate is 10% (Cal. Civ. Code § 3289(b)), so a $2,500 invoice 60 days late carries about $41.10 of simple interest."}},{"@type":"Question","name":"Is there a federal late fee rate for US invoices?","acceptedAnswer":{"@type":"Answer","text":"No. There is no federal statutory late-payment interest rate for private business-to-business invoices, and no federal maximum late fee. Contract law and the applicable state's statute govern. The federal Prompt Payment Act applies only to federal agency contracts and is not covered by this calculator."}},{"@type":"Question","name":"How do I calculate late-payment interest?","acceptedAnswer":{"@type":"Answer","text":"For simple interest: invoice amount × annual rate ÷ 100 ÷ 365 × days overdue. To compound monthly, convert the days to months (days ÷ 365 × 12) and apply (1 + rate ÷ 12)^months − 1 to the principal. This calculator does both, adds an optional flat late fee, and shows the total due."}},{"@type":"Question","name":"Can I charge a flat late fee as well as interest?","acceptedAnswer":{"@type":"Answer","text":"Only if your contract or terms say so, and only if the amount is reasonable — courts in many states treat excessive flat fees as unenforceable penalties. Enter a flat fee in the optional field to see it added once to the interest."}},{"@type":"Question","name":"Does the state statutory rate apply automatically?","acceptedAnswer":{"@type":"Answer","text":"Not always. Some states require the rate to be in the contract or on the invoice, and some timing rules wait for a demand. A few states (New Mexico, Tennessee, South Dakota) list the statutory figure as a ceiling rather than an automatic right. The table notes each state's rule; confirm against the official statute or an attorney before billing."}},{"@type":"Question","name":"Which states have the highest and lowest legal rates?","acceptedAnswer":{"@type":"Answer","text":"Highest: Georgia allows 1.5% per month (18% a year) on commercial accounts 30+ days past due even with no agreement; New Mexico and Tennessee cap around 15% (ceiling); Idaho, Massachusetts, Nebraska, Rhode Island, Vermont and Washington are 12%. Lowest: Illinois, Iowa, Michigan and Wisconsin are 5%. The District of Columbia is 6%."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FreeToolBay","item":"https://ddaa2244-crypto.github.io/freetoolbay/"},{"@type":"ListItem","position":2,"name":"US Invoice Late Fee Calculator by State","item":"https://ddaa2244-crypto.github.io/freetoolbay/us-invoice-late-fee-by-state/"}]}</script>
+<style>
+:root{--bg:#f2f4f7;--surface:#fff;--line:#dce1e8;--line-soft:#eaeef2;--text:#18202b;--muted:#586473;--faint:#7a8492;--brand:#184b84;--brand-dark:#123a68;--brand-soft:#eaf1f9;--ok:#0c6b4f;--ok-soft:#e7f3ee;--warn:#8a5100;--warn-soft:#fcf1e1;--bad:#a52c22;--bad-soft:#faeceb;--radius:14px;--shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","FreeSans","Noto Sans",sans-serif;font-size:16px;line-height:1.6;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9cc2ee;outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap-narrow{max-width:780px;margin:0 auto;padding:0 18px}
+.site-head{background:var(--surface);border-bottom:1px solid var(--line)}
+.site-head .in{max-width:960px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--text);white-space:nowrap;flex:0 0 auto;min-height:44px}
+.brand:hover{text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.site-nav{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;font-size:14px;font-weight:600;color:var(--muted);border-radius:8px}
+.site-nav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.tool-head{padding:24px 0 4px}
+.crumbs{font-size:13px;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.crumbs a{color:var(--muted);font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.crumbs span{color:var(--faint);padding:0 2px}
+.tool-head h1{margin-top:4px;font-size:clamp(25px,4.6vw,33px);line-height:1.27;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.tool-head .lead{margin-top:8px;color:var(--muted);font-size:15.5px;max-width:720px}
+.tool-head .basis-line{margin-top:10px;font-size:13px;color:var(--faint)}
+
+.howto{margin-top:16px;background:var(--surface);border:1px solid #bcd3ea;border-left:5px solid var(--brand);border-radius:var(--radius);padding:16px 18px 14px;box-shadow:var(--shadow)}
+.howto-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.howto-title{font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-dark)}
+.howto-flow{font-size:12.5px;font-weight:800;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.howto-lead{margin-top:8px;font-size:15px;font-weight:700;line-height:1.5;color:var(--text)}
+.howto-lead b{color:var(--brand-dark)}
+.howto ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:howto}
+.howto li{position:relative;padding-left:36px;font-size:14.5px;line-height:1.55;color:#2b3644}
+.howto li::before{content:counter(howto);counter-increment:howto;position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.howto li b{color:var(--text)}
+.howto-foot{margin-top:14px;padding-top:12px;border-top:1px dashed #cfdceb;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.howto-foot .hint{font-size:13px;color:var(--muted)}
+
+.panel{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.panel h2{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.panel + .panel{margin-top:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>label,.field>.label{font-size:13.5px;font-weight:700;color:#374151}
+.field .hint{font-size:12.5px;color:var(--faint);line-height:1.45}
+.input,.select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+.input:focus,.select:focus{border-color:var(--brand)}
+.input-wrap{position:relative}
+.input-wrap .unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint);pointer-events:none}
+.input-wrap .input{padding-right:44px}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field-row+.field-row,.field+.field,.field-row+.field,.field+.field-row{margin-top:12px}
+.field-row.tight{margin-top:0}
+
+.seg{display:inline-flex;background:#edf0f4;border-radius:10px;padding:3px;gap:2px;width:100%}
+.seg button{flex:1 1 0;min-height:44px;border:0;background:transparent;border-radius:8px;font-size:14px;font-weight:700;color:var(--muted);padding:0 8px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-dark);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;font-weight:600;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--brand);flex:0 0 auto}
+
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--brand-dark);text-decoration:none}
+.btn.secondary{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn.secondary:hover{background:var(--brand-soft)}
+.btn.small{min-height:44px;padding:0 12px;font-size:13.5px}
+.btn.add{width:100%;margin-top:10px;border-style:dashed;background:#f7fafd;color:var(--brand-dark);border-color:#b9c7d8}
+.btn.add:hover{background:var(--brand-soft)}
+.btn.rm{background:#fff;color:var(--bad);border-color:#e6c4c1;font-size:13px;padding:0 12px}
+.btn.rm:hover{background:var(--bad-soft)}
+.link-btn{background:none;border:0;padding:0;color:var(--brand);text-decoration:underline;min-height:44px;font-size:14px}
+
+.result-hero{margin-top:16px;background:#13273f;color:#fff;border-radius:var(--radius);padding:20px 18px}
+.result-hero .k{font-size:13.5px;color:rgba(255,255,255,.78);font-weight:600}
+.result-hero .fig{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;margin-top:2px}
+.result-hero .fig b{font-size:clamp(32px,8vw,42px);line-height:1.15;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.result-hero .fig .u{font-size:20px;font-weight:700;color:rgba(255,255,255,.8)}
+.result-hero .sub{margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.8)}
+.result-hero .sub b{color:#fff}
+.result-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.result-tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.result-tiles>div{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 11px;min-width:0}
+.result-tiles span{display:block;font-size:12px;color:rgba(255,255,255,.78)}
+.result-tiles b{display:block;margin-top:2px;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:#f7f9fb;border:1px solid var(--line-soft);border-radius:12px;padding:12px;min-width:0}
+.tile span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.tile b{display:block;margin-top:2px;font-size:clamp(18px,4.4vw,22px);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile.hl{background:var(--brand-soft);border-color:#c9dcf0}
+.tile.hl b{color:var(--brand-dark)}
+
+table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tbl th,table.tbl td{padding:10px 2px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+table.tbl th+th,table.tbl td+td{padding-left:10px}
+table.tbl th{font-size:12.5px;color:var(--faint);font-weight:700;white-space:nowrap}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td .sm{display:block;font-size:12px;color:var(--faint);line-height:1.4;white-space:normal}
+table.tbl tr.total td{font-weight:800;border-top:2px solid var(--line)}
+table.tbl tr.hl td{background:#f5f9fd}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tbl-scroll table.tbl{min-width:520px}
+.tbl-scroll.narrow table.tbl{min-width:0}
+.tbl-scroll.narrow table.tbl th{white-space:normal}
+.tbl-scroll.responsive table.tbl th,.tbl-scroll.responsive table.tbl td{white-space:normal}
+
+.note{margin-top:14px;background:#f7f9fb;border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--text)}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li+li{margin-top:3px}
+.note.warn{background:var(--warn-soft);border-color:#f0dcbe;color:#6b4a16}
+.note.ok{background:var(--ok-soft);border-color:#c6dfd2;color:#174b3d}
+.note a,.faq .a a,.site-foot a{color:var(--brand)}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;background:var(--brand-soft);color:var(--brand-dark);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.gray{background:#eef0f3;color:var(--muted)}
+
+.faq{margin-top:14px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.faq details+details{margin-top:8px}
+.faq summary{min-height:50px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";display:inline-flex;width:22px;height:22px;flex:0 0 auto;align-items:center;justify-content:center;border-radius:6px;background:var(--brand-soft);color:var(--brand-dark);font-size:12px;font-weight:800}
+.faq details[open] summary{border-bottom:1px solid var(--line-soft)}
+.faq .a{padding:12px 0 16px;font-size:14.5px;color:var(--muted);line-height:1.7}
+.faq .a b{color:var(--text)}
+
+.other-tools{margin-top:30px}
+.other-tools h2{font-size:17px;font-weight:800;margin-bottom:10px}
+.other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.other-grid a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;min-height:44px}
+.other-grid a:hover{border-color:#b9d1ea;background:#fbfdff}
+.other-grid b{display:block;font-size:14.5px;color:var(--text)}
+.other-grid span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+.site-foot{margin-top:36px;padding:22px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;line-height:1.7}
+.site-foot .in{max-width:960px;margin:0 auto;padding:0 18px}
+.site-foot a{color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px 14px;margin-bottom:8px;font-size:13px;font-weight:600}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px}
+
+.bar-row{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) minmax(70px,auto);align-items:center;gap:10px;margin-top:10px}
+.bar-row .nm{font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.bar-row .val{font-size:13.5px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-thick{height:16px;border-radius:999px;background:#e8ecf1;overflow:hidden}
+.bar-thick i{display:block;height:100%;border-radius:999px;background:var(--brand)}
+.bar-thick i.best{background:var(--ok)}
+.bar-thick i.worst{background:#c0473c}
+.rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);font-size:12.5px;font-weight:800;margin-right:6px;flex:0 0 auto}
+.rank-badge.first{background:var(--ok);color:#fff}
+
+.tool-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr) minmax(0,1.25fr) minmax(0,.62fr) minmax(0,.62fr) auto;gap:8px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tool-row+.tool-row{margin-top:8px}
+.tool-row .field>label{font-size:12px;font-weight:700;color:#4b5563}
+.tool-row .input,.tool-row .select{min-height:46px;padding:8px 9px;font-size:15px;border-radius:9px}
+.tool-row .rm{min-height:46px;padding:0 11px}
+.stack-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.stack-head h2{margin-bottom:0}
+.stack-head .hint{font-size:12.5px;color:var(--faint)}
+.step-arrow{color:var(--faint);font-weight:700;padding:0 2px}
+.check-inline{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:#374151;cursor:pointer}
+
+.note code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#eef1f5;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+.table-filter{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;margin-bottom:10px}
+.table-filter:focus{border-color:var(--brand)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.ok{background:var(--ok)}
+.dot.bad{background:#c0473c}
+.dot.mid{background:#b98a1e}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+@media (max-width:700px){
+  .field-row,.field-row.three{grid-template-columns:1fr 1fr}
+  .field-row.three>:first-child{grid-column:1/-1}
+  .result-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .result-tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .result-tiles b{font-size:13.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+  .tiles3{gap:8px}
+  .tile{padding:10px}
+  .site-nav a{padding:0 7px;font-size:13px}
+  .panel{padding:15px}
+  .howto{padding:14px 14px 12px}
+  .howto-lead{font-size:15px}
+  .howto li{font-size:14px}
+  .howto-foot .btn{width:100%}
+  .tool-row{grid-template-columns:1fr 1fr;gap:8px}
+  .tool-row .field.name{grid-column:1/-1}
+  .tool-row .rm{grid-column:1/-1;width:100%}
+  .bar-row{grid-template-columns:minmax(84px,120px) minmax(0,1fr) minmax(64px,auto);gap:8px}
+}
+@media (max-width:620px){
+  .site-nav a.opt{display:none}
+  .brand{font-size:17px}
+}
+@media (max-width:560px){
+  .tbl-scroll.responsive table.tbl{min-width:0}
+  .tbl-scroll.responsive thead{display:none}
+  .tbl-scroll.responsive table.tbl,.tbl-scroll.responsive tbody,.tbl-scroll.responsive tr,.tbl-scroll.responsive td{display:block;width:100%}
+  .tbl-scroll.responsive tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .tbl-scroll.responsive tr:last-child{margin-bottom:0}
+  .tbl-scroll.responsive td{border:0;padding:3px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:right;white-space:normal}
+  .tbl-scroll.responsive td:first-child{display:block;text-align:left;padding:0 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line-soft)}
+  .tbl-scroll.responsive td[data-label]::before{content:attr(data-label);font-size:12px;color:var(--muted);font-weight:700;text-align:left;flex:0 0 auto}
+  .tbl-scroll.responsive td.num{white-space:normal}
+  .tbl-scroll.responsive tr.total{border-color:#bcd3ea;background:#f5f9fd}
+  .tbl-scroll.responsive tr.total td{border:0}
+  .tbl-scroll.responsive tr.hl{background:#f5f9fd}
+}
+@media (max-width:480px){
+  .tool-head{padding-top:12px}
+  .tool-head h1{font-size:22px;line-height:1.22}
+  .tool-head .lead{font-size:14.5px;line-height:1.5;margin-top:6px}
+  .tool-head .basis-line{font-size:12px;margin-top:6px}
+  .howto{margin-top:12px;padding:12px 12px 10px}
+  .howto-lead{font-size:14px;margin-top:6px}
+  .howto ol{margin-top:8px;gap:6px}
+  .howto li{font-size:13.5px;padding-left:31px;line-height:1.45}
+  .howto li::before{width:23px;height:23px;font-size:12px;top:1px}
+  .howto-foot{margin-top:10px;padding-top:10px}
+  .howto-foot .btn{min-height:44px}
+  .result-tiles{grid-template-columns:1fr}
+  .result-tiles>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .result-tiles span{display:inline;white-space:normal}
+  .result-tiles b{display:inline;font-size:16px;white-space:nowrap;overflow:visible;text-overflow:clip}
+  .tiles3{grid-template-columns:1fr}
+  .field-row,.field-row.three{grid-template-columns:1fr}
+  .field-row.three>:first-child{grid-column:auto}
+}
+</style>
+</head>
+<body>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">F</span>FreeToolBay</a>
+    <nav class="site-nav" aria-label="Free tools">
+      <a href="../">All tools</a>
+      <a href="../etsy-fee-calculator/" class="opt">Etsy fees</a>
+      <a href="../stripe-fee-calculator/" class="opt">Stripe fees</a>
+      <a href="../marketplace-payout-comparison-calculator/" class="opt">Payouts</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-narrow">
+  <div class="tool-head">
+    <p class="crumbs"><a href="../">FreeToolBay</a><span>/</span>Finance &amp; Tax</p>
+    <h1>US Invoice Late Fee Calculator by State</h1>
+    <p class="lead">Pick a state, enter the invoice amount and days overdue, and see the late-payment interest at the state legal rate or your contract rate — with a 50-state plus DC table of statutes.</p>
+    <p class="basis-line">Basis date 2026-12-23 · 50 states + DC statutory rates · inputs stay in your browser</p>
+  </div>
+
+  <section class="howto" aria-labelledby="howtoTitle">
+    <div class="howto-top">
+      <h2 class="howto-title" id="howtoTitle">How to use</h2>
+      <span class="howto-flow" aria-hidden="true">1 → 2 → 3</span>
+    </div>
+    <p class="howto-lead">One question: <b>how much can I charge on an overdue invoice?</b></p>
+    <ol>
+        <li>Choose the <b>state</b> that governs the invoice, then enter the <b>invoice amount</b> and <b>days overdue</b>.</li>
+        <li>Leave the rate blank to use the <b>state legal rate</b>, or type your <b>contract rate</b>; pick <b>simple or monthly compounding</b>.</li>
+        <li>Read the <b>interest, total late fee and total due</b> — then check your state's statute in the reference table below.</li>
+    </ol>
+    <div class="howto-foot">
+      <button type="button" class="btn" id="exampleBtn">Try an example</button>
+      <span class="hint" id="exampleMsg">Loads a $2,500 California invoice 60 days late at 10%.</span>
+    </div>
+  </section>
+
+
+  <section class="panel" aria-label="Overdue invoice inputs">
+    <h2>Your overdue invoice</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="state">State governing the invoice</label>
+        <select class="select" id="state">
+          <option value="Alabama">Alabama</option>
+          <option value="Alaska">Alaska</option>
+          <option value="Arizona">Arizona</option>
+          <option value="Arkansas">Arkansas</option>
+          <option value="California" selected>California</option>
+          <option value="Colorado">Colorado</option>
+          <option value="Connecticut">Connecticut</option>
+          <option value="Delaware">Delaware</option>
+          <option value="District of Columbia">District of Columbia</option>
+          <option value="Florida">Florida</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Hawaii">Hawaii</option>
+          <option value="Idaho">Idaho</option>
+          <option value="Illinois">Illinois</option>
+          <option value="Indiana">Indiana</option>
+          <option value="Iowa">Iowa</option>
+          <option value="Kansas">Kansas</option>
+          <option value="Kentucky">Kentucky</option>
+          <option value="Louisiana">Louisiana</option>
+          <option value="Maine">Maine</option>
+          <option value="Maryland">Maryland</option>
+          <option value="Massachusetts">Massachusetts</option>
+          <option value="Michigan">Michigan</option>
+          <option value="Minnesota">Minnesota</option>
+          <option value="Mississippi">Mississippi</option>
+          <option value="Missouri">Missouri</option>
+          <option value="Montana">Montana</option>
+          <option value="Nebraska">Nebraska</option>
+          <option value="Nevada">Nevada</option>
+          <option value="New Hampshire">New Hampshire</option>
+          <option value="New Jersey">New Jersey</option>
+          <option value="New Mexico">New Mexico</option>
+          <option value="New York">New York</option>
+          <option value="North Carolina">North Carolina</option>
+          <option value="North Dakota">North Dakota</option>
+          <option value="Ohio">Ohio</option>
+          <option value="Oklahoma">Oklahoma</option>
+          <option value="Oregon">Oregon</option>
+          <option value="Pennsylvania">Pennsylvania</option>
+          <option value="Rhode Island">Rhode Island</option>
+          <option value="South Carolina">South Carolina</option>
+          <option value="South Dakota">South Dakota</option>
+          <option value="Tennessee">Tennessee</option>
+          <option value="Texas">Texas</option>
+          <option value="Utah">Utah</option>
+          <option value="Vermont">Vermont</option>
+          <option value="Virginia">Virginia</option>
+          <option value="Washington">Washington</option>
+          <option value="West Virginia">West Virginia</option>
+          <option value="Wisconsin">Wisconsin</option>
+          <option value="Wyoming">Wyoming</option>
+        </select>
+        <span class="hint">Pick the state whose law applies (usually the debtor's state or the state named in the contract).</span>
+      </div>
+      <div class="field">
+        <label for="amount">Invoice amount</label>
+        <div class="input-wrap"><input class="input" id="amount" type="text" inputmode="decimal" autocomplete="off" value="2500"><span class="unit">USD</span></div>
+        <span class="hint">Unpaid principal, excluding the late fee itself.</span>
+      </div>
+    </div>
+    <div class="field-row three">
+      <div class="field">
+        <label for="days">Days overdue</label>
+        <div class="input-wrap"><input class="input" id="days" type="text" inputmode="numeric" autocomplete="off" value="60"><span class="unit">days</span></div>
+        <span class="hint">From the day after the due date to today.</span>
+      </div>
+      <div class="field">
+        <label for="grace">Grace period</label>
+        <div class="input-wrap"><input class="input" id="grace" type="text" inputmode="numeric" autocomplete="off" value="0"><span class="unit">days</span></div>
+        <span class="hint">Days after the due date before interest starts.</span>
+      </div>
+      <div class="field">
+        <label for="rate">Contract rate (annual %)</label>
+        <div class="input-wrap"><input class="input" id="rate" type="text" inputmode="decimal" autocomplete="off" value=""><span class="unit">%</span></div>
+        <span class="hint" id="rateHint">Leave blank to use the state legal rate.</span>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="comp">Compounding</label>
+        <select class="select" id="comp">
+          <option value="simple" selected>Simple interest — amount × rate × days ÷ 365</option>
+          <option value="monthly">Monthly compounding — interest on interest</option>
+        </select>
+        <span class="hint">Most state statutes use simple interest; a contract may call for compounding.</span>
+      </div>
+      <div class="field">
+        <label for="flat">Flat late fee (optional)</label>
+        <div class="input-wrap"><input class="input" id="flat" type="text" inputmode="decimal" autocomplete="off" value="0"><span class="unit">USD</span></div>
+        <span class="hint">A one-time fee stated in your contract or terms (e.g., $25).</span>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn secondary small" id="copyBtn">Copy summary</button>
+      <button type="button" class="btn secondary small" id="resetBtn">Reset</button>
+      <span class="hint" id="copyMsg" style="align-self:center;font-size:13px;color:var(--ok);font-weight:700" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Late fee results">
+    <h2>Your late fee</h2>
+    <div class="result-hero" aria-live="polite">
+      <div class="k">Late fee on this invoice</div>
+      <div class="fig"><b id="heroVal">$0.00</b></div>
+      <div class="sub" id="heroSub"></div>
+      <div class="result-tiles four">
+        <div><span>Interest</span><b id="tInterest">$0.00</b></div>
+        <div><span>Flat late fee</span><b id="tFlat">$0.00</b></div>
+        <div><span>Total due</span><b id="tTotal">$0.00</b></div>
+        <div><span>Daily interest</span><b id="tDaily">$0.00</b></div>
+      </div>
+    </div>
+    <div class="tiles3" style="margin-top:12px">
+      <div class="tile"><span>State legal rate</span><b id="tStateRate">10%</b></div>
+      <div class="tile"><span>Rate used</span><b id="tRateUsed">10%</b></div>
+      <div class="tile hl"><span>Days charged</span><b id="tDays">60</b></div>
+    </div>
+    <div class="note" id="stateNote" style="margin-top:12px"></div>
+    <p class="hint" style="margin-top:10px;font-size:12.5px;color:var(--faint)">A contract rate in writing generally replaces the state legal rate. Where it is silent, the statutory rate shown in the table applies to commercial accounts; courts may still apply usury limits or treat excessive fees as penalties. This is a planning estimate, not legal advice.</p>
+  </section>
+
+  <section class="panel" aria-label="Breakdown">
+    <h2>How this invoice adds up</h2>
+    <div class="tbl-scroll narrow">
+      <table class="tbl">
+        <thead><tr><th>Line</th><th class="num">Amount</th></tr></thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+    <h2 style="margin-top:18px;font-size:15px">Same rate at other overdue periods</h2>
+    <div class="tbl-scroll narrow responsive">
+      <table class="tbl">
+        <thead><tr><th>Days overdue</th><th class="num">Interest</th><th class="num">Total due</th></tr></thead>
+        <tbody id="horizonBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="State statute reference table">
+    <h2>State reference — legal interest on overdue commercial invoices</h2>
+    <p class="hint" style="margin-bottom:10px;font-size:13px;color:var(--muted)">Legal rate when the contract sets no rate (2026), with the statute and what to know. Floating rates show the 2026 value. Tap a state above to calculate with its rate.</p>
+    <input class="table-filter" id="stateFilter" type="search" placeholder="Filter states… (e.g., Texas, 12%, 500)" aria-label="Filter the state reference table" autocomplete="off">
+    <div class="tbl-scroll responsive">
+      <table class="tbl">
+        <thead><tr><th>State</th><th class="num">Legal rate</th><th>Statute</th><th>Worth knowing</th></tr></thead>
+        <tbody id="stateBody">
+          <tr data-search="alabama 6% ala. code § 8-8-1 accrues from the day the money should have been paid (§ 8-8-8). written contract → 8%; $2,000+ principal → any agreed rate (§ 8-8-5)."><td><b>Alabama</b></td><td class="num" data-label="Legal rate"><b>6%</b></td><td data-label="Statute">Ala. Code § 8-8-1</td><td data-label="Worth knowing">Accrues from the day the money should have been paid (§ 8-8-8). Written contract → 8%; $2,000+ principal → any agreed rate (§ 8-8-5).</td></tr>
+          <tr data-search="alaska 10.5% alaska stat. § 45.45.010(a) on money after it is due. in litigation the rate becomes a fed-discount formula (6.75% for 2026, § 09.30.070)."><td><b>Alaska</b></td><td class="num" data-label="Legal rate"><b>10.5%</b></td><td data-label="Statute">Alaska Stat. § 45.45.010(a)</td><td data-label="Worth knowing">On money after it is due. In litigation the rate becomes a Fed-discount formula (6.75% for 2026, § 09.30.070).</td></tr>
+          <tr data-search="arizona 10% ariz. rev. stat. § 44-1201(a) any rate may be agreed in writing; court-awarded prejudgment interest uses prime + 1 (§ 44-1201(b))."><td><b>Arizona</b></td><td class="num" data-label="Legal rate"><b>10%</b></td><td data-label="Statute">Ariz. Rev. Stat. § 44-1201(A)</td><td data-label="Worth knowing">Any rate may be agreed in writing; court-awarded prejudgment interest uses prime + 1 (§ 44-1201(B)).</td></tr>
+          <tr data-search="arkansas 6% ark. code § 4-57-101(d) contracts may agree up to the 17% constitutional cap (amend. 89 § 3)."><td><b>Arkansas</b></td><td class="num" data-label="Legal rate"><b>6%</b></td><td data-label="Statute">Ark. Code § 4-57-101(d)</td><td data-label="Worth knowing">Contracts may agree up to the 17% constitutional cap (amend. 89 § 3).</td></tr>
+          <tr class="hl" data-search="california 10% cal. civ. code § 3289(b) after breach of contract where the contract states no rate. an agreed commercial late fee is presumed valid unless unreasonable when made (§ 1671(b))."><td><b>California</b></td><td class="num" data-label="Legal rate"><b>10%</b></td><td data-label="Statute">Cal. Civ. Code § 3289(b)</td><td data-label="Worth knowing">After breach of contract where the contract states no rate. An agreed commercial late fee is presumed valid unless unreasonable when made (§ 1671(b)).</td></tr>
+          <tr data-search="colorado 8% colo. rev. stat. § 5-12-101 compounded annually; agreement controls up to the 45% criminal ceiling."><td><b>Colorado</b></td><td class="num" data-label="Legal rate"><b>8%</b></td><td data-label="Statute">Colo. Rev. Stat. § 5-12-101</td><td data-label="Worth knowing">Compounded annually; agreement controls up to the 45% criminal ceiling.</td></tr>
+          <tr data-search="connecticut 8% conn. gen. stat. § 37-1 accrues from the debt's maturity. courts may award discretionary interest up to 10% in litigation (§ 37-3a)."><td><b>Connecticut</b></td><td class="num" data-label="Legal rate"><b>8%</b></td><td data-label="Statute">Conn. Gen. Stat. § 37-1</td><td data-label="Worth knowing">Accrues from the debt's maturity. Courts may award discretionary interest up to 10% in litigation (§ 37-3a).</td></tr>
+          <tr data-search="delaware 8.75% (floating) 6 del. c. § 2301(a) floats with the federal reserve discount rate + 5. over $100,000 there is no limit on an agreed rate (§ 2301(c))."><td><b>Delaware</b></td><td class="num" data-label="Legal rate"><b>8.75% (floating)</b></td><td data-label="Statute">6 Del. C. § 2301(a)</td><td data-label="Worth knowing">Floats with the Federal Reserve discount rate + 5. Over $100,000 there is no limit on an agreed rate (§ 2301(c)).</td></tr>
+          <tr data-search="district of columbia 6% d.c. code § 28-3302(a) rate upon the loan or forbearance of money absent an express contract; a contract rate controls."><td><b>District of Columbia</b></td><td class="num" data-label="Legal rate"><b>6%</b></td><td data-label="Statute">D.C. Code § 28-3302(a)</td><td data-label="Worth knowing">Rate upon the loan or forbearance of money absent an express contract; a contract rate controls.</td></tr>
+          <tr data-search="florida 8.06% (q3 2026) fla. stat. § 687.01 → § 55.03 set quarterly by the cfo; the same rate serves contract debts and judgments. q1 2026: 8.44%, q2: 8.25%."><td><b>Florida</b></td><td class="num" data-label="Legal rate"><b>8.06% (Q3 2026)</b></td><td data-label="Statute">Fla. Stat. § 687.01 → § 55.03</td><td data-label="Worth knowing">Set quarterly by the CFO; the same rate serves contract debts and judgments. Q1 2026: 8.44%, Q2: 8.25%.</td></tr>
+          <tr data-search="georgia 18% on commercial accounts (7% general) o.c.g.a. § 7-4-2; § 7-4-16 general legal rate is 7%, but a commercial account 30+ days past due can be charged 1.5% per month (18%/yr) even without an agreement."><td><b>Georgia</b></td><td class="num" data-label="Legal rate"><b>18% on commercial accounts (7% general)</b></td><td data-label="Statute">O.C.G.A. § 7-4-2; § 7-4-16</td><td data-label="Worth knowing">General legal rate is 7%, but a commercial account 30+ days past due can be charged 1.5% per month (18%/yr) even without an agreement.</td></tr>
+          <tr data-search="hawaii 10% haw. rev. stat. § 478-2 when no written contract fixes a different rate."><td><b>Hawaii</b></td><td class="num" data-label="Legal rate"><b>10%</b></td><td data-label="Statute">Haw. Rev. Stat. § 478-2</td><td data-label="Worth knowing">When no written contract fixes a different rate.</td></tr>
+          <tr data-search="idaho 12% idaho code § 28-22-104 twelve cents on the hundred by the year absent an express written contract."><td><b>Idaho</b></td><td class="num" data-label="Legal rate"><b>12%</b></td><td data-label="Statute">Idaho Code § 28-22-104</td><td data-label="Worth knowing">Twelve cents on the hundred by the year absent an express written contract.</td></tr>
+          <tr data-search="illinois 5% 815 ilcs 205/2 on instruments of writing and settled accounts from the day the balance is ascertained."><td><b>Illinois</b></td><td class="num" data-label="Legal rate"><b>5%</b></td><td data-label="Statute">815 ILCS 205/2</td><td data-label="Worth knowing">On instruments of writing and settled accounts from the day the balance is ascertained.</td></tr>
+          <tr data-search="indiana 8% ind. code § 24-4.6-1-103 on accounts, from the date an itemized bill was rendered and payment demanded."><td><b>Indiana</b></td><td class="num" data-label="Legal rate"><b>8%</b></td><td data-label="Statute">Ind. Code § 24-4.6-1-103</td><td data-label="Worth knowing">On accounts, from the date an itemized bill was rendered and payment demanded.</td></tr>
+          <tr data-search="iowa 5% iowa code § 535.2 open accounts start accruing six months after the date of the last item."><td><b>Iowa</b></td><td class="num" data-label="Legal rate"><b>5%</b></td><td data-label="Statute">Iowa Code § 535.2</td><td data-label="Worth knowing">Open accounts start accruing six months after the date of the last item.</td></tr>
+          <tr data-search="kansas 10% k.s.a. § 16-201 from the day the account is liquidated and the balance ascertained."><td><b>Kansas</b></td><td class="num" data-label="Legal rate"><b>10%</b></td><td data-label="Statute">K.S.A. § 16-201</td><td data-label="Worth knowing">From the day the account is liquidated and the balance ascertained.</td></tr>
+          <tr data-search="kentucky 8% krs § 360.010 written agreements may exceed it within limits; contracts over $15,000 may set any rate."><td><b>Kentucky</b></td><td class="num" data-label="Legal rate"><b>8%</b></td><td data-label="Statute">KRS § 360.010</td><td data-label="Worth knowing">Written agreements may exceed it within limits; contracts over $15,000 may set any rate.</td></tr>
+          <tr data-search="louisiana 7.5% (2026) la. r.s. 13:4202 judicial rate set each october (fed discount + 3.25); it also serves as the legal rate for contract debts (c.c. art. 2924)."><td><b>Louisiana</b></td><td class="num" data-label="Legal rate"><b>7.5% (2026)</b></td><td data-label="Statute">La. R.S. 13:4202</td><td data-label="Worth knowing">Judicial rate set each October (Fed discount + 3.25); it also serves as the legal rate for contract debts (C.C. art. 2924).</td></tr>
+          <tr data-search="maine 6.51% (2026) 14 m.r.s. § 1602-b prejudgment rate = one-year t-bill + 3%. there is no general out-of-court legal rate: a contract or note rate controls."><td><b>Maine</b></td><td class="num" data-label="Legal rate"><b>6.51% (2026)</b></td><td data-label="Statute">14 M.R.S. § 1602-B</td><td data-label="Worth knowing">Prejudgment rate = one-year T-bill + 3%. There is no general out-of-court legal rate: a contract or note rate controls.</td></tr>
+          <tr data-search="maryland 6% md. const. art. iii, § 57 the constitutional legal rate."><td><b>Maryland</b></td><td class="num" data-label="Legal rate"><b>6%</b></td><td data-label="Statute">Md. Const. art. III, § 57</td><td data-label="Worth knowing">The constitutional legal rate.</td></tr>
+          <tr data-search="massachusetts 12% mass. g.l. c. 231, § 6c contract rate if established; otherwise 12% from the date of breach or demand."><td><b>Massachusetts</b></td><td class="num" data-label="Legal rate"><b>12%</b></td><td data-label="Statute">Mass. G.L. c. 231, § 6C</td><td data-label="Worth knowing">Contract rate if established; otherwise 12% from the date of breach or demand.</td></tr>
+          <tr data-search="michigan 5% mcl § 438.31 $5 on $100 for a year; a written stipulation may go up to 7%."><td><b>Michigan</b></td><td class="num" data-label="Legal rate"><b>5%</b></td><td data-label="Statute">MCL § 438.31</td><td data-label="Worth knowing">$5 on $100 for a year; a written stipulation may go up to 7%.</td></tr>
+          <tr data-search="minnesota 6% minn. stat. § 334.01 $6 on $100 for a year unless a different rate is contracted in writing."><td><b>Minnesota</b></td><td class="num" data-label="Legal rate"><b>6%</b></td><td data-label="Statute">Minn. Stat. § 334.01</td><td data-label="Worth knowing">$6 on $100 for a year unless a different rate is contracted in writing.</td></tr>
+          <tr data-search="mississippi 8% miss. code § 75-17-1 legal rate on all notes, accounts and contracts; actuarial method."><td><b>Mississippi</b></td><td class="num" data-label="Legal rate"><b>8%</b></td><td data-label="Statute">Miss. Code § 75-17-1</td><td data-label="Worth knowing">Legal rate on all notes, accounts and contracts; actuarial method.</td></tr>
+          <tr data-search="missouri 9% rsmo § 408.020 on written contracts once due; on open accounts once due and payment is demanded."><td><b>Missouri</b></td><td class="num" data-label="Legal rate"><b>9%</b></td><td data-label="Statute">RSMo § 408.020</td><td data-label="Worth knowing">On written contracts once due; on open accounts once due and payment is demanded.</td></tr>
+          <tr data-search="montana 10% mont. code § 31-1-106 on instruments of writing and settled accounts from the date the balance is ascertained."><td><b>Montana</b></td><td class="num" data-label="Legal rate"><b>10%</b></td><td data-label="Statute">Mont. Code § 31-1-106</td><td data-label="Worth knowing">On instruments of writing and settled accounts from the date the balance is ascertained.</td></tr>
+          <tr data-search="nebraska 12% neb. rev. stat. § 45-104 unsettled accounts accrue from the billing date if unpaid within 30 days."><td><b>Nebraska</b></td><td class="num" data-label="Legal rate"><b>12%</b></td><td data-label="Statute">Neb. Rev. Stat. § 45-104</td><td data-label="Worth knowing">Unsettled accounts accrue from the billing date if unpaid within 30 days.</td></tr>
+          <tr data-search="nevada 8.75% (prime + 2) nrs § 99.040 prime rate at nevada's largest bank + 2, reset each january 1 and july 1."><td><b>Nevada</b></td><td class="num" data-label="Legal rate"><b>8.75% (prime + 2)</b></td><td data-label="Statute">NRS § 99.040</td><td data-label="Worth knowing">Prime rate at Nevada's largest bank + 2, reset each January 1 and July 1.</td></tr>
+          <tr data-search="new hampshire 5.7% (2026) n.h. rsa § 336:1 set yearly by the state treasurer (26-week t-bill + 2); the same rate serves prejudgment and judgment interest."><td><b>New Hampshire</b></td><td class="num" data-label="Legal rate"><b>5.7% (2026)</b></td><td data-label="Statute">N.H. RSA § 336:1</td><td data-label="Worth knowing">Set yearly by the state treasurer (26-week T-bill + 2); the same rate serves prejudgment and judgment interest.</td></tr>
+          <tr data-search="new jersey 6.5% for $20,000+ (4.5% below) n.j. ct. r. 4:42-11 court-rule rates for 2026: 6.5% on amounts of $20,000 or more, 4.5% below $20,000. no clean contract-silent statute — prejudgment interest is equitable."><td><b>New Jersey</b></td><td class="num" data-label="Legal rate"><b>6.5% for $20,000+ (4.5% below)</b></td><td data-label="Statute">N.J. Ct. R. 4:42-11</td><td data-label="Worth knowing">Court-rule rates for 2026: 6.5% on amounts of $20,000 or more, 4.5% below $20,000. No clean contract-silent statute — prejudgment interest is equitable.</td></tr>
+          <tr data-search="new mexico up to 15% (ceiling) nmsa § 56-8-3 not more than 15% on money due by contract and settled accounts — a ceiling courts apply, not an automatic entitlement."><td><b>New Mexico</b></td><td class="num" data-label="Legal rate"><b>Up to 15% (ceiling)</b></td><td data-label="Statute">NMSA § 56-8-3</td><td data-label="Worth knowing">Not more than 15% on money due by contract and settled accounts — a ceiling courts apply, not an automatic entitlement.</td></tr>
+          <tr data-search="new york 9% n.y. cplr 5004 the 2022 amendment (2% + fed funds) covers consumer-debt judgments only; b2b contract claims remain at 9%."><td><b>New York</b></td><td class="num" data-label="Legal rate"><b>9%</b></td><td data-label="Statute">N.Y. CPLR 5004</td><td data-label="Worth knowing">The 2022 amendment (2% + fed funds) covers consumer-debt judgments only; B2B contract claims remain at 9%.</td></tr>
+          <tr data-search="north carolina 8% n.c.g.s. § 24-1 the legal rate."><td><b>North Carolina</b></td><td class="num" data-label="Legal rate"><b>8%</b></td><td data-label="Statute">N.C.G.S. § 24-1</td><td data-label="Worth knowing">The legal rate.</td></tr>
+          <tr data-search="north dakota 6% n.d.c.c. § 47-14-05 unless a different written rate is agreed (capped by a t-bill-based formula, minimum 7%)."><td><b>North Dakota</b></td><td class="num" data-label="Legal rate"><b>6%</b></td><td data-label="Statute">N.D.C.C. § 47-14-05</td><td data-label="Worth knowing">Unless a different written rate is agreed (capped by a T-bill-based formula, minimum 7%).</td></tr>
+          <tr data-search="ohio 7% (2026) ohio r.c. § 1343.03(a) tax commissioner's rate (federal short-term + 3, set each october); applies to book accounts and verbal contracts."><td><b>Ohio</b></td><td class="num" data-label="Legal rate"><b>7% (2026)</b></td><td data-label="Statute">Ohio R.C. § 1343.03(A)</td><td data-label="Worth knowing">Tax commissioner's rate (federal short-term + 3, set each October); applies to book accounts and verbal contracts.</td></tr>
+          <tr data-search="oklahoma 6% 15 o.s. § 266 in the absence of any contract as to the rate; parties may agree to any lawful rate."><td><b>Oklahoma</b></td><td class="num" data-label="Legal rate"><b>6%</b></td><td data-label="Statute">15 O.S. § 266</td><td data-label="Worth knowing">In the absence of any contract as to the rate; parties may agree to any lawful rate.</td></tr>
+          <tr data-search="oregon 9% ors § 82.010 on all moneys after they become due; open accounts bear interest from the date of the last item."><td><b>Oregon</b></td><td class="num" data-label="Legal rate"><b>9%</b></td><td data-label="Statute">ORS § 82.010</td><td data-label="Worth knowing">On all moneys after they become due; open accounts bear interest from the date of the last item.</td></tr>
+          <tr data-search="pennsylvania 6% 41 p.s. § 202 the legal rate whenever an obligation to pay interest names no rate."><td><b>Pennsylvania</b></td><td class="num" data-label="Legal rate"><b>6%</b></td><td data-label="Statute">41 P.S. § 202</td><td data-label="Worth knowing">The legal rate whenever an obligation to pay interest names no rate.</td></tr>
+          <tr data-search="rhode island 12% r.i.g.l. § 6-26-1 $12 on $100 for one year in business transactions unless expressly stipulated."><td><b>Rhode Island</b></td><td class="num" data-label="Legal rate"><b>12%</b></td><td data-label="Statute">R.I.G.L. § 6-26-1</td><td data-label="Worth knowing">$12 on $100 for one year in business transactions unless expressly stipulated.</td></tr>
+          <tr data-search="south carolina 8.75% s.c. code § 34-31-20(a) on accounts stated and ascertained sums due; judgments use prime + 4 instead."><td><b>South Carolina</b></td><td class="num" data-label="Legal rate"><b>8.75%</b></td><td data-label="Statute">S.C. Code § 34-31-20(A)</td><td data-label="Worth knowing">On accounts stated and ascertained sums due; judgments use prime + 4 instead.</td></tr>
+          <tr data-search="south dakota up to 12% (category c) sdcl § 54-3-4 → § 54-3-16 where no rate is named, interest runs from incurrence at up to the category c rate (12%)."><td><b>South Dakota</b></td><td class="num" data-label="Legal rate"><b>Up to 12% (Category C)</b></td><td data-label="Statute">SDCL § 54-3-4 → § 54-3-16</td><td data-label="Worth knowing">Where no rate is named, interest runs from incurrence at up to the Category C rate (12%).</td></tr>
+          <tr data-search="tennessee up to 10% (equitable) tenn. code § 47-14-123 prejudgment interest may be awarded in equity up to 10% — treat it as a ceiling, not a right."><td><b>Tennessee</b></td><td class="num" data-label="Legal rate"><b>Up to 10% (equitable)</b></td><td data-label="Statute">Tenn. Code § 47-14-123</td><td data-label="Worth knowing">Prejudgment interest may be awarded in equity up to 10% — treat it as a ceiling, not a right.</td></tr>
+          <tr data-search="texas 6% tex. fin. code § 302.002 open accounts with no agreed rate, from the 30th day after the amount becomes due. an agreed business-purpose rate is capped at 28% a year (§ 303.009(c))."><td><b>Texas</b></td><td class="num" data-label="Legal rate"><b>6%</b></td><td data-label="Statute">Tex. Fin. Code § 302.002</td><td data-label="Worth knowing">Open accounts with no agreed rate, from the 30th day after the amount becomes due. An agreed business-purpose rate is capped at 28% a year (§ 303.009(c)).</td></tr>
+          <tr data-search="utah 10% utah code § 15-1-1 absent a contract specifying a different rate."><td><b>Utah</b></td><td class="num" data-label="Legal rate"><b>10%</b></td><td data-label="Statute">Utah Code § 15-1-1</td><td data-label="Worth knowing">Absent a contract specifying a different rate.</td></tr>
+          <tr data-search="vermont 12% 9 v.s.a. § 41a computed by the actuarial method."><td><b>Vermont</b></td><td class="num" data-label="Legal rate"><b>12%</b></td><td data-label="Statute">9 V.S.A. § 41a</td><td data-label="Worth knowing">Computed by the actuarial method.</td></tr>
+          <tr data-search="virginia 6% va. code § 6.2-301 implied whenever there is an obligation to pay interest with no express rate."><td><b>Virginia</b></td><td class="num" data-label="Legal rate"><b>6%</b></td><td data-label="Statute">Va. Code § 6.2-301</td><td data-label="Worth knowing">Implied whenever there is an obligation to pay interest with no express rate.</td></tr>
+          <tr data-search="washington 12% rcw § 19.52.010 where no different written rate is agreed."><td><b>Washington</b></td><td class="num" data-label="Legal rate"><b>12%</b></td><td data-label="Statute">RCW § 19.52.010</td><td data-label="Worth knowing">Where no different written rate is agreed.</td></tr>
+          <tr data-search="west virginia 6.25% (2026) w.va. code § 56-6-31 set yearly by the courts (fed discount + 2, bounded 4–9%); formally the judgment rate."><td><b>West Virginia</b></td><td class="num" data-label="Legal rate"><b>6.25% (2026)</b></td><td data-label="Statute">W.Va. Code § 56-6-31</td><td data-label="Worth knowing">Set yearly by the courts (Fed discount + 2, bounded 4–9%); formally the judgment rate.</td></tr>
+          <tr data-search="wisconsin 5% wis. stat. § 138.04 the legal rate."><td><b>Wisconsin</b></td><td class="num" data-label="Legal rate"><b>5%</b></td><td data-label="Statute">Wis. Stat. § 138.04</td><td data-label="Worth knowing">The legal rate.</td></tr>
+          <tr data-search="wyoming 7% wyo. stat. § 40-14-106 if there is no agreement or provision of law for a different rate."><td><b>Wyoming</b></td><td class="num" data-label="Legal rate"><b>7%</b></td><td data-label="Statute">Wyo. Stat. § 40-14-106</td><td data-label="Worth knowing">If there is no agreement or provision of law for a different rate.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:10px;font-size:12.5px;color:var(--faint)">Rates checked 2026-12-23 from state statutes and public compilations. Statutory rates change: floating rates (FL, DE, NV, OH, WV, NH, LA, ME, NJ) reset quarterly or yearly. A few states (NM, TN, SD) express the figure as a ceiling rather than an automatic right. Verify against the official statute before relying on it in a dispute.</p>
+  </section>
+
+
+  <section class="panel" aria-label="Assumptions and sources">
+    <h2>Assumptions, sources and disclaimer</h2>
+    
+    <div class="note">
+      <b>Formulas and assumptions (basis date 2026-12-23)</b>
+      <ul>
+        <li><b>Simple interest</b> = invoice amount × annual rate ÷ 100 × days charged ÷ 365. <b>Days charged</b> = days overdue − grace period (never below 0).</li>
+        <li><b>Monthly compounding</b> = invoice amount × ((1 + annual rate ÷ 1200)^(days ÷ 365 × 12) − 1). The effective annual rate shown is (1 + rate ÷ 1200)^12 − 1.</li>
+        <li><b>Rate used</b> = the contract rate you type when it is greater than 0; otherwise the state's statutory legal rate for commercial debts when no rate was agreed. <b>Flat late fee</b> is added once.</li>
+        <li><b>Not covered:</b> consumer invoices (different rules and caps), federal Prompt Payment Act contracts, purchase-money or equipment contracts, late fees that a state only allows if stated on the invoice, collection costs and attorney fees. Interest start dates vary: some states start at the due date, others only after demand (e.g., Missouri) or on the 30th day (Texas), and Iowa starts open accounts six months after the last item.</li>
+        <li><b>Enforceability:</b> a late-fee clause agreed in a written contract generally controls within the state's limits; an unreasonable or punitive late fee may not be enforced, and usury ceilings can apply. Confirm with a qualified attorney before billing a disputed charge.</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <b>Sources checked on 2026-12-23</b>
+      <ul>
+        <li><a href="https://duetrail.com/us-late-payment-interest-rates" rel="noopener" target="_blank">DueTrail — US Late Payment Interest by State (2026)</a> — state-by-state compilation of statutory rates, statutes and notes, last verified July 9, 2026.</li>
+<li><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=3289." rel="noopener" target="_blank">California Civil Code § 3289 — legal rate after breach of contract</a> — 10% legal rate used for the California example.</li>
+<li><a href="https://www.nysenate.gov/legislation/laws/CVP/5004" rel="noopener" target="_blank">N.Y. CPLR 5004 — rate of interest</a> — 9% rate for B2B contract claims in New York.</li>
+<li><a href="https://statutes.capitol.texas.gov/Docs/FI/htm/FI.302.htm" rel="noopener" target="_blank">Texas Finance Code § 302.002 — interest on open accounts</a> — 6% on open accounts with no agreed rate, from the 30th day after due.</li>
+<li><a href="https://code.dccouncil.gov/us/dc/council/code/sections/28-3302" rel="noopener" target="_blank">D.C. Code § 28-3302 — rate of interest not expressed</a> — 6% rate for the District of Columbia.</li>
+<li><a href="https://legislature.maine.gov/statutes/14/title14sec1602-B.html" rel="noopener" target="_blank">Maine Judicial Branch — 2026 prejudgment interest rate</a> — 14 M.R.S. § 1602-B: one-year T-bill + 3% (6.51% for 2026).</li>
+      </ul>
+      <p style="margin-top:8px">Rates, statutes and list prices change without notice. Confirm current figures with the official source before you rely on a result. This page is an independent calculator and is not affiliated with or endorsed by any marketplace, payment processor, tax authority or service provider named.</p>
+    </div>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <div class="section-head" style="margin-top:26px;margin-bottom:4px"><h2 style="font-size:20px;font-weight:800">Frequently asked questions</h2></div>
+    <div class="faq">
+    <details><summary>What interest rate can I charge on an overdue invoice?</summary><div class="a">If your contract or invoice terms state a late-payment interest rate, that rate generally controls within your state's limits. If the contract is silent, the state's statutory legal rate applies to commercial accounts when no rate was agreed — mostly between 5% and 12% a year in 2026. In California, for example, the rate is 10% (Cal. Civ. Code § 3289(b)), so a $2,500 invoice 60 days late carries about $41.10 of simple interest.</div></details>
+    <details><summary>Is there a federal late fee rate for US invoices?</summary><div class="a">No. There is no federal statutory late-payment interest rate for private business-to-business invoices, and no federal maximum late fee. Contract law and the applicable state's statute govern. The federal Prompt Payment Act applies only to federal agency contracts and is not covered by this calculator.</div></details>
+    <details><summary>How do I calculate late-payment interest?</summary><div class="a">For simple interest: invoice amount × annual rate ÷ 100 ÷ 365 × days overdue. To compound monthly, convert the days to months (days ÷ 365 × 12) and apply (1 + rate ÷ 12)^months − 1 to the principal. This calculator does both, adds an optional flat late fee, and shows the total due.</div></details>
+    <details><summary>Can I charge a flat late fee as well as interest?</summary><div class="a">Only if your contract or terms say so, and only if the amount is reasonable — courts in many states treat excessive flat fees as unenforceable penalties. Enter a flat fee in the optional field to see it added once to the interest.</div></details>
+    <details><summary>Does the state statutory rate apply automatically?</summary><div class="a">Not always. Some states require the rate to be in the contract or on the invoice, and some timing rules wait for a demand. A few states (New Mexico, Tennessee, South Dakota) list the statutory figure as a ceiling rather than an automatic right. The table notes each state's rule; confirm against the official statute or an attorney before billing.</div></details>
+    <details><summary>Which states have the highest and lowest legal rates?</summary><div class="a">Highest: Georgia allows 1.5% per month (18% a year) on commercial accounts 30+ days past due even with no agreement; New Mexico and Tennessee cap around 15% (ceiling); Idaho, Massachusetts, Nebraska, Rhode Island, Vermont and Washington are 12%. Lowest: Illinois, Iowa, Michigan and Wisconsin are 5%. The District of Columbia is 6%.</div></details>
+    </div>
+  </section>
+
+  <section class="other-tools" aria-label="More free tools">
+    <h2>More free tools on FreeToolBay</h2>
+    <div class="other-grid">
+      <a href="../us-sales-tax-calculator/"><b>US Sales Tax Calculator</b><span>Combined 2026 rate by ZIP code</span></a>
+      <a href="../freelance-hourly-rate-calculator/"><b>Freelance Hourly Rate Calculator</b><span>Turn take-home pay into a rate</span></a>
+      <a href="../break-even-roas-calculator/"><b>Break-Even ROAS Calculator</b><span>Break-even and target ROAS</span></a>
+      <a href="../stripe-fee-calculator/"><b>Stripe Fee Calculator</b><span>What you keep on a card payment</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div class="foot-links"><a href="../">All tools</a><a href="../etsy-fee-calculator/">Etsy Fee Calculator</a><a href="../stripe-fee-calculator/">Stripe Fee Calculator</a><a href="../youtube-sponsorship-rate-calculator/">YouTube Sponsorship Rate Calculator</a></div>
+    <p>FreeToolBay — free calculators that run in your browser. Statutory rates are for general commercial invoices, checked 2026-12-23, and are not legal advice. Rates change and timing rules vary by state; confirm against the official statute or a qualified attorney before billing a late fee.</p>
+    <p style="margin-top:6px">Numbers are estimates for planning only and are not financial, tax, legal or accounting advice. Basis date: 2026-12-23. Nothing you type leaves this page.</p>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var STATES = [{"n":"Alabama","r":6.0,"l":"6%","s":"Ala. Code § 8-8-1","t":"Accrues from the day the money should have been paid (§ 8-8-8). Written contract → 8%; $2,000+ principal → any agreed rate (§ 8-8-5)."},{"n":"Alaska","r":10.5,"l":"10.5%","s":"Alaska Stat. § 45.45.010(a)","t":"On money after it is due. In litigation the rate becomes a Fed-discount formula (6.75% for 2026, § 09.30.070)."},{"n":"Arizona","r":10.0,"l":"10%","s":"Ariz. Rev. Stat. § 44-1201(A)","t":"Any rate may be agreed in writing; court-awarded prejudgment interest uses prime + 1 (§ 44-1201(B))."},{"n":"Arkansas","r":6.0,"l":"6%","s":"Ark. Code § 4-57-101(d)","t":"Contracts may agree up to the 17% constitutional cap (amend. 89 § 3)."},{"n":"California","r":10.0,"l":"10%","s":"Cal. Civ. Code § 3289(b)","t":"After breach of contract where the contract states no rate. An agreed commercial late fee is presumed valid unless unreasonable when made (§ 1671(b))."},{"n":"Colorado","r":8.0,"l":"8%","s":"Colo. Rev. Stat. § 5-12-101","t":"Compounded annually; agreement controls up to the 45% criminal ceiling."},{"n":"Connecticut","r":8.0,"l":"8%","s":"Conn. Gen. Stat. § 37-1","t":"Accrues from the debt's maturity. Courts may award discretionary interest up to 10% in litigation (§ 37-3a)."},{"n":"Delaware","r":8.75,"l":"8.75% (floating)","s":"6 Del. C. § 2301(a)","t":"Floats with the Federal Reserve discount rate + 5. Over $100,000 there is no limit on an agreed rate (§ 2301(c))."},{"n":"District of Columbia","r":6.0,"l":"6%","s":"D.C. Code § 28-3302(a)","t":"Rate upon the loan or forbearance of money absent an express contract; a contract rate controls."},{"n":"Florida","r":8.06,"l":"8.06% (Q3 2026)","s":"Fla. Stat. § 687.01 → § 55.03","t":"Set quarterly by the CFO; the same rate serves contract debts and judgments. Q1 2026: 8.44%, Q2: 8.25%."},{"n":"Georgia","r":18.0,"l":"18% on commercial accounts (7% general)","s":"O.C.G.A. § 7-4-2; § 7-4-16","t":"General legal rate is 7%, but a commercial account 30+ days past due can be charged 1.5% per month (18%/yr) even without an agreement."},{"n":"Hawaii","r":10.0,"l":"10%","s":"Haw. Rev. Stat. § 478-2","t":"When no written contract fixes a different rate."},{"n":"Idaho","r":12.0,"l":"12%","s":"Idaho Code § 28-22-104","t":"Twelve cents on the hundred by the year absent an express written contract."},{"n":"Illinois","r":5.0,"l":"5%","s":"815 ILCS 205/2","t":"On instruments of writing and settled accounts from the day the balance is ascertained."},{"n":"Indiana","r":8.0,"l":"8%","s":"Ind. Code § 24-4.6-1-103","t":"On accounts, from the date an itemized bill was rendered and payment demanded."},{"n":"Iowa","r":5.0,"l":"5%","s":"Iowa Code § 535.2","t":"Open accounts start accruing six months after the date of the last item."},{"n":"Kansas","r":10.0,"l":"10%","s":"K.S.A. § 16-201","t":"From the day the account is liquidated and the balance ascertained."},{"n":"Kentucky","r":8.0,"l":"8%","s":"KRS § 360.010","t":"Written agreements may exceed it within limits; contracts over $15,000 may set any rate."},{"n":"Louisiana","r":7.5,"l":"7.5% (2026)","s":"La. R.S. 13:4202","t":"Judicial rate set each October (Fed discount + 3.25); it also serves as the legal rate for contract debts (C.C. art. 2924)."},{"n":"Maine","r":6.51,"l":"6.51% (2026)","s":"14 M.R.S. § 1602-B","t":"Prejudgment rate = one-year T-bill + 3%. There is no general out-of-court legal rate: a contract or note rate controls."},{"n":"Maryland","r":6.0,"l":"6%","s":"Md. Const. art. III, § 57","t":"The constitutional legal rate."},{"n":"Massachusetts","r":12.0,"l":"12%","s":"Mass. G.L. c. 231, § 6C","t":"Contract rate if established; otherwise 12% from the date of breach or demand."},{"n":"Michigan","r":5.0,"l":"5%","s":"MCL § 438.31","t":"$5 on $100 for a year; a written stipulation may go up to 7%."},{"n":"Minnesota","r":6.0,"l":"6%","s":"Minn. Stat. § 334.01","t":"$6 on $100 for a year unless a different rate is contracted in writing."},{"n":"Mississippi","r":8.0,"l":"8%","s":"Miss. Code § 75-17-1","t":"Legal rate on all notes, accounts and contracts; actuarial method."},{"n":"Missouri","r":9.0,"l":"9%","s":"RSMo § 408.020","t":"On written contracts once due; on open accounts once due and payment is demanded."},{"n":"Montana","r":10.0,"l":"10%","s":"Mont. Code § 31-1-106","t":"On instruments of writing and settled accounts from the date the balance is ascertained."},{"n":"Nebraska","r":12.0,"l":"12%","s":"Neb. Rev. Stat. § 45-104","t":"Unsettled accounts accrue from the billing date if unpaid within 30 days."},{"n":"Nevada","r":8.75,"l":"8.75% (prime + 2)","s":"NRS § 99.040","t":"Prime rate at Nevada's largest bank + 2, reset each January 1 and July 1."},{"n":"New Hampshire","r":5.7,"l":"5.7% (2026)","s":"N.H. RSA § 336:1","t":"Set yearly by the state treasurer (26-week T-bill + 2); the same rate serves prejudgment and judgment interest."},{"n":"New Jersey","r":6.5,"l":"6.5% for $20,000+ (4.5% below)","s":"N.J. Ct. R. 4:42-11","t":"Court-rule rates for 2026: 6.5% on amounts of $20,000 or more, 4.5% below $20,000. No clean contract-silent statute — prejudgment interest is equitable."},{"n":"New Mexico","r":15.0,"l":"Up to 15% (ceiling)","s":"NMSA § 56-8-3","t":"Not more than 15% on money due by contract and settled accounts — a ceiling courts apply, not an automatic entitlement."},{"n":"New York","r":9.0,"l":"9%","s":"N.Y. CPLR 5004","t":"The 2022 amendment (2% + fed funds) covers consumer-debt judgments only; B2B contract claims remain at 9%."},{"n":"North Carolina","r":8.0,"l":"8%","s":"N.C.G.S. § 24-1","t":"The legal rate."},{"n":"North Dakota","r":6.0,"l":"6%","s":"N.D.C.C. § 47-14-05","t":"Unless a different written rate is agreed (capped by a T-bill-based formula, minimum 7%)."},{"n":"Ohio","r":7.0,"l":"7% (2026)","s":"Ohio R.C. § 1343.03(A)","t":"Tax commissioner's rate (federal short-term + 3, set each October); applies to book accounts and verbal contracts."},{"n":"Oklahoma","r":6.0,"l":"6%","s":"15 O.S. § 266","t":"In the absence of any contract as to the rate; parties may agree to any lawful rate."},{"n":"Oregon","r":9.0,"l":"9%","s":"ORS § 82.010","t":"On all moneys after they become due; open accounts bear interest from the date of the last item."},{"n":"Pennsylvania","r":6.0,"l":"6%","s":"41 P.S. § 202","t":"The legal rate whenever an obligation to pay interest names no rate."},{"n":"Rhode Island","r":12.0,"l":"12%","s":"R.I.G.L. § 6-26-1","t":"$12 on $100 for one year in business transactions unless expressly stipulated."},{"n":"South Carolina","r":8.75,"l":"8.75%","s":"S.C. Code § 34-31-20(A)","t":"On accounts stated and ascertained sums due; judgments use prime + 4 instead."},{"n":"South Dakota","r":12.0,"l":"Up to 12% (Category C)","s":"SDCL § 54-3-4 → § 54-3-16","t":"Where no rate is named, interest runs from incurrence at up to the Category C rate (12%)."},{"n":"Tennessee","r":10.0,"l":"Up to 10% (equitable)","s":"Tenn. Code § 47-14-123","t":"Prejudgment interest may be awarded in equity up to 10% — treat it as a ceiling, not a right."},{"n":"Texas","r":6.0,"l":"6%","s":"Tex. Fin. Code § 302.002","t":"Open accounts with no agreed rate, from the 30th day after the amount becomes due. An agreed business-purpose rate is capped at 28% a year (§ 303.009(c))."},{"n":"Utah","r":10.0,"l":"10%","s":"Utah Code § 15-1-1","t":"Absent a contract specifying a different rate."},{"n":"Vermont","r":12.0,"l":"12%","s":"9 V.S.A. § 41a","t":"Computed by the actuarial method."},{"n":"Virginia","r":6.0,"l":"6%","s":"Va. Code § 6.2-301","t":"Implied whenever there is an obligation to pay interest with no express rate."},{"n":"Washington","r":12.0,"l":"12%","s":"RCW § 19.52.010","t":"Where no different written rate is agreed."},{"n":"West Virginia","r":6.25,"l":"6.25% (2026)","s":"W.Va. Code § 56-6-31","t":"Set yearly by the courts (Fed discount + 2, bounded 4–9%); formally the judgment rate."},{"n":"Wisconsin","r":5.0,"l":"5%","s":"Wis. Stat. § 138.04","t":"The legal rate."},{"n":"Wyoming","r":7.0,"l":"7%","s":"Wyo. Stat. § 40-14-106","t":"If there is no agreement or provision of law for a different rate."}];
+  var BY = {};
+  STATES.forEach(function (s) { BY[s.n] = s; });
+  var $ = function (id) { return document.getElementById(id); };
+  function toNum(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(/[$,\s%×x]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function r2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function money(n) {
+    var neg = n < 0;
+    var v = Math.abs(r2(n)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (neg ? '-$' : '$') + v;
+  }
+  function pctTxt(n) {
+    if (!isFinite(n)) return '—';
+    return (Math.round(n * 1000) / 1000).toLocaleString('en-US', { maximumFractionDigits: 3 }) + '%';
+  }
+  function stateNow() { return BY[$('state').value] || STATES[0]; }
+  function isContractRate() {
+    var raw = String($('rate').value).trim();
+    var v = toNum(raw);
+    return raw !== '' && v > 0;
+  }
+  function interestFor(P, rate, days, comp) {
+    if (P <= 0 || rate <= 0 || days <= 0) return 0;
+    if (comp === 'monthly') {
+      var months = days / 365 * 12;
+      return P * (Math.pow(1 + rate / 1200, months) - 1);
+    }
+    return P * rate / 100 * days / 365;
+  }
+
+  var last = null;
+  function compute() {
+    var st = stateNow();
+    var P = Math.max(0, toNum($('amount').value));
+    var daysRaw = Math.max(0, toNum($('days').value));
+    var grace = Math.max(0, toNum($('grace').value));
+    var days = Math.max(0, daysRaw - grace);
+    var contract = isContractRate();
+    var rate = contract ? toNum($('rate').value) : st.r;
+    var comp = $('comp').value;
+    var flat = Math.max(0, toNum($('flat').value));
+    var interest = interestFor(P, rate, days, comp);
+    var effAnnual = comp === 'monthly' && rate > 0 ? (Math.pow(1 + rate / 1200, 12) - 1) * 100 : rate;
+    var daily = P * rate / 100 / 365;
+    var fee = interest + flat;
+    var totalDue = P + fee;
+    return { st: st, P: P, daysRaw: daysRaw, grace: grace, days: days, contract: contract, rate: rate,
+      comp: comp, flat: flat, interest: interest, effAnnual: effAnnual, daily: daily, fee: fee, totalDue: totalDue };
+  }
+
+  function render() {
+    var x = compute();
+    last = x;
+    var st = x.st;
+    $('rateHint').textContent = 'Leave blank to use the state legal rate: ' + pctTxt(st.r) + '.';
+    $('rate').setAttribute('placeholder', 'State default: ' + pctTxt(st.r));
+    $('heroVal').textContent = money(x.fee);
+    $('heroSub').innerHTML = '<b>' + x.days.toLocaleString('en-US') + ' days</b> at <b>' + pctTxt(x.rate) + '</b> a year (' + (x.contract ? 'contract rate' : 'state legal rate') + ') on <b>' + money(x.P) + '</b> — interest <b>' + money(x.interest) + '</b>' + (x.flat > 0 ? ' plus a <b>' + money(x.flat) + '</b> flat fee' : '') + '.';
+    $('tInterest').textContent = money(x.interest);
+    $('tFlat').textContent = money(x.flat);
+    $('tTotal').textContent = money(x.totalDue);
+    $('tDaily').textContent = money(x.daily);
+    $('tStateRate').textContent = pctTxt(st.r);
+    $('tRateUsed').textContent = pctTxt(x.rate);
+    $('tDays').textContent = x.days.toLocaleString('en-US');
+    $('stateNote').innerHTML = '<b>' + st.n + ' — ' + st.l + '</b> (' + st.s + '). ' + st.t +
+      (x.contract ? ' <b>Contract rate in use:</b> your typed ' + pctTxt(x.rate) + ' replaces the statutory rate; check that it is allowed by the contract and by state law.' : '');
+
+    var bd = '';
+    bd += '<tr><td>Invoice principal</td><td class="num">' + money(x.P) + '</td></tr>';
+    bd += '<tr><td>Annual rate (' + (x.contract ? 'contract' : 'state legal — ' + st.n) + ')</td><td class="num">' + pctTxt(x.rate) + '</td></tr>';
+    if (x.grace > 0) bd += '<tr><td>Grace period</td><td class="num">' + x.grace.toLocaleString('en-US') + ' days</td></tr>';
+    bd += '<tr><td>Days charged</td><td class="num">' + x.days.toLocaleString('en-US') + ' days</td></tr>';
+    bd += '<tr><td>Interest (' + (x.comp === 'monthly' ? 'monthly compounding, effective ' + pctTxt(x.effAnnual) + ' a year' : 'simple, 365-day year') + ')</td><td class="num">' + money(x.interest) + '</td></tr>';
+    if (x.flat > 0) bd += '<tr><td>Flat late fee (one time)</td><td class="num">' + money(x.flat) + '</td></tr>';
+    bd += '<tr class="total"><td>Total late fee</td><td class="num">' + money(x.fee) + '</td></tr>';
+    bd += '<tr class="total"><td>Total due (principal + late fee)</td><td class="num">' + money(x.totalDue) + '</td></tr>';
+    $('breakdownBody').innerHTML = bd;
+
+    var horizons = [30, 60, 90, 120, 180];
+    var hb = '';
+    horizons.forEach(function (d) {
+      var days = Math.max(0, d - x.grace);
+      var i = interestFor(x.P, x.rate, days, x.comp);
+      var isNow = Math.abs(d - x.daysRaw) < 0.5;
+      hb += '<tr' + (isNow ? ' class="hl"' : '') + '><td><b>' + d + ' days</b>' + (isNow ? ' <span class="badge">yours</span>' : '') + '</td><td class="num" data-label="Interest">' + money(i) + '</td><td class="num" data-label="Total due">' + money(x.P + i + x.flat) + '</td></tr>';
+    });
+    $('horizonBody').innerHTML = hb;
+  }
+
+  function summaryText() {
+    if (!last) return '';
+    var x = last;
+    return ['Invoice late fee (FreeToolBay, basis 2026-12-23)',
+      'State: ' + x.st.n + ' (' + x.st.s + ') — legal rate ' + x.st.l,
+      'Invoice ' + money(x.P) + ', ' + x.days + ' days charged, rate ' + pctTxt(x.rate) + ' (' + (x.contract ? 'contract' : 'state statutory') + '), ' + x.comp + ' interest',
+      'Interest: ' + money(x.interest) + (x.flat > 0 ? ' · Flat fee: ' + money(x.flat) : ''),
+      'Total late fee: ' + money(x.fee) + ' · Total due: ' + money(x.totalDue),
+      'Daily interest: ' + money(x.daily)
+    ].join('\n');
+  }
+  function copyText(txt, msgEl) {
+    var done = function () { msgEl.textContent = 'Copied to clipboard.'; setTimeout(function () { msgEl.textContent = ''; }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
+    } else { fallbackCopy(txt, done); }
+  }
+  function fallbackCopy(txt, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy'); document.body.removeChild(ta); done();
+    } catch (e) { /* ignore */ }
+  }
+
+  var DEFAULTS = { state: 'California', amount: '2500', days: '60', grace: '0', rate: '', comp: 'simple', flat: '0' };
+  function applyValues(v) { Object.keys(v).forEach(function (k) { $(k).value = v[k]; }); }
+  function applyExample() {
+    applyValues(DEFAULTS);
+    $('exampleMsg').textContent = 'Example loaded: a $2,500 invoice 60 days late in California at the 10% state legal rate.';
+    render();
+  }
+  function reset() {
+    applyValues(DEFAULTS);
+    $('exampleMsg').textContent = 'Fills a $2,500 California invoice 60 days late at the 10% state legal rate.';
+    render();
+  }
+
+  ['state', 'amount', 'days', 'grace', 'rate', 'comp', 'flat'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+  $('exampleBtn').addEventListener('click', applyExample);
+  $('resetBtn').addEventListener('click', reset);
+  $('copyBtn').addEventListener('click', function () { copyText(summaryText(), $('copyMsg')); });
+
+  var filter = $('stateFilter');
+  filter.addEventListener('input', function () {
+    var q = filter.value.trim().toLowerCase();
+    var rows = $('stateBody').querySelectorAll('tr');
+    for (var i = 0; i < rows.length; i++) {
+      var hay = rows[i].getAttribute('data-search') || '';
+      rows[i].hidden = q !== '' && hay.indexOf(q) === -1;
+    }
+  });
+
+  render();
+})();
+
+</script>
+</body>
+</html>

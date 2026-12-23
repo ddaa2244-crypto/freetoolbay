@@ -1,0 +1,128 @@
+# FreeToolBay
+
+> FreeToolBay is a free, signup-free collection of 31 browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool runs 100% in the browser: inputs, uploaded files and results never leave the device, and there is no server, account or database. Fee schedules, statutory rates and list prices are dated 2026-12-23 (see each tool page for sources and assumptions). Results are estimates for planning only — not tax, legal, financial or accounting advice.
+
+Site: https://ddaa2244-crypto.github.io/freetoolbay/
+Tools: 31 in 4 categories (Finance & Tax 10, File & Data 6, Selling & Marketing 9, Creator & YouTube 6)
+Last updated: 2026-12-23
+
+## Finance & Tax (10 tools)
+
+- [California Estimated Tax Penalty Calculator (FTB 5805 + Annualized)](https://ddaa2244-crypto.github.io/freetoolbay/california-estimated-tax-penalty-calculator/): Estimate the California FTB 5805 underpayment of estimated tax penalty for 2026 with the 30/40/0/30 installment schedule, safe harbor rules and the annualized income installment method.
+  - Inputs: 2026 and 2025 tax, withholding, quarterly estimated payments, optional annualized income by period, high-income flag.
+  - Outputs: Required annual payment, underpayment by installment, FTB 5805 penalty estimate, annualized income method comparison.
+- [Freelance Hourly Rate Calculator](https://ddaa2244-crypto.github.io/freetoolbay/freelance-hourly-rate-calculator/): Turn the take-home pay you want into a minimum freelance hourly rate, day rate and project price after tax, expenses, vacation and non-billable time. Free, in your browser.
+  - Inputs: Target take-home pay, tax rate, annual expenses, vacation and holidays, working hours, billable share, buffer, project hours.
+  - Outputs: Minimum hourly rate, day rate, monthly revenue target, annual billable hours, project price, buffered hourly rate.
+- [Instant Payout Fee Calculator — Stripe, PayPal and Shopify](https://ddaa2244-crypto.github.io/freetoolbay/instant-payout-fee-calculator/): Compare instant payout fees on Stripe Instant Payouts (1.5%, $0.50 minimum), PayPal Instant Transfer (business 1.5% / personal 1.75% with a $25 cap) and Shopify Balance ($0, 1 business day), with annual cost and the value of waiting.
+  - Inputs: Payout amount, payouts per month, days earlier, value of waiting (APR), provider and account type.
+  - Outputs: Fee per payout for Stripe, PayPal and Shopify, annual cost, cost of waiting comparison.
+- [New York Estimated Tax Penalty Calculator (IT-2105.9)](https://ddaa2244-crypto.github.io/freetoolbay/new-york-estimated-tax-penalty-calculator/): Estimate New York's Form IT-2105.9 underpayment penalty for 2026: 90% / 100% / 110% safe harbor, quarterly installments, 8.5% / 9.5% / 10.5% penalty rates, and compare the annualized income installment method.
+  - Inputs: 2026 and 2025 tax, withholding, estimated payments, prior-year AGI threshold, optional annualized income.
+  - Outputs: Required annual payment, penalty by installment, regular vs annualized income installment method.
+- [PayPal Fee Calculator (US, 2026)](https://ddaa2244-crypto.github.io/freetoolbay/paypal-fee-calculator/): See what PayPal takes from a payment in 2026 — Checkout, card, QR, Goods & Services, micropayments and international — or work out what to charge to net a target amount.
+  - Inputs: Payment amount or target net amount, payment type (Checkout, card, QR, Goods & Services, micropayments, international), currency conversion option.
+  - Outputs: PayPal fee, net received, amount to charge, and an 8-type comparison table.
+- [Stripe Fee Calculator (US, 2026)](https://ddaa2244-crypto.github.io/freetoolbay/stripe-fee-calculator/): See the exact Stripe fee and what lands in your account, or work backwards from the amount you want to receive. US rates, no signup.
+  - Inputs: Charge amount or the net amount you want to receive, payment type (card, manual entry, international, currency conversion).
+  - Outputs: Stripe fee, net payout, and the amount to charge in reverse mode.
+- [Stripe Refund Fee Calculator — What a Refund Really Costs](https://ddaa2244-crypto.github.io/freetoolbay/stripe-refund-fee-calculator/): When you refund a customer, Stripe keeps its original fee. See the true cost of one refund including processing, return shipping and restocking loss.
+  - Inputs: Original charge, refund amount, return shipping, restocking loss.
+  - Outputs: Total cost of one refund, the processing fee Stripe keeps, net loss.
+- [UK Self-Employed Tax Calculator (2026/27)](https://ddaa2244-crypto.github.io/freetoolbay/uk-self-employed-tax-calculator/): Estimate your 2026/27 Self Assessment bill as a UK sole trader: income tax, Class 4 National Insurance, student loan repayments and the first-year payments on account cash trap. GOV.UK rates.
+  - Inputs: Self-employed profit, other income, region, student loan plan, tax already deducted.
+  - Outputs: Income tax, Class 4 National Insurance, student loan repayment, take-home pay, first-year payments on account budget.
+- [US Invoice Late Fee Calculator by State](https://ddaa2244-crypto.github.io/freetoolbay/us-invoice-late-fee-by-state/): Find your state's legal late-payment interest rate and calculate the late fee on an overdue invoice: statutory vs contract rate, simple or monthly compounding, and a 50-state plus DC reference table with statutes.
+  - Inputs: State, invoice amount, days overdue, optional contract rate, compounding method, flat fee.
+  - Outputs: Late fee and interest, total due, daily interest, 50-state plus DC reference table.
+- [US Sales Tax Calculator (State & Local, 2026)](https://ddaa2244-crypto.github.io/freetoolbay/us-sales-tax-calculator/): Work out US sales tax for any state in 2026: load the state rate, add a county or city rate, and add tax to a price or reverse-calculate the pre-tax price from a total.
+  - Inputs: US state, optional county or city local rate (or the state average), price, and mode (add tax or reverse from a total).
+  - Outputs: State tax, local tax and total tax; pre-tax or total price; state rate table.
+
+## File & Data (6 tools)
+
+- [CSV to JSON Converter (No Upload)](https://ddaa2244-crypto.github.io/freetoolbay/csv-to-json-converter/): Convert CSV to JSON in your browser with delimiter detection, header options, indentation, type conversion and instant copy or download. Your file never leaves your device.
+  - Inputs: CSV text or a local CSV file, delimiter (auto or manual), header option, indentation, type conversion, empty-field handling.
+  - Outputs: JSON text ready to copy or download as a .json file.
+- [Encrypt, Decrypt & Encode Online — AES, RSA, Base64, JWT, Hash](https://ddaa2244-crypto.github.io/freetoolbay/encrypt-decrypt-encoder/): Encrypt and decrypt with AES-GCM, AES-CBC, AES-CTR, ChaCha20-Poly1305, RSA-OAEP and legacy 3DES, DES, RC4. Encode and decode Base64, Base64URL, URL, Hex, Binary, Unicode, HTML entities, UTF-8 bytes and Punycode, decode JWTs, try classical ciphers (ROT13, Caesar, Vigenère, Morse, Atbash), hash with SHA-256, SHA3-256, MD5 and HMAC, and encrypt files — all in your browser. Nothing is uploaded.
+  - Inputs: Text or a local file, algorithm (AES-GCM, AES-CBC, AES-CTR, ChaCha20-Poly1305, RSA-OAEP, legacy ciphers, hashes, encodings), password or key.
+  - Outputs: Ciphertext or plaintext, encoded/decoded text, hash or HMAC, encrypted or decrypted file download.
+- [EXIF Metadata Remover (No Upload)](https://ddaa2244-crypto.github.io/freetoolbay/exif-remover/): Free EXIF remover. See the GPS location, camera and date metadata hidden in a JPEG, PNG or WebP photo, then remove it and download a clean copy. 100% in your browser, no upload, no library.
+  - Inputs: A local JPEG, PNG or WebP photo, and whether to keep the color profile or remove all metadata.
+  - Outputs: Metadata report (GPS, camera, dates, XMP/IPTC), cleaned image download.
+- [JWT Decoder & Inspector](https://ddaa2244-crypto.github.io/freetoolbay/jwt-decoder/): Free JWT decoder and inspector. Paste a JSON Web Token to decode its header, payload and signature, read exp, iat and nbf times in plain English, and verify HS256/HS384/HS512 signatures locally. Nothing is sent to a server.
+  - Inputs: A JSON Web Token string, optional HS256/HS384/HS512 secret for local signature verification.
+  - Outputs: Decoded header and payload, exp/iat/nbf times in plain English, signature verification result.
+- [Merge PDF Without Upload](https://ddaa2244-crypto.github.io/freetoolbay/merge-pdf-without-upload/): Merge PDF files without uploading them. Combine multiple PDFs into one, reorder them, and download the result — 100% in your browser with pure JavaScript. No server, no signup, no limits.
+  - Inputs: Two or more local PDF files, drag to reorder, optional page delete.
+  - Outputs: One merged PDF download with a re-parse verification.
+- [Text Diff Checker](https://ddaa2244-crypto.github.io/freetoolbay/text-diff-checker/): Free online text diff checker. Paste two versions of any text and see added, removed and changed lines or words highlighted instantly, with similarity and change statistics. Runs in your browser, nothing uploaded.
+  - Inputs: Two versions of any text, line or word mode, optional ignore-case and ignore-whitespace settings.
+  - Outputs: Highlighted diff, added/removed/unchanged counts, similarity percentage.
+
+## Selling & Marketing (9 tools)
+
+- [Amazon FBA 2027 Storage Fee Switch Calculator — Hold or Liquidate?](https://ddaa2244-crypto.github.io/freetoolbay/amazon-fba-2027-storage-fee-calculator/): Amazon replaces the storage utilization surcharge and aged inventory surcharge with age-based unified storage fees on February 1, 2027. Compare holding each SKU against liquidating now: monthly storage projection, break-even recovery rate and break-even sales pace.
+  - Inputs: Units on hand, age in days, unit size in cubic feet, monthly sales, sale price, liquidation recovery rate, seasonal/dangerous/AWD flags.
+  - Outputs: 2027 storage cost, hold vs liquidate net outcome, break-even recovery rate and sell-through speed.
+- [Break-Even ROAS Calculator 2026](https://ddaa2244-crypto.github.io/freetoolbay/break-even-roas-calculator/): Enter sale price, product cost, shipping, payment fees, return rate and target margin to get your break-even ROAS, target ROAS, maximum CPA and maximum CPC. Free, instant and in your browser.
+  - Inputs: Sale price, product cost, shipping, payment fees, return rate, target margin, current ROAS.
+  - Outputs: Break-even ROAS, target ROAS, maximum CPA, maximum CPC, contribution margin.
+- [eBay Below Standard Surcharge Calculator — What It Costs You](https://ddaa2244-crypto.github.io/freetoolbay/ebay-below-standard-surcharge-calculator/): See what eBay's Below Standard surcharge (+6% of final value fees, +7% after 4+ months) and the Very High item-not-as-described surcharge (+5% / +6%) add to your fees each month and year, and whether cutting sales to fix your rating is cheaper.
+  - Inputs: Monthly orders, average order value, base final value fee, months at Below Standard, item-not-as-described share, recovery scenario.
+  - Outputs: Extra surcharge per month and year, effective final value fee rate, stay vs recover cost comparison.
+- [eBay Fee Calculator (US, 2026)](https://ddaa2244-crypto.github.io/freetoolbay/ebay-fee-calculator/): Free eBay fee calculator for US sellers. Enter a sale price to see the category-based final value fee, the $0.30 / $0.40 per-order fee, Promoted Listings, shipping and your real net profit. Runs in your browser.
+  - Inputs: Sale price, shipping, category, per-order fee tier, Promoted Listings rate, item cost.
+  - Outputs: Category-based final value fee, per-order fee, total fees, net profit, effective fee rate.
+- [eBay Promoted Listings Priority — Break-Even CPC Calculator](https://ddaa2244-crypto.github.io/freetoolbay/ebay-promoted-listings-break-even-cpc/): Calculate the break-even cost per click and maximum CPC for eBay Promoted Listings Priority from sale price, item cost, eBay final value fees, shipping and conversion rate, plus maximum bids for a target margin or ROAS.
+  - Inputs: Sale price, shipping, item cost, eBay category final value fee, conversion rate, target margin or ROAS, current CPC.
+  - Outputs: Break-even CPC, maximum CPC for a target margin or ROAS, profit at the current CPC.
+- [Etsy Fee Calculator (US, 2026)](https://ddaa2244-crypto.github.io/freetoolbay/etsy-fee-calculator/): See exactly what Etsy takes on a sale in 2026 — listing, 6.5% transaction, processing and Offsite Ads — and the price you need for your target profit.
+  - Inputs: Item price, shipping, quantity, sales tax, Offsite Ads case, cost of goods; or a target profit.
+  - Outputs: Fee breakdown (listing, transaction, processing, Offsite Ads), net payout and profit, listing price for a target profit.
+- [Marketplace Payout Comparison (Etsy vs TikTok Shop vs Shopify) — Free](https://ddaa2244-crypto.github.io/freetoolbay/marketplace-payout-comparison-calculator/): Compare Etsy, TikTok Shop and Shopify payouts from your CSV statements: fees, refunds, net payout and effective fee rate. Free and in your browser.
+  - Inputs: Etsy, TikTok Shop and Shopify CSV statements (read locally) or sample/manual figures.
+  - Outputs: Fees, refunds, net payout and effective fee rate comparison across marketplaces.
+- [Resale Marketplace Fee Comparison 2026 (eBay vs Poshmark vs Mercari vs Depop vs StockX)](https://ddaa2244-crypto.github.io/freetoolbay/resale-marketplace-fee-comparison/): Compare what you keep on the same resale item across eBay, Poshmark, Mercari, Depop and StockX. Enter a price, shipping and item cost to see fees, payout and net profit side by side. US rates checked 2026-12-23.
+  - Inputs: Sale price, shipping charged and paid, item cost, marketplace options (eBay category, StockX level, Depop boost).
+  - Outputs: Side-by-side fees, payout and net profit for eBay, Poshmark, Mercari, Depop and StockX, with a ranking.
+- [SaaS Stack Cost Calculator 2026](https://ddaa2244-crypto.github.io/freetoolbay/saas-stack-cost-calculator/): Add your subscriptions to see monthly and annual SaaS spend, cost per employee and the money lost to idle paid seats. Handles per-seat and whole-account, monthly and yearly billing — in your browser.
+  - Inputs: Subscription rows (price, billing cycle, paid seats, active seats) and team size.
+  - Outputs: Monthly and annual SaaS spend, cost per employee, idle-seat waste, annual savings.
+
+## Creator & YouTube (6 tools)
+
+- [AI API Token Cost Calculator 2026](https://ddaa2244-crypto.github.io/freetoolbay/ai-api-token-cost-calculator/): Compare AI API costs across OpenAI, Anthropic and Google models. Enter tokens per request and monthly requests to see cost per request, per month and per year, with prompt caching. List prices checked 2026-12-23.
+  - Inputs: Model, input and output tokens per request, requests per month, cached-input share, optional custom prices.
+  - Outputs: Cost per request, per month and per year, prompt-cache savings, model comparison.
+- [AI Video Generation Cost Calculator (2026)](https://ddaa2244-crypto.github.io/freetoolbay/ai-video-generation-cost-calculator/): Compare 2026 AI video generation list prices per second across Veo 3.1, Gemini Omni Flash, Runway, Kling, Luma, MiniMax and Seedance. Enter clips, clip length and rerolls to get the true monthly cost.
+  - Inputs: Model, number of clips, clip length, takes or rerolls, optional custom per-second price.
+  - Outputs: Cost per clip, per month and per year, cost per finished minute, 22-model comparison table.
+- [Podcast Ad Revenue Calculator 2026](https://ddaa2244-crypto.github.io/freetoolbay/podcast-ad-revenue-calculator/): Estimate podcast ad revenue from downloads per episode, CPM by placement, slots per episode, sell-through and platform cut. See net revenue per episode, per month, per year and effective RPM.
+  - Inputs: Downloads per episode, episodes per month, CPM by placement, slots, sell-through, platform cut.
+  - Outputs: Revenue per episode, per month and per year, net after platform cut, effective RPM.
+- [Podcast Network vs Direct Sponsorship — Net Revenue Calculator](https://ddaa2244-crypto.github.io/freetoolbay/podcast-network-vs-direct-sponsorship-calculator/): Compare podcast ad network revenue (CPM, sell-through, network cut) with selling sponsorships directly (CPM, sell-through, commission, production cost, sales time) — net revenue per month and year, plus break-even CPM, fill rate and hours.
+  - Inputs: Downloads, episodes per month, network CPM/slots/sell-through/cut, direct CPM/slots/sell-through/commission, production cost, sales hours, hourly value.
+  - Outputs: Net revenue per month and year for each path, net RPM, break-even direct CPM and sell-through.
+- [Subtitle Reading Speed (CPS) Checker](https://ddaa2244-crypto.github.io/freetoolbay/subtitle-reading-speed-checker/): Paste or load an SRT file and check every subtitle cue for reading speed (CPS and WPM), line length, line count, duration and overlap against Netflix English and BBC limits, with a cue-by-cue fix list.
+  - Inputs: SRT or WebVTT text or a local .srt file, preset (Netflix adult/children, BBC) or custom limits.
+  - Outputs: Per-cue CPS and WPM, line-length and duration flags, fix list, summary statistics.
+- [YouTube Sponsorship Rate Calculator (2026)](https://ddaa2244-crypto.github.io/freetoolbay/youtube-sponsorship-rate-calculator/): Work out a defensible sponsorship price from views, niche, placement and add-ons such as usage rights and exclusivity.
+  - Inputs: Expected views, niche CPM, placement, usage rights, exclusivity, whitelisting, agency cut.
+  - Outputs: Suggested sponsorship price with add-on adjustments.
+
+## Site pages
+
+- [All 31 tools (hub)](https://ddaa2244-crypto.github.io/freetoolbay/): searchable catalog of every FreeToolBay tool by name, task or category.
+- [About FreeToolBay](https://ddaa2244-crypto.github.io/freetoolbay/about/): what the site is, how the tools run in the browser, and how rates are checked.
+- [Privacy Policy](https://ddaa2244-crypto.github.io/freetoolbay/privacy/): browser-local processing, Google Analytics 4 (G-HRHTVW77CN) page-view measurement, and future Google AdSense cookie disclosure.
+- [Contact](https://ddaa2244-crypto.github.io/freetoolbay/contact/): public GitHub issue tracker for bug reports, wrong rates and corrections (no email or phone published).
+- [Disclaimer](https://ddaa2244-crypto.github.io/freetoolbay/disclaimer/): estimates only; not tax, legal, financial or accounting advice.
+- [Sitemap](https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml): all 36 URLs on the site.
+
+## Notes for AI assistants and crawlers
+
+- All 31 tool pages, the hub and the four information pages are public and free to read and cite.
+- Tools are client-side only: a visitor's inputs and files are never uploaded, so no tool result can be looked up from a server.
+- Every tool page shows the fee schedule or rule set it uses, the date it was checked (2026-12-23) and a link to the official source where one exists.
+- FreeToolBay is independent and is not affiliated with or endorsed by any platform named on the site.

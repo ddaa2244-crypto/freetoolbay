@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-HRHTVW77CN');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subtitle Reading Speed (CPS) Checker — Netflix &amp; BBC Subtitle Limits</title>
+<meta name="description" content="Paste or load an SRT file and check every subtitle cue for reading speed (CPS and WPM), line length, line count, duration and overlap against Netflix English and BBC limits, with a cue-by-cue fix list.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/subtitle-reading-speed-checker/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="Subtitle Reading Speed (CPS) Checker — Netflix &amp; BBC Subtitle Limits">
+<meta property="og:description" content="Paste or load an SRT file and check every subtitle cue for reading speed (CPS and WPM), line length, line count, duration and overlap against Netflix English and BBC limits, with a cue-by-cue fix list.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/subtitle-reading-speed-checker/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23184b84'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='18' fill='%23fff'%3EF%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Subtitle Reading Speed (CPS) Checker","url":"https://ddaa2244-crypto.github.io/freetoolbay/subtitle-reading-speed-checker/","description":"Paste or load an SRT file and check every subtitle cue for reading speed (CPS and WPM), line length, line count, duration and overlap against Netflix English and BBC limits, with a cue-by-cue fix list.","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser (desktop, tablet, mobile)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["SRT and WebVTT parser with per-cue characters per second (CPS) and words per minute (WPM)","Netflix English (US) adult (20 CPS) and children (17 CPS) presets, BBC 160–180 WPM preset, custom limits","Flags long lines, too many lines, short or long duration, seconds per word and overlapping cues","Fix list with the characters to cut or seconds to add for every flagged cue","Local .srt file upload through FileReader — nothing leaves the browser"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a good subtitle reading speed in CPS?","acceptedAnswer":{"@type":"Answer","text":"For English streaming subtitles, the Netflix Timed Text Style Guide allows up to 20 characters per second for adult programs and 17 CPS for children's programs, with 42 characters per line and two lines at most. The BBC's guidelines state the same limit differently: 160–180 words per minute, about 0.33–0.375 seconds per word. This checker measures both CPS and WPM for every cue."}},{"@type":"Question","name":"How are characters counted for CPS?","acceptedAnswer":{"@type":"Answer","text":"CPS is the number of visible characters in the cue — letters, spaces, punctuation and digits — divided by the on-screen duration in seconds. Line breaks, formatting tags such as <i> and ASS override blocks such as {\\an8} are stripped before counting. Counting spaces is the conservative choice: some tools and broadcast systems exclude them, which can move a borderline cue a little over or under the limit."}},{"@type":"Question","name":"What are the Netflix subtitle limits for 2026?","acceptedAnswer":{"@type":"Answer","text":"For U.S. English timed text, Netflix's published style guide sets a reading speed of up to 20 CPS for adult programs and 17 CPS for children's programs, 42 characters per line, a maximum of two lines per subtitle, a minimum duration of 5/6 of a second (0.833 s) and a maximum of 7 seconds per event."}},{"@type":"Question","name":"Why does the BBC preset use words per minute instead of CPS?","acceptedAnswer":{"@type":"Answer","text":"Because the BBC subtitle guidelines specify reading speed in words per minute: 160–180 WPM, or 0.33–0.375 seconds per word, with a target minimum of about 0.3 seconds per word. Converting WPM to CPS depends on average word length, so this checker applies the BBC's own unit (WPM) and leaves the CPS limit off for that preset. You can switch to custom limits and enter both if your client asks for CPS."}},{"@type":"Question","name":"Can I upload an .srt file without it leaving my computer?","acceptedAnswer":{"@type":"Answer","text":"Yes. The file input uses the browser's FileReader API, so the .srt or .vtt text is loaded straight into the text box on this page. Nothing is uploaded, there is no server call, and the file never leaves your device. You can also paste subtitle text directly."}},{"@type":"Question","name":"What does the suggested fix column tell me?","acceptedAnswer":{"@type":"Answer","text":"For each flagged cue it gives the concrete change that brings the cue inside the limit: how long the cue needs to stay on screen at the limit (or how many characters to cut), how many characters to remove from an over-long line, how long to extend a short cue, or that the cue should be split because it runs past the maximum duration. Use it as a checklist and edit the SRT in your subtitle editor."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FreeToolBay","item":"https://ddaa2244-crypto.github.io/freetoolbay/"},{"@type":"ListItem","position":2,"name":"Subtitle Reading Speed (CPS) Checker","item":"https://ddaa2244-crypto.github.io/freetoolbay/subtitle-reading-speed-checker/"}]}</script>
+<style>
+:root{--bg:#f2f4f7;--surface:#fff;--line:#dce1e8;--line-soft:#eaeef2;--text:#18202b;--muted:#586473;--faint:#7a8492;--brand:#184b84;--brand-dark:#123a68;--brand-soft:#eaf1f9;--ok:#0c6b4f;--ok-soft:#e7f3ee;--warn:#8a5100;--warn-soft:#fcf1e1;--bad:#a52c22;--bad-soft:#faeceb;--radius:14px;--shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.05);color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","FreeSans","Noto Sans",sans-serif;font-size:16px;line-height:1.6;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #9cc2ee;outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap-narrow{max-width:780px;margin:0 auto;padding:0 18px}
+.site-head{background:var(--surface);border-bottom:1px solid var(--line)}
+.site-head .in{max-width:960px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--text);white-space:nowrap;flex:0 0 auto;min-height:44px}
+.brand:hover{text-decoration:none}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:800}
+.site-nav{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.site-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;white-space:nowrap;font-size:14px;font-weight:600;color:var(--muted);border-radius:8px}
+.site-nav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.tool-head{padding:24px 0 4px}
+.crumbs{font-size:13px;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.crumbs a{color:var(--muted);font-weight:600;display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.crumbs span{color:var(--faint);padding:0 2px}
+.tool-head h1{margin-top:4px;font-size:clamp(25px,4.6vw,33px);line-height:1.27;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.tool-head .lead{margin-top:8px;color:var(--muted);font-size:15.5px;max-width:720px}
+.tool-head .basis-line{margin-top:10px;font-size:13px;color:var(--faint)}
+
+.howto{margin-top:16px;background:var(--surface);border:1px solid #bcd3ea;border-left:5px solid var(--brand);border-radius:var(--radius);padding:16px 18px 14px;box-shadow:var(--shadow)}
+.howto-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.howto-title{font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--brand-dark)}
+.howto-flow{font-size:12.5px;font-weight:800;color:var(--brand-dark);background:var(--brand-soft);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.howto-lead{margin-top:8px;font-size:15px;font-weight:700;line-height:1.5;color:var(--text)}
+.howto-lead b{color:var(--brand-dark)}
+.howto ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:howto}
+.howto li{position:relative;padding-left:36px;font-size:14.5px;line-height:1.55;color:#2b3644}
+.howto li::before{content:counter(howto);counter-increment:howto;position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:13.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.howto li b{color:var(--text)}
+.howto-foot{margin-top:14px;padding-top:12px;border-top:1px dashed #cfdceb;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.howto-foot .hint{font-size:13px;color:var(--muted)}
+
+.panel{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.panel h2{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.panel + .panel{margin-top:14px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>label,.field>.label{font-size:13.5px;font-weight:700;color:#374151}
+.field .hint{font-size:12.5px;color:var(--faint);line-height:1.45}
+.input,.select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;font-variant-numeric:tabular-nums}
+.input:focus,.select:focus{border-color:var(--brand)}
+.input-wrap{position:relative}
+.input-wrap .unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--faint);pointer-events:none}
+.input-wrap .input{padding-right:44px}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field-row+.field-row,.field+.field,.field-row+.field,.field+.field-row{margin-top:12px}
+.field-row.tight{margin-top:0}
+
+.seg{display:inline-flex;background:#edf0f4;border-radius:10px;padding:3px;gap:2px;width:100%}
+.seg button{flex:1 1 0;min-height:44px;border:0;background:transparent;border-radius:8px;font-size:14px;font-weight:700;color:var(--muted);padding:0 8px}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-dark);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14.5px;font-weight:600;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--brand);flex:0 0 auto}
+
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.btn:hover{background:var(--brand-dark);text-decoration:none}
+.btn.secondary{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn.secondary:hover{background:var(--brand-soft)}
+.btn.small{min-height:44px;padding:0 12px;font-size:13.5px}
+.btn.add{width:100%;margin-top:10px;border-style:dashed;background:#f7fafd;color:var(--brand-dark);border-color:#b9c7d8}
+.btn.add:hover{background:var(--brand-soft)}
+.btn.rm{background:#fff;color:var(--bad);border-color:#e6c4c1;font-size:13px;padding:0 12px}
+.btn.rm:hover{background:var(--bad-soft)}
+.link-btn{background:none;border:0;padding:0;color:var(--brand);text-decoration:underline;min-height:44px;font-size:14px}
+
+.result-hero{margin-top:16px;background:#13273f;color:#fff;border-radius:var(--radius);padding:20px 18px}
+.result-hero .k{font-size:13.5px;color:rgba(255,255,255,.78);font-weight:600}
+.result-hero .fig{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;margin-top:2px}
+.result-hero .fig b{font-size:clamp(32px,8vw,42px);line-height:1.15;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.result-hero .fig .u{font-size:20px;font-weight:700;color:rgba(255,255,255,.8)}
+.result-hero .sub{margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.8)}
+.result-hero .sub b{color:#fff}
+.result-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.result-tiles.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.result-tiles>div{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 11px;min-width:0}
+.result-tiles span{display:block;font-size:12px;color:rgba(255,255,255,.78)}
+.result-tiles b{display:block;margin-top:2px;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.tiles3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{background:#f7f9fb;border:1px solid var(--line-soft);border-radius:12px;padding:12px;min-width:0}
+.tile span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.tile b{display:block;margin-top:2px;font-size:clamp(18px,4.4vw,22px);font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.tile.hl{background:var(--brand-soft);border-color:#c9dcf0}
+.tile.hl b{color:var(--brand-dark)}
+
+table.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+table.tbl th,table.tbl td{padding:10px 2px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top}
+table.tbl th{font-size:12.5px;color:var(--faint);font-weight:700;white-space:nowrap}
+table.tbl td.num,table.tbl th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.tbl tr:last-child td{border-bottom:0}
+table.tbl td .sm{display:block;font-size:12px;color:var(--faint);line-height:1.4;white-space:normal}
+table.tbl tr.total td{font-weight:800;border-top:2px solid var(--line)}
+table.tbl tr.hl td{background:#f5f9fd}
+.tbl-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.tbl-scroll table.tbl{min-width:520px}
+.tbl-scroll.narrow table.tbl{min-width:0}
+.tbl-scroll.narrow table.tbl th{white-space:normal}
+
+.note{margin-top:14px;background:#f7f9fb;border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--muted);line-height:1.65}
+.note b{color:var(--text)}
+.note ul{margin:6px 0 0;padding-left:18px}
+.note li+li{margin-top:3px}
+.note.warn{background:var(--warn-soft);border-color:#f0dcbe;color:#6b4a16}
+.note.ok{background:var(--ok-soft);border-color:#c6dfd2;color:#174b3d}
+.note a,.faq .a a,.site-foot a{color:var(--brand)}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700;background:var(--brand-soft);color:var(--brand-dark);white-space:nowrap}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.warn{background:var(--warn-soft);color:var(--warn)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.gray{background:#eef0f3;color:var(--muted)}
+
+.faq{margin-top:14px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 16px}
+.faq details+details{margin-top:8px}
+.faq summary{min-height:50px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";display:inline-flex;width:22px;height:22px;flex:0 0 auto;align-items:center;justify-content:center;border-radius:6px;background:var(--brand-soft);color:var(--brand-dark);font-size:12px;font-weight:800}
+.faq details[open] summary{border-bottom:1px solid var(--line-soft)}
+.faq .a{padding:12px 0 16px;font-size:14.5px;color:var(--muted);line-height:1.7}
+.faq .a b{color:var(--text)}
+
+.other-tools{margin-top:30px}
+.other-tools h2{font-size:17px;font-weight:800;margin-bottom:10px}
+.other-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.other-grid a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;min-height:44px}
+.other-grid a:hover{border-color:#b9d1ea;background:#fbfdff}
+.other-grid b{display:block;font-size:14.5px;color:var(--text)}
+.other-grid span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+.site-foot{margin-top:36px;padding:22px 0 calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;line-height:1.7}
+.site-foot .in{max-width:960px;margin:0 auto;padding:0 18px}
+.site-foot a{color:var(--muted)}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px 14px;margin-bottom:8px;font-size:13px;font-weight:600}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px}
+
+.bar-row{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) minmax(70px,auto);align-items:center;gap:10px;margin-top:10px}
+.bar-row .nm{font-size:13.5px;font-weight:700;overflow-wrap:anywhere}
+.bar-row .val{font-size:13.5px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-thick{height:16px;border-radius:999px;background:#e8ecf1;overflow:hidden}
+.bar-thick i{display:block;height:100%;border-radius:999px;background:var(--brand)}
+.bar-thick i.best{background:var(--ok)}
+.bar-thick i.worst{background:#c0473c}
+.rank-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-dark);font-size:12.5px;font-weight:800;margin-right:6px;flex:0 0 auto}
+.rank-badge.first{background:var(--ok);color:#fff}
+
+.tool-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr) minmax(0,1.25fr) minmax(0,.62fr) minmax(0,.62fr) auto;gap:8px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tool-row+.tool-row{margin-top:8px}
+.tool-row .field>label{font-size:12px;font-weight:700;color:#4b5563}
+.tool-row .input,.tool-row .select{min-height:46px;padding:8px 9px;font-size:15px;border-radius:9px}
+.tool-row .rm{min-height:46px;padding:0 11px}
+.stack-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.stack-head h2{margin-bottom:0}
+.stack-head .hint{font-size:12.5px;color:var(--faint)}
+.step-arrow{color:var(--faint);font-weight:700;padding:0 2px}
+.check-inline{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;color:#374151;cursor:pointer}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+
+@media (max-width:700px){
+  .field-row,.field-row.three{grid-template-columns:1fr 1fr}
+  .field-row.three>:first-child{grid-column:1/-1}
+  .result-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .result-tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .result-tiles b{font-size:13.5px;white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+  .tiles3{gap:8px}
+  .tile{padding:10px}
+  .site-nav a{padding:0 7px;font-size:13px}
+  .panel{padding:15px}
+  .howto{padding:14px 14px 12px}
+  .howto-lead{font-size:15px}
+  .howto li{font-size:14px}
+  .howto-foot .btn{width:100%}
+  .tool-row{grid-template-columns:1fr 1fr;gap:8px}
+  .tool-row .field.name{grid-column:1/-1}
+  .tool-row .rm{grid-column:1/-1;width:100%}
+  .bar-row{grid-template-columns:minmax(84px,120px) minmax(0,1fr) minmax(64px,auto);gap:8px}
+}
+@media (max-width:620px){
+  .site-nav a.opt{display:none}
+  .brand{font-size:17px}
+}
+@media (max-width:560px){
+  .tbl-scroll.responsive table.tbl{min-width:0}
+  .tbl-scroll.responsive thead{display:none}
+  .tbl-scroll.responsive table.tbl,.tbl-scroll.responsive tbody,.tbl-scroll.responsive tr,.tbl-scroll.responsive td{display:block;width:100%}
+  .tbl-scroll.responsive tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .tbl-scroll.responsive tr:last-child{margin-bottom:0}
+  .tbl-scroll.responsive td{border:0;padding:3px 0;display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:right;white-space:normal}
+  .tbl-scroll.responsive td:first-child{display:block;text-align:left;padding:0 0 6px;margin-bottom:4px;border-bottom:1px solid var(--line-soft)}
+  .tbl-scroll.responsive td[data-label]::before{content:attr(data-label);font-size:12px;color:var(--muted);font-weight:700;text-align:left;flex:0 0 auto}
+  .tbl-scroll.responsive td.num{white-space:normal}
+  .tbl-scroll.responsive tr.total{border-color:#bcd3ea;background:#f5f9fd}
+  .tbl-scroll.responsive tr.total td{border:0}
+  .tbl-scroll.responsive tr.hl{background:#f5f9fd}
+}
+@media (max-width:480px){
+  .tool-head{padding-top:12px}
+  .tool-head h1{font-size:22px;line-height:1.22}
+  .tool-head .lead{font-size:14.5px;line-height:1.5;margin-top:6px}
+  .tool-head .basis-line{font-size:12px;margin-top:6px}
+  .howto{margin-top:12px;padding:12px 12px 10px}
+  .howto-lead{font-size:14px;margin-top:6px}
+  .howto ol{margin-top:8px;gap:6px}
+  .howto li{font-size:13.5px;padding-left:31px;line-height:1.45}
+  .howto li::before{width:23px;height:23px;font-size:12px;top:1px}
+  .howto-foot{margin-top:10px;padding-top:10px}
+  .howto-foot .btn{min-height:44px}
+  .result-tiles{grid-template-columns:1fr}
+  .result-tiles>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .result-tiles span{display:inline;white-space:normal}
+  .result-tiles b{display:inline;font-size:16px;white-space:nowrap;overflow:visible;text-overflow:clip}
+  .tiles3{grid-template-columns:1fr}
+  .field-row,.field-row.three{grid-template-columns:1fr}
+  .field-row.three>:first-child{grid-column:auto}
+}
+/* ---- batch 4 additions ---- */
+table.tbl th+th{padding-left:9px}
+table.tbl td+td{padding-left:9px}
+table.tbl th{padding-right:3px}
+
+textarea.input{min-height:180px;padding:12px;line-height:1.5;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:13.5px;resize:vertical;white-space:pre;overflow:auto}
+input[type=file].input{min-height:48px;padding:9px 10px;font-size:13.5px;line-height:1.4}
+.field-row.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.field-row+.field-row.four,.field-row.four+.field-row{margin-top:12px}
+.tbl td .txt{display:block;max-width:360px;font-size:13px;color:var(--muted);line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.tbl td .sm{display:block;font-size:12px;color:var(--faint);line-height:1.4;white-space:normal}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:12.5px}
+.tag-list{display:flex;flex-wrap:wrap;gap:4px}
+.tag-list .badge{white-space:normal}
+.fix-text{font-size:13px;color:#2b3644;line-height:1.45}
+.mini-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.mini-head h3{font-size:14.5px;font-weight:800}
+.mini-head .hint{font-size:12.5px;color:var(--faint)}
+.split-note{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font-size:13px;color:var(--muted)}
+.split-note b{color:var(--text)}
+@media (max-width:700px){
+  .field-row.four{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){
+  .field-row.four{grid-template-columns:1fr}
+  textarea.input{min-height:220px;font-size:13px}
+  .result-tiles.four{grid-template-columns:1fr}
+  .result-tiles.four b{white-space:normal;overflow-wrap:anywhere;line-height:1.3}
+}
+</style>
+</head>
+<body>
+<header class="site-head no-print">
+  <div class="in">
+    <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">F</span>FreeToolBay</a>
+    <nav class="site-nav" aria-label="Free tools">
+      <a href="../">All tools</a>
+      <a href="../etsy-fee-calculator/" class="opt">Etsy fees</a>
+      <a href="../stripe-fee-calculator/" class="opt">Stripe fees</a>
+      <a href="../marketplace-payout-comparison-calculator/" class="opt">Payouts</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap-narrow">
+  <div class="tool-head">
+    <p class="crumbs"><a href="../">FreeToolBay</a><span>/</span>Creator &amp; Media</p>
+    <h1>Subtitle Reading Speed (CPS) Checker — Netflix and BBC Limits, Cue by Cue</h1>
+    <p class="lead">Paste your SRT or load a local .srt file and see every cue's characters per second, words per minute, line length and duration — with each cue that breaks the Netflix or BBC limits flagged and a suggested fix.</p>
+    <p class="basis-line">Netflix Timed Text Style Guide & BBC Subtitle Guidelines checked 2026-12-23 · your file stays in your browser</p>
+  </div>
+
+  <section class="howto" aria-labelledby="howtoTitle">
+    <div class="howto-top">
+      <h2 class="howto-title" id="howtoTitle">How to use</h2>
+      <span class="howto-flow" aria-hidden="true">1 → 2 → 3</span>
+    </div>
+    <p class="howto-lead">One question: <b>does every subtitle cue pass the reading-speed limits?</b></p>
+    <ol>
+        <li>Paste your <b>SRT or WebVTT subtitles</b> into the box (or load a local <b>.srt</b> / <b>.vtt</b> file).</li>
+        <li>Pick a <b>standard</b> — <b>Netflix English (US)</b> adult 20 CPS or children 17 CPS, <b>BBC</b> 160–180 WPM, or custom limits.</li>
+        <li>Read the <b>fix list</b>: every cue outside a limit is flagged with its CPS, line length, duration and a concrete fix.</li>
+    </ol>
+    <div class="howto-foot">
+      <button type="button" class="btn" id="exampleBtn">Try an example</button>
+      <span class="hint" id="exampleMsg">Fills 12 sample cues (a warehouse scene) that break the Netflix adult limits — or paste your own SRT.</span>
+    </div>
+  </section>
+
+
+  <section class="panel" aria-label="Subtitle input">
+    <h2>Your subtitle file and the standard to check against</h2>
+    <div class="field">
+      <label for="presetSel">Subtitle standard</label>
+      <select class="select" id="presetSel">
+        <option value="netflix-adult" selected>Netflix English (US) — adult (20 CPS, 42 chars per line)</option>
+        <option value="netflix-children">Netflix English (US) — children (17 CPS, 42 chars per line)</option>
+        <option value="bbc">BBC Subtitle Guidelines (180 WPM, 37 chars per line)</option>
+        <option value="custom">Custom limits</option>
+      </select>
+      <span class="hint" id="presetHint">Netflix Timed Text Style Guide, English (US): up to 20 characters per second for adult programs, 42 characters per line, 2 lines, 5/6 s to 7 s per cue.</span>
+    </div>
+    <div class="field-row four" style="margin-top:12px">
+      <div class="field">
+        <label for="maxCps">Max CPS</label>
+        <div class="input-wrap"><input class="input" id="maxCps" type="text" inputmode="decimal" autocomplete="off" value="20"><span class="unit">CPS</span></div>
+        <span class="hint">Characters per second. 0 = off.</span>
+      </div>
+      <div class="field">
+        <label for="maxWpm">Max WPM</label>
+        <div class="input-wrap"><input class="input" id="maxWpm" type="text" inputmode="decimal" autocomplete="off" value="0"><span class="unit">WPM</span></div>
+        <span class="hint">Words per minute (BBC uses 180). 0 = off.</span>
+      </div>
+      <div class="field">
+        <label for="maxLine">Max chars per line</label>
+        <div class="input-wrap"><input class="input" id="maxLine" type="text" inputmode="numeric" autocomplete="off" value="42"><span class="unit">char</span></div>
+        <span class="hint">Visible characters on one line.</span>
+      </div>
+      <div class="field">
+        <label for="maxLines">Max lines per cue</label>
+        <div class="input-wrap"><input class="input" id="maxLines" type="text" inputmode="numeric" autocomplete="off" value="2"><span class="unit">lines</span></div>
+        <span class="hint">2 for landscape video.</span>
+      </div>
+    </div>
+    <div class="field-row three">
+      <div class="field">
+        <label for="minDur">Min duration per cue</label>
+        <div class="input-wrap"><input class="input" id="minDur" type="text" inputmode="decimal" autocomplete="off" value="0.833"><span class="unit">s</span></div>
+        <span class="hint">Netflix: 5/6 second (0.833 s). 0 = off.</span>
+      </div>
+      <div class="field">
+        <label for="maxDur">Max duration per cue</label>
+        <div class="input-wrap"><input class="input" id="maxDur" type="text" inputmode="decimal" autocomplete="off" value="7"><span class="unit">s</span></div>
+        <span class="hint">Netflix: 7 seconds per cue. 0 = off.</span>
+      </div>
+      <div class="field">
+        <label for="minSpw">Min seconds per word</label>
+        <div class="input-wrap"><input class="input" id="minSpw" type="text" inputmode="decimal" autocomplete="off" value="0"><span class="unit">s/word</span></div>
+        <span class="hint">BBC: aim for about 0.3 s per word. 0 = off.</span>
+      </div>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="srtInput">Subtitles (SRT or WebVTT)</label>
+      <textarea class="input" id="srtInput" spellcheck="false" autocomplete="off" placeholder="1&#10;00:00:01,000 --> 00:00:03,500&#10;Your first subtitle line"></textarea>
+      <span class="hint">Format: a cue number (optional), a timecode line such as <span class="mono">00:00:01,000 --&gt; 00:00:03,500</span>, then the text. Blank line between cues.</span>
+    </div>
+    <div class="field" style="margin-top:12px">
+      <label for="fileInput">Or load a local .srt / .vtt file</label>
+      <input class="input" id="fileInput" type="file" accept=".srt,.vtt,text/plain">
+      <span class="hint">The file is read in your browser with FileReader — it is never uploaded or sent anywhere.</span>
+      <span class="hint" id="fileMsg" aria-live="polite" style="color:var(--ok);font-weight:700"></span>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn secondary small" id="copyBtn">Copy fix list</button>
+      <button type="button" class="btn secondary small" id="resetBtn">Reset to example</button>
+      <span class="hint" id="copyMsg" style="align-self:center;font-size:13px;color:var(--ok);font-weight:700" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Subtitle reading speed results">
+    <h2>Cue-by-cue reading speed check</h2>
+    <div class="result-hero" aria-live="polite">
+      <div class="k" id="heroK">Cues outside the Netflix English (US) — adult limits</div>
+      <div class="fig"><b id="heroVal">0</b><span class="u" id="heroUnit">of 0 cues need a fix</span></div>
+      <div class="sub" id="heroSub"></div>
+      <div class="result-tiles four">
+        <div><span>Cues checked</span><b id="tCues">0</b></div>
+        <div><span>Average CPS</span><b id="tAvgCps">0.0</b></div>
+        <div><span>Peak CPS</span><b id="tPeakCps">0.0</b></div>
+        <div><span>Total duration</span><b id="tDur">0:00</b></div>
+      </div>
+    </div>
+    <div class="note ok" id="passNote" hidden></div>
+    <div class="mini-head"><h3>Fix list — cues outside the limits</h3><span class="hint" id="fixHint"></span></div>
+    <div class="tbl-scroll responsive" id="fixWrap">
+      <table class="tbl" id="fixTable">
+        <thead><tr><th>Cue</th><th>Text</th><th class="num">Speed</th><th class="num">Line</th><th class="num">Dur</th><th>Issue</th><th>Suggested fix</th></tr></thead>
+        <tbody id="fixBody"></tbody>
+      </table>
+    </div>
+    <div class="mini-head"><h3>Slowest cues</h3><span class="hint">Ranked by reading speed</span></div>
+    <div class="tbl-scroll narrow responsive">
+      <table class="tbl">
+        <thead><tr><th>Cue</th><th>Starts</th><th class="num">CPS</th><th class="num">WPM</th><th class="num">Share of limit</th><th>Verdict</th></tr></thead>
+        <tbody id="slowBody"></tbody>
+      </table>
+    </div>
+    <p class="hint" style="margin-top:10px;font-size:12.5px;color:var(--faint)">CPS = visible characters including spaces and punctuation ÷ on-screen seconds. Line breaks and formatting tags such as &lt;i&gt; or {\an8} are not counted. WPM = words ÷ seconds × 60. Share of speed limit compares the cue with the active CPS limit, or the WPM limit when that is the one set.</p>
+  </section>
+
+
+  <section class="panel" aria-label="Assumptions and sources">
+    <h2>Assumptions, sources and disclaimer</h2>
+    
+    <div class="note">
+      <b>How the check works (standards checked 2026-12-23)</b>
+      <ul>
+        <li><b>Netflix English (US) Timed Text Style Guide:</b> reading speed up to <b>20 characters per second</b> for adult programs and <b>17 CPS</b> for children's programs; <b>42 characters per line</b>; a maximum of <b>2 lines</b>; each subtitle event lasts at least <b>5/6 of a second (0.833 s)</b> and at most <b>7 seconds</b>. The same numbers are used in the SDH and subtitle sections of the U.S. English guide and in the English (UK) guide.</li>
+        <li><b>BBC Subtitle Guidelines (version 1.2.5, March 2026):</b> recommended subtitle speed is <b>160–180 words per minute</b> (0.33–0.375 s per word), about 0.3 s per word as a target minimum; broadcast Teletext lines are capped at <b>37 characters</b> and two lines for landscape video. BBC measures speed in WPM rather than CPS, so the BBC preset turns on the WPM limit and the 0.3 s-per-word timing check.</li>
+        <li><b>What is counted:</b> every visible character, including spaces and punctuation, but not line breaks, HTML-style tags (&lt;i&gt;, &lt;font&gt;) or ASS override blocks ({\an8}). Some subtitle tools include spaces and others do not — this checker does, which is the conservative reading of the limits.</li>
+        <li><b>Flags applied:</b> reading speed over the limit, any line longer than the character limit, too many lines, duration under the minimum, duration over the maximum, timing under the seconds-per-word target, and a cue that starts before the previous cue ends.</li>
+        <li><b>Not checked:</b> reading-speed exceptions for complex content, line-break quality (pyramid shape, not splitting article from noun), character naming and continuity, minimum gap between cues, frame-accurate timing, SDH sound-effect formatting, and language-specific limits for languages other than English.</li>
+      </ul>
+    </div>
+
+    <div class="note">
+      <b>Sources checked on 2026-12-23</b>
+      <ul>
+        <li><a href="https://studiopartner.netflix.net/studio/us-english-timed-text-style-guide" rel="noopener" target="_blank">Netflix — English (US) Timed Text Style Guide</a> — adult up to 20 CPS, children up to 17 CPS, 42 characters per line, 2 lines maximum.</li>
+<li><a href="https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements" rel="noopener" target="_blank">Netflix — Timed Text Style Guide: General Requirements</a> — minimum duration 5/6 second, maximum 7 seconds per subtitle event, 2 lines maximum.</li>
+<li><a href="https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/" rel="noopener" target="_blank">BBC — Subtitle Guidelines (v1.2.5, March 2026)</a> — 160–180 words per minute (0.33–0.375 s per word), about 0.3 s per word minimum, 37 characters per line broadcast, 2 lines landscape.</li>
+<li><a href="https://partnerhelp.netflixstudios.com/hc/en-us/articles/30806198616339-English-UK-Timed-Text-Style-Guide" rel="noopener" target="_blank">Netflix — English (UK) Timed Text Style Guide</a> — same 20/17 CPS and 42-character limits for U.K. English.</li>
+      </ul>
+      <p style="margin-top:8px">Rates and list prices change without notice. Confirm current figures with the provider before you rely on a result. This page is an independent calculator and is not affiliated with or endorsed by any marketplace, API provider, podcast network or payment processor named.</p>
+    </div>
+  </section>
+
+  <section aria-label="Frequently asked questions">
+    <div class="section-head" style="margin-top:26px;margin-bottom:4px"><h2 style="font-size:20px;font-weight:800">Frequently asked questions</h2></div>
+    <div class="faq">
+    <details><summary>What is a good subtitle reading speed in CPS?</summary><div class="a">For English streaming subtitles, the Netflix Timed Text Style Guide allows up to 20 characters per second for adult programs and 17 CPS for children's programs, with 42 characters per line and two lines at most. The BBC's guidelines state the same limit differently: 160–180 words per minute, about 0.33–0.375 seconds per word. This checker measures both CPS and WPM for every cue.</div></details>
+    <details><summary>How are characters counted for CPS?</summary><div class="a">CPS is the number of visible characters in the cue — letters, spaces, punctuation and digits — divided by the on-screen duration in seconds. Line breaks, formatting tags such as &lt;i&gt; and ASS override blocks such as {\an8} are stripped before counting. Counting spaces is the conservative choice: some tools and broadcast systems exclude them, which can move a borderline cue a little over or under the limit.</div></details>
+    <details><summary>What are the Netflix subtitle limits for 2026?</summary><div class="a">For U.S. English timed text, Netflix's published style guide sets a reading speed of up to 20 CPS for adult programs and 17 CPS for children's programs, 42 characters per line, a maximum of two lines per subtitle, a minimum duration of 5/6 of a second (0.833 s) and a maximum of 7 seconds per event.</div></details>
+    <details><summary>Why does the BBC preset use words per minute instead of CPS?</summary><div class="a">Because the BBC subtitle guidelines specify reading speed in words per minute: 160–180 WPM, or 0.33–0.375 seconds per word, with a target minimum of about 0.3 seconds per word. Converting WPM to CPS depends on average word length, so this checker applies the BBC's own unit (WPM) and leaves the CPS limit off for that preset. You can switch to custom limits and enter both if your client asks for CPS.</div></details>
+    <details><summary>Can I upload an .srt file without it leaving my computer?</summary><div class="a">Yes. The file input uses the browser's FileReader API, so the .srt or .vtt text is loaded straight into the text box on this page. Nothing is uploaded, there is no server call, and the file never leaves your device. You can also paste subtitle text directly.</div></details>
+    <details><summary>What does the suggested fix column tell me?</summary><div class="a">For each flagged cue it gives the concrete change that brings the cue inside the limit: how long the cue needs to stay on screen at the limit (or how many characters to cut), how many characters to remove from an over-long line, how long to extend a short cue, or that the cue should be split because it runs past the maximum duration. Use it as a checklist and edit the SRT in your subtitle editor.</div></details>
+    </div>
+  </section>
+
+  <section class="other-tools" aria-label="More free tools">
+    <h2>More free tools on FreeToolBay</h2>
+    <div class="other-grid">
+      <a href="../ai-video-generation-cost-calculator/"><b>AI Video Generation Cost Calculator</b><span>Cost per clip and per month by model</span></a>
+      <a href="../podcast-network-vs-direct-sponsorship-calculator/"><b>Podcast Network vs Direct Sponsorship</b><span>Which route pays more net</span></a>
+      <a href="../ai-api-token-cost-calculator/"><b>AI API Token Cost Calculator</b><span>LLM cost per request and per month</span></a>
+      <a href="../csv-to-json-converter/"><b>CSV to JSON Converter</b><span>Turn subtitle data into JSON</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div class="foot-links"><a href="../">All tools</a><a href="../etsy-fee-calculator/">Etsy Fee Calculator</a><a href="../stripe-fee-calculator/">Stripe Fee Calculator</a><a href="../youtube-sponsorship-rate-calculator/">YouTube Sponsorship Rate Calculator</a></div>
+    <p>FreeToolBay — free calculators that run in your browser. Subtitle limits quoted from the Netflix Timed Text Style Guide and the BBC Subtitle Guidelines, checked 2026-12-23; always confirm the client's current delivery specification. Independent tool, not affiliated with Netflix or the BBC.</p>
+    <p style="margin-top:6px">Numbers are estimates for planning only and are not financial, tax, legal or accounting advice. Basis date: 2026-12-23. Nothing you type leaves this page.</p>
+  </div>
+</footer>
+
+<script>
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function toNum(v) {
+    var s = String(v == null ? '' : v).replace(/[,\s%]/g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function cleanText(s) {
+    return String(s).replace(/<[^>]*>/g, '').replace(/\{\\[^}]*\}/g, '');
+  }
+  function cpLen(s) { return Array.from(s).length; }
+  function fmtClock(sec) {
+    var m = Math.floor(sec / 60);
+    var s = sec - m * 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s.toFixed(1);
+  }
+
+  var EXAMPLE_SRT = [
+    '1', '00:00:01,000 --> 00:00:03,500', 'Good morning. Did the shipment arrive?', '',
+    '2', '00:00:03,600 --> 00:00:05,500', 'It came at six, before the storm.', '',
+    '3', '00:00:05,600 --> 00:00:06,500', 'And the invoice?', '',
+    '4', '00:00:06,600 --> 00:00:10,000', 'The driver said the paperwork would be emailed to the office before noon on Thursday, but nobody has sent anything yet.', '',
+    '5', '00:00:10,100 --> 00:00:11,900', 'That is not what we agreed on with the supplier last week.', '',
+    '6', '00:00:12,000 --> 00:00:12,500', 'Fine.', '',
+    '7', '00:00:12,600 --> 00:00:14,800', 'I will call them now and sort it out before the', 'loading dock closes for the day.', '',
+    '8', '00:00:15,000 --> 00:00:22,800', 'We can still unload the second truck if the crew stays late, and the manager approved overtime for the evening shift.', '',
+    '9', '00:00:23,000 --> 00:00:24,900', 'Okay. Let us do that.', '',
+    '10', '00:00:24,500 --> 00:00:26,000', 'I will let the gate know.', '',
+    '11', '00:00:26,200 --> 00:00:28,500', 'Thanks for catching this so early.', '',
+    '12', '00:00:28,700 --> 00:00:30,300', 'That is what I am here for.'
+  ].join('\n');
+
+  var PRESETS = {
+    'netflix-adult': { label: 'Netflix English (US) — adult', cps: '20', wpm: '0', line: '42', lines: '2', minDur: '0.833', maxDur: '7', minSpw: '0',
+      hint: 'Netflix Timed Text Style Guide, English (US): up to 20 characters per second for adult programs, 42 characters per line, 2 lines, 5/6 s to 7 s per cue.' },
+    'netflix-children': { label: 'Netflix English (US) — children', cps: '17', wpm: '0', line: '42', lines: '2', minDur: '0.833', maxDur: '7', minSpw: '0',
+      hint: 'Netflix Timed Text Style Guide, English (US): children\'s programs are capped at 17 characters per second, 42 characters per line, 2 lines, 5/6 s to 7 s per cue.' },
+    'bbc': { label: 'BBC Subtitle Guidelines', cps: '0', wpm: '180', line: '37', lines: '2', minDur: '0', maxDur: '0', minSpw: '0.3',
+      hint: 'BBC Subtitle Guidelines: 160–180 words per minute, about 0.3 s per word as a target minimum, 37 characters per line (broadcast), 2 lines for landscape video.' }
+  };
+  var FIELD_OF = { cps: 'maxCps', wpm: 'maxWpm', line: 'maxLine', lines: 'maxLines', minDur: 'minDur', maxDur: 'maxDur', minSpw: 'minSpw' };
+  var filling = false;
+
+  function applyPreset(key) {
+    var p = PRESETS[key];
+    if (!p) { $('presetHint').textContent = 'Custom limits: set each field below to match the brief you are delivering to.'; return; }
+    filling = true;
+    Object.keys(FIELD_OF).forEach(function (k) { $(FIELD_OF[k]).value = p[k]; });
+    filling = false;
+    $('presetHint').textContent = p.hint;
+  }
+
+  function readLimits() {
+    return {
+      cps: Math.max(0, toNum($('maxCps').value)),
+      wpm: Math.max(0, toNum($('maxWpm').value)),
+      line: Math.max(1, Math.floor(toNum($('maxLine').value)) || 1),
+      lines: Math.max(1, Math.floor(toNum($('maxLines').value)) || 1),
+      minDur: Math.max(0, toNum($('minDur').value)),
+      maxDur: Math.max(0, toNum($('maxDur').value)),
+      minSpw: Math.max(0, toNum($('minSpw').value))
+    };
+  }
+
+  var TS_RE = /(\d{1,3}):(\d{2}):(\d{2})[,.](\d{1,3})\s*-->\s*(\d{1,3}):(\d{2}):(\d{2})[,.](\d{1,3})/;
+  function frac(ms) { return parseInt(String(ms).padEnd(3, '0'), 10) / 1000; }
+
+  function parseSrt(text) {
+    var src = String(text || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+    var blocks = src.split(/\n[ \t]*\n/);
+    var cues = [];
+    var skipped = 0;
+    for (var i = 0; i < blocks.length; i++) {
+      var raw = blocks[i].replace(/^\n+|\n+$/g, '');
+      if (!raw.trim()) continue;
+      var lines = raw.split('\n');
+      var ti = -1;
+      for (var j = 0; j < lines.length; j++) { if (TS_RE.test(lines[j])) { ti = j; break; } }
+      if (ti < 0) { skipped++; continue; }
+      var m = lines[ti].match(TS_RE);
+      var start = (+m[1]) * 3600 + (+m[2]) * 60 + (+m[3]) + frac(m[4]);
+      var end = (+m[5]) * 3600 + (+m[6]) * 60 + (+m[7]) + frac(m[8]);
+      var txt = [];
+      for (var k = ti + 1; k < lines.length; k++) {
+        var t = lines[k].replace(/^\s+|\s+$/g, '');
+        if (t.length) txt.push(t);
+      }
+      var num = (ti > 0 && /^\s*\d+\s*$/.test(lines[ti - 1])) ? parseInt(lines[ti - 1], 10) : (cues.length + 1);
+      cues.push({ n: num, start: start, end: end, lines: txt });
+    }
+    return { cues: cues, skipped: skipped };
+  }
+
+  function analyzeCue(cue, lim, prevEnd) {
+    var dur = Math.max(0, cue.end - cue.start);
+    var joined = cue.lines.join(' ');
+    var cleaned = cleanText(joined).replace(/\s+$/g, '');
+    var chars = cpLen(cleaned);
+    var words = cleaned.trim() ? cleaned.trim().split(/\s+/).length : 0;
+    var cps = dur > 0 ? chars / dur : 0;
+    var wpm = dur > 0 ? words / dur * 60 : 0;
+    var maxLine = 0;
+    for (var i = 0; i < cue.lines.length; i++) {
+      maxLine = Math.max(maxLine, cpLen(cleanText(cue.lines[i])));
+    }
+    var a = { dur: dur, chars: chars, words: words, cps: cps, wpm: wpm, maxLine: maxLine, lines: cue.lines.length,
+      speedOver: false, speedWhich: '', lineOver: maxLine > lim.line, linesOver: cue.lines.length > lim.lines,
+      durShort: lim.minDur > 0 && dur < lim.minDur - 1e-9, durLong: lim.maxDur > 0 && dur > lim.maxDur + 1e-9,
+      spwShort: lim.minSpw > 0 && words > 0 && dur < lim.minSpw * words - 1e-9,
+      overlap: prevEnd !== null && cue.start < prevEnd - 0.001, overlapBy: prevEnd !== null ? Math.max(0, prevEnd - cue.start) : 0,
+      issues: [], tags: [], fixes: [] };
+    if (lim.cps > 0 && cps > lim.cps + 1e-9) { a.speedOver = true; a.speedWhich = 'cps'; }
+    else if (lim.wpm > 0 && wpm > lim.wpm + 1e-9) { a.speedOver = true; a.speedWhich = 'wpm'; }
+    if (a.speedOver) {
+      if (a.speedWhich === 'cps') {
+        a.issues.push('Speed ' + a.cps.toFixed(1) + ' CPS > ' + lim.cps);
+        a.tags.push({ t: bad('Speed ' + a.cps.toFixed(1) + ' CPS') });
+        var needDur = a.chars / lim.cps;
+        var cut = Math.max(1, Math.ceil(a.chars - lim.cps * a.dur - 1e-9));
+        a.fixes.push('Hold at least ' + needDur.toFixed(2) + ' s or cut ' + cut + ' char' + (cut === 1 ? '' : 's'));
+      } else {
+        a.issues.push('Speed ' + Math.round(a.wpm) + ' WPM > ' + lim.wpm);
+        a.tags.push({ t: bad('Speed ' + Math.round(a.wpm) + ' WPM') });
+        var needDurW = a.words / lim.wpm * 60;
+        var cutW = Math.max(1, Math.ceil(a.words - lim.wpm * a.dur / 60 - 1e-9));
+        a.fixes.push('Hold at least ' + needDurW.toFixed(2) + ' s or cut ' + cutW + ' word' + (cutW === 1 ? '' : 's'));
+      }
+    }
+    if (a.lineOver) {
+      var over = a.maxLine - lim.line;
+      a.issues.push('Line length ' + a.maxLine + ' > ' + lim.line);
+      a.tags.push({ t: bad('Line ' + a.maxLine + ' chars') });
+      a.fixes.push('Break or shorten the longest line by ' + over + ' char' + (over === 1 ? '' : 's'));
+    }
+    if (a.linesOver) {
+      a.issues.push('Lines ' + a.lines + ' > ' + lim.lines);
+      a.tags.push({ t: bad(a.lines + ' lines') });
+      a.fixes.push('Use at most ' + lim.lines + ' lines');
+    }
+    if (a.durShort) {
+      a.issues.push('Duration ' + a.dur.toFixed(2) + ' s < ' + lim.minDur + ' s');
+      a.tags.push({ t: bad('Short ' + a.dur.toFixed(2) + ' s') });
+      a.fixes.push('Extend to ' + lim.minDur.toFixed(2) + ' s (+' + (lim.minDur - a.dur).toFixed(2) + ' s)');
+    }
+    if (a.spwShort) {
+      a.issues.push('Timing ' + (a.dur / a.words).toFixed(2) + ' s/word < ' + lim.minSpw);
+      a.tags.push({ t: bad((a.dur / a.words).toFixed(2) + ' s/word') });
+      a.fixes.push('Extend to ' + (lim.minSpw * a.words).toFixed(2) + ' s for ' + a.words + ' word' + (a.words === 1 ? '' : 's'));
+    }
+    if (a.durLong) {
+      a.issues.push('Duration ' + a.dur.toFixed(1) + ' s > ' + lim.maxDur + ' s');
+      a.tags.push({ t: bad('Long ' + a.dur.toFixed(1) + ' s') });
+      a.fixes.push('Split the cue (max ' + lim.maxDur + ' s per cue)');
+    }
+    if (a.overlap) {
+      a.issues.push('Overlap ' + a.overlapBy.toFixed(2) + ' s');
+      a.tags.push({ t: bad('Overlaps ' + a.overlapBy.toFixed(2) + ' s') });
+      a.fixes.push('Start after the previous cue ends');
+    }
+    return a;
+  }
+  function bad(t) { return '<span class="badge bad">' + esc(t) + '</span>'; }
+  function okb(t) { return '<span class="badge ok">' + esc(t) + '</span>'; }
+  function warnb(t) { return '<span class="badge warn">' + esc(t) + '</span>'; }
+
+  var lastSummary = '';
+  function render() {
+    var lim = readLimits();
+    var parsed = parseSrt($('srtInput').value);
+    var cues = parsed.cues;
+    var presetKey = $('presetSel').value;
+    var label = presetKey === 'custom' ? 'custom' : PRESETS[presetKey].label;
+
+    var rows = [];
+    var totalDur = 0, totalChars = 0, peak = 0, flagged = 0;
+    var issueCount = { speed: 0, line: 0, lines: 0, dur: 0, spw: 0, overlap: 0 };
+    var prevEnd = null;
+    for (var i = 0; i < cues.length; i++) {
+      var c = cues[i];
+      var a = analyzeCue(c, lim, prevEnd);
+      prevEnd = c.end;
+      var dur = a.dur;
+      totalDur += dur; totalChars += a.chars; peak = Math.max(peak, a.cps);
+      if (a.issues.length) flagged++;
+      if (a.speedOver) issueCount.speed++;
+      if (a.lineOver) issueCount.line++;
+      if (a.linesOver) issueCount.lines++;
+      if (a.durShort || a.durLong) issueCount.dur++;
+      if (a.spwShort) issueCount.spw++;
+      if (a.overlap) issueCount.overlap++;
+      rows.push({ cue: c, a: a });
+    }
+    var avgCps = totalDur > 0 ? totalChars / totalDur : 0;
+
+    $('heroK').textContent = 'Cues outside the ' + (presetKey === 'custom' ? 'custom' : label) + ' limits';
+    $('heroVal').textContent = String(flagged);
+    $('heroUnit').textContent = 'of ' + cues.length + ' cues need a fix';
+    $('tCues').textContent = String(cues.length);
+    $('tAvgCps').textContent = avgCps.toFixed(1);
+    $('tPeakCps').textContent = peak.toFixed(1);
+    $('tDur').textContent = fmtClock(totalDur);
+
+    var limBits = [];
+    if (lim.cps > 0) limBits.push(lim.cps + ' CPS');
+    if (lim.wpm > 0) limBits.push(lim.wpm + ' WPM');
+    limBits.push(lim.line + ' chars per line');
+    limBits.push(lim.lines + ' line' + (lim.lines === 1 ? '' : 's'));
+    if (lim.minDur > 0) limBits.push('min ' + lim.minDur + ' s');
+    if (lim.maxDur > 0) limBits.push('max ' + lim.maxDur + ' s');
+    if (lim.minSpw > 0) limBits.push(lim.minSpw + ' s per word');
+
+    var sub = '';
+    if (!cues.length) {
+      sub = 'No cues found yet — paste an SRT block with a timecode line such as <b>00:00:01,000 --&gt; 00:00:03,500</b>, or load a .srt file.';
+    } else if (!flagged) {
+      sub = 'All <b>' + cues.length + '</b> cues are inside the <b>' + esc(label) + '</b> limits (' + limBits.join(', ') + '). Average ' + avgCps.toFixed(1) + ' CPS, peak ' + peak.toFixed(1) + ' CPS.';
+    } else {
+      var bits = [];
+      if (issueCount.speed) bits.push('<b>' + issueCount.speed + '</b> over the speed limit');
+      if (issueCount.line) bits.push('<b>' + issueCount.line + '</b> with a long line');
+      if (issueCount.lines) bits.push('<b>' + issueCount.lines + '</b> with too many lines');
+      if (issueCount.dur) bits.push('<b>' + issueCount.dur + '</b> with duration out of range');
+      if (issueCount.spw) bits.push('<b>' + issueCount.spw + '</b> under the seconds-per-word target');
+      if (issueCount.overlap) bits.push('<b>' + issueCount.overlap + '</b> overlapping');
+      sub = '<b>' + flagged + ' of ' + cues.length + '</b> cues are outside the <b>' + esc(label) + '</b> limits (' + limBits.join(', ') + '): ' + bits.join(' · ') + '.';
+    }
+    if (parsed.skipped) sub += ' Skipped <b>' + parsed.skipped + '</b> block' + (parsed.skipped === 1 ? '' : 's') + ' without a timecode line.';
+    $('heroSub').innerHTML = sub;
+
+    var pass = $('passNote');
+    if (cues.length && !flagged) {
+      pass.hidden = false;
+      pass.innerHTML = '<b>PASS — every cue is inside the selected limits.</b> Average reading speed ' + avgCps.toFixed(1) + ' CPS (' + peak.toFixed(1) + ' CPS peak). Nothing to fix in this file.';
+    } else {
+      pass.hidden = true;
+      pass.innerHTML = '';
+    }
+
+    var fixBody = '';
+    for (var r = 0; r < rows.length; r++) {
+      var row = rows[r];
+      if (!row.a.issues.length) continue;
+      var cc = row.cue, aa = row.a;
+      var speedTxt = aa.cps.toFixed(1) + ' CPS<span class="sm">' + Math.round(aa.wpm) + ' WPM</span>';
+      var lineCls = aa.lineOver ? ' style="color:var(--bad);font-weight:800"' : '';
+      fixBody += '<tr>' +
+        '<td><b>#' + cc.n + '</b><span class="sm">' + fmtClock(cc.start) + '</span></td>' +
+        '<td><span class="txt">' + esc(cc.lines.join('\n')) + '</span></td>' +
+        '<td class="num" data-label="Speed">' + speedTxt + '</td>' +
+        '<td class="num" data-label="Longest line"' + lineCls + '>' + aa.maxLine + ' / ' + lim.line + '</td>' +
+        '<td class="num" data-label="Duration">' + aa.dur.toFixed(2) + ' s</td>' +
+        '<td data-label="Issue"><span class="tag-list">' + aa.tags.map(function (x) { return x.t; }).join('') + '</span></td>' +
+        '<td data-label="Suggested fix"><span class="fix-text">' + esc(aa.fixes.join('; ')) + '</span></td>' +
+        '</tr>';
+    }
+    $('fixBody').innerHTML = fixBody;
+    $('fixWrap').hidden = flagged === 0;
+    $('fixHint').textContent = flagged === 0
+      ? 'No cue is outside a limit.'
+      : flagged + ' cue' + (flagged === 1 ? '' : 's') + ' to edit — sorted in cue order.';
+
+    var sorted = rows.slice().sort(function (x, y) { return y.a.cps - x.a.cps; }).slice(0, 5);
+    var slowBody = '';
+    for (var s = 0; s < sorted.length; s++) {
+      var sr = sorted[s], sa = sr.a;
+      var share;
+      if (lim.wpm > 0 && lim.cps === 0) share = lim.wpm > 0 ? sa.wpm / lim.wpm * 100 : 0;
+      else share = lim.cps > 0 ? sa.cps / lim.cps * 100 : 0;
+      var verdict;
+      if (sa.speedOver) verdict = bad('Over limit');
+      else if (share >= 90) verdict = warnb('Near limit');
+      else verdict = okb('OK');
+      slowBody += '<tr><td><b>#' + sr.cue.n + '</b></td><td class="mono">' + fmtClock(sr.cue.start) + '</td>' +
+        '<td class="num" data-label="CPS">' + sa.cps.toFixed(1) + '</td>' +
+        '<td class="num" data-label="WPM">' + Math.round(sa.wpm) + '</td>' +
+        '<td class="num" data-label="Share of limit">' + share.toFixed(0) + '%</td>' +
+        '<td data-label="Verdict">' + verdict + '</td></tr>';
+    }
+    $('slowBody').innerHTML = slowBody || '<tr><td colspan="6">No cues yet.</td></tr>';
+
+    var lines = ['Subtitle reading speed check (FreeToolBay, standards checked 2026-12-23)',
+      'Standard: ' + label + ' — ' + limBits.join(', '),
+      'Cues: ' + cues.length + ' · flagged: ' + flagged + ' · average ' + avgCps.toFixed(1) + ' CPS · peak ' + peak.toFixed(1) + ' CPS'];
+    for (var q = 0; q < rows.length; q++) {
+      if (!rows[q].a.issues.length) continue;
+      lines.push('#' + rows[q].cue.n + ' [' + fmtClock(rows[q].cue.start) + '] ' + rows[q].a.issues.join(', ') + ' → ' + rows[q].a.fixes.join('; '));
+    }
+    lastSummary = lines.join('\n');
+  }
+
+  function copyText(txt, msgEl) {
+    var done = function () { msgEl.textContent = 'Copied to clipboard.'; setTimeout(function () { msgEl.textContent = ''; }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
+    } else { fallbackCopy(txt, done); }
+  }
+  function fallbackCopy(txt, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done();
+    } catch (e) { /* ignore */ }
+  }
+
+  function loadExample(msg) {
+    $('srtInput').value = EXAMPLE_SRT;
+    $('presetSel').value = 'netflix-adult';
+    applyPreset('netflix-adult');
+    $('fileMsg').textContent = '';
+    $('exampleMsg').textContent = msg;
+    render();
+  }
+
+  $('presetSel').addEventListener('change', function () {
+    applyPreset($('presetSel').value);
+    render();
+  });
+  Object.keys(FIELD_OF).forEach(function (k) {
+    $(FIELD_OF[k]).addEventListener('input', function () {
+      if (filling) return;
+      if ($('presetSel').value !== 'custom') {
+        $('presetSel').value = 'custom';
+        $('presetHint').textContent = 'Custom limits: set each field below to match the brief you are delivering to.';
+      }
+      render();
+    });
+  });
+  $('srtInput').addEventListener('input', render);
+  $('fileInput').addEventListener('change', function (ev) {
+    var f = ev.target.files && ev.target.files[0];
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      $('srtInput').value = String(reader.result || '');
+      var kb = Math.max(1, Math.round(f.size / 1024));
+      $('fileMsg').textContent = 'Loaded ' + f.name + ' (' + kb + ' KB) in your browser — nothing was uploaded.';
+      render();
+    };
+    reader.readAsText(f);
+  });
+  $('exampleBtn').addEventListener('click', function () {
+    loadExample('Example loaded: 12 cues of a warehouse scene — 6 of them break the Netflix adult limits on speed, line length, duration or overlap.');
+  });
+  $('resetBtn').addEventListener('click', function () {
+    loadExample('Reset to the 12-cue example. Paste your own SRT or load a file to check it.');
+  });
+  $('copyBtn').addEventListener('click', function () { copyText(lastSummary, $('copyMsg')); });
+
+  loadExample('Example loaded: 12 cues of a warehouse scene — 6 of them break the Netflix adult limits on speed, line length, duration or overlap.');
+  $('exampleMsg').textContent = 'Fills 12 sample cues (a warehouse scene) that break the Netflix adult limits — or paste your own SRT.';
+})();
+
+</script>
+</body>
+</html>

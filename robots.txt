@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
 
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml
+# AI / LLM guide: https://ddaa2244-crypto.github.io/freetoolbay/llms.txt
+# Full tool reference: https://ddaa2244-crypto.github.io/freetoolbay/llms-full.txt
