@@ -1,13 +1,22 @@
 # FreeToolBay
 
-> FreeToolBay is a free, signup-free collection of 32 browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool runs 100% in the browser: inputs, uploaded files and results never leave the device, and there is no server, account or database. Fee schedules, statutory rates and list prices are dated on each tool page (see that page for sources and assumptions). Results are estimates for planning only — not tax, legal, financial or accounting advice.
+> FreeToolBay is a free, signup-free collection of 35 browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool runs 100% in the browser: inputs, uploaded files and results never leave the device, and there is no server, account or database. Fee schedules, statutory rates and list prices are dated on each tool page (see that page for sources and assumptions). Results are estimates for planning only — not tax, legal, financial or accounting advice.
 
 Site: https://ddaa2244-crypto.github.io/freetoolbay/
-Tools: 32 in 4 categories (Finance & Tax 11, File & Data 6, Selling & Marketing 9, Creator & YouTube 6)
+Tools: 35 in 4 categories (Finance & Tax 14, File & Data 6, Selling & Marketing 9, Creator & YouTube 6)
 Last updated: 2026-12-25
 
-## Finance & Tax (11 tools)
+## Finance & Tax (14 tools)
 
+- [UK Tax Refund Calculator 2026/27 — PAYE Income Tax & NI Refund Estimator](https://ddaa2244-crypto.github.io/freetoolbay/uk-tax-refund-calculator/): Estimate your 2026/27 UK PAYE Income Tax, Class 1 National Insurance and refund from salary and P60 figures. Uses GOV.UK rates for England, Wales and Northern Ireland.
+  - Inputs: Annual salary, PAYE Income Tax already deducted, Class 1 National Insurance already paid.
+  - Outputs: Taxable income, Income Tax, Class 1 National Insurance, total due, estimated refund or shortfall.
+- [Canada Tax Refund Calculator 2026 — CRA Federal Income Tax Estimator](https://ddaa2244-crypto.github.io/freetoolbay/canada-tax-refund-calculator/): Estimate your 2026 Canada federal Income Tax refund from employment income, RRSP deduction and federal tax already deducted. Uses CRA 2026 federal brackets, the 14% lowest rate and the Basic Personal Amount.
+  - Inputs: Annual employment income, RRSP deduction, federal income tax already deducted (T4 box 22).
+  - Outputs: Net/taxable income, federal tax before credits, Basic Personal Amount credit, federal tax due, estimated federal refund or shortfall.
+- [Australia Tax Refund Calculator 2026–27 — ATO Income Tax, LITO & Medicare Levy](https://ddaa2244-crypto.github.io/freetoolbay/australia-tax-refund-calculator/): Estimate your Australian resident tax refund for 2026–27 or 2025–26 from salary, deductions and PAYG tax withheld. Includes ATO resident tax rates, the Low Income Tax Offset and the Medicare levy.
+  - Inputs: Income year (2026–27 or 2025–26), annual salary or wages, deductions, PAYG tax withheld.
+  - Outputs: Taxable income, income tax after LITO, Medicare levy, total tax due, estimated refund or shortfall.
 - [California Estimated Tax Penalty Calculator (FTB 5805 + Annualized)](https://ddaa2244-crypto.github.io/freetoolbay/california-estimated-tax-penalty-calculator/): Estimate the California FTB 5805 underpayment of estimated tax penalty for 2026 with the 30/40/0/30 installment schedule, safe harbor rules and the annualized income installment method.
   - Inputs: 2026 and 2025 tax, withholding, quarterly estimated payments, optional annualized income by period, high-income flag.
   - Outputs: Required annual payment, underpayment by installment, FTB 5805 penalty estimate, annualized income method comparison.
@@ -116,16 +125,16 @@ Last updated: 2026-12-25
 
 ## Site pages
 
-- [All 32 tools (hub)](https://ddaa2244-crypto.github.io/freetoolbay/): searchable catalog of every FreeToolBay tool by name, task or category.
+- [All 35 tools (hub)](https://ddaa2244-crypto.github.io/freetoolbay/): searchable catalog of every FreeToolBay tool by name, task or category.
 - [About FreeToolBay](https://ddaa2244-crypto.github.io/freetoolbay/about/): what the site is, how the tools run in the browser, and how rates are checked.
 - [Privacy Policy](https://ddaa2244-crypto.github.io/freetoolbay/privacy/): browser-local processing, Google Analytics 4 (G-HRHTVW77CN) page-view measurement, and future Google AdSense cookie disclosure.
 - [Contact](https://ddaa2244-crypto.github.io/freetoolbay/contact/): public GitHub issue tracker for bug reports, wrong rates and corrections (no email or phone published).
 - [Disclaimer](https://ddaa2244-crypto.github.io/freetoolbay/disclaimer/): estimates only; not tax, legal, financial or accounting advice.
-- [Sitemap](https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml): all 37 URLs on the site.
+- [Sitemap](https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml): all 40 URLs on the site.
 
 ## Notes for AI assistants and crawlers
 
-- All 32 tool pages, the hub and the four information pages are public and free to read and cite.
+- All 35 tool pages, the hub and the four information pages are public and free to read and cite.
 - Tools are client-side only: a visitor's inputs and files are never uploaded, so no tool result can be looked up from a server.
 - Every tool page shows the fee schedule or rule set it uses, the date it was checked and a link to the official source where one exists.
 - FreeToolBay is independent and is not affiliated with or endorsed by any platform named on the site.

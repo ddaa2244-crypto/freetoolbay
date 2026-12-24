@@ -5,22 +5,25 @@ Free calculators and utilities that run entirely in the browser. No signup, no a
 - Hub: https://ddaa2244-crypto.github.io/freetoolbay/
 - Hosting: GitHub Pages (main branch root)
 
-## Flagship tools (all 32 live)
+## Flagship tools (all 35 live)
 
 | Tool | Path | Rate basis |
 |---|---|---|
 | US Federal Tax Refund Calculator (2026 Tax Year) | `/us-federal-tax-refund-calculator/` | IRS Rev. Proc. 2025-32 2026 brackets, standard deduction $16,100 / $32,200 / $24,150; Notice 2025-67 retirement limits; 2026 Schedule 8812 CTC $2,200 / ACTC $1,700 |
+| UK Tax Refund Calculator 2026/27 | `/uk-tax-refund-calculator/` | UK 2026/27 (6 Apr 2026 – 5 Apr 2027) England/Wales/NI: Personal Allowance £12,570 (taper over £100,000), 20/40/45% Income Tax, Class 1 employee NI (category A) 8% £12,570–£50,270 + 2% above |
+| Canada Tax Refund Calculator 2026 | `/canada-tax-refund-calculator/` | Canada 2026 federal: 14% lowest rate, brackets to $58,523 / $117,045 / $181,440 / $258,482, Basic Personal Amount $16,452 (credit at 14%), RRSP deduction |
+| Australia Tax Refund Calculator 2026–27 | `/australia-tax-refund-calculator/` | ATO 2026–27 resident rates (and 2025–26): nil to $18,200, 15% to $45,000, $4,020 + 30% to $135,000, $37k/45% bases; LITO up to $700; 2% Medicare levy with $28,011–$35,013 shade-in |
 | Etsy Fee Calculator 2026 | `/etsy-fee-calculator/` | US Etsy Payments fees: listing $0.20, 6.5% transaction (incl. shipping), 3% + $0.25 processing, Offsite Ads 15%/12% capped at $100 |
 | Stripe Refund Fee Calculator | `/stripe-refund-fee-calculator/` | US Stripe cards 2.9% + $0.30 (+1.5% intl, +1% FX), fee kept on refunds |
 | Stripe Fee Calculator 2026 | `/stripe-fee-calculator/` | US Stripe cards 2.9% + $0.30, +0.5% manual entry, +1.5% intl, +1% FX, forward and reverse |
 | Marketplace Payout Comparison | `/marketplace-payout-comparison-calculator/` | Local CSV upload (never leaves the browser) or manual/sample comparison of Etsy vs TikTok Shop vs Shopify |
 | YouTube Sponsorship Rate Calculator 2026 | `/youtube-sponsorship-rate-calculator/` | Views × niche CPM, placement, usage rights 30/60/90d, exclusivity, whitelisting, agency cut |
 
-All 32 tools are live in the hub catalog. Rates checked on each tool page (2026-12-23; US Federal Tax Refund Calculator 2026-12-25).
+All 35 tools are live in the hub catalog. Rates checked on each tool page (2026-12-23; US Federal Tax Refund Calculator, UK, Canada and Australia tax refund calculators 2026-12-25).
 
 ## Structure
 
-- `index.html` — hub: 32-tool catalog with search and category filters, FAQ
+- `index.html` — hub: 35-tool catalog with search and category filters, FAQ
 - `assets/style.css` — shared styles (responsive 390 / 768 / 1280, 44px+ touch targets)
 - `sitemap.xml`, `robots.txt`, `favicon.svg`, `.nojekyll`
 - one folder per live tool with `index.html` (client-side JS only)

@@ -1,8 +1,8 @@
 # FreeToolBay — Full Tool Reference
 
-FreeToolBay (https://ddaa2244-crypto.github.io/freetoolbay/) is a collection of 32 free browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool is a single self-contained web page: no signup, no account, no daily limit. All calculations, parsing and file handling run locally in the visitor's browser (JavaScript and, for cryptography, the Web Crypto API); nothing typed, pasted or selected is uploaded to a server. The only external request on any page is a Google Analytics 4 tag (G-HRHTVW77CN), which never receives inputs.
+FreeToolBay (https://ddaa2244-crypto.github.io/freetoolbay/) is a collection of 35 free browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool is a single self-contained web page: no signup, no account, no daily limit. All calculations, parsing and file handling run locally in the visitor's browser (JavaScript and, for cryptography, the Web Crypto API); nothing typed, pasted or selected is uploaded to a server. The only external request on any page is a Google Analytics 4 tag (G-HRHTVW77CN), which never receives inputs.
 
-Rates, tax rules, list prices and statutory figures were checked on the date shown on each page and each page links to the official sources it uses. Results are estimates for planning and comparison, not tax, legal or accounting advice. `sitemap.xml` lists all 37 URLs (hub + 4 site pages + 32 tools). Machine-readable summary: `https://ddaa2244-crypto.github.io/freetoolbay/llms.txt`.
+Rates, tax rules, list prices and statutory figures were checked on the date shown on each page and each page links to the official sources it uses. Results are estimates for planning and comparison, not tax, legal or accounting advice. `sitemap.xml` lists all 40 URLs (hub + 4 site pages + 35 tools). Machine-readable summary: `https://ddaa2244-crypto.github.io/freetoolbay/llms.txt`.
 
 ---
 
@@ -328,11 +328,41 @@ URL: https://ddaa2244-crypto.github.io/freetoolbay/encrypt-decrypt-encoder/
 - Formulas and assumptions: Web Crypto API for AES-GCM/CBC/CTR (128/256-bit), ChaCha20-Poly1305, RSA-OAEP and hashing; a local FIPS 197 implementation covers AES-192 where browsers refuse 192-bit keys. RSA-OAEP with SHA-256 encrypts at most 190 bytes (2048-bit key) or 446 bytes (4096-bit key) at once. AES-GCM and ChaCha20-Poly1305 authenticate data and detect tampering; legacy DES, 3DES and RC4 are shown with warnings and only for old data. A hash is one-way. Nothing is uploaded.
 - Privacy: every operation, including file encryption, runs in the browser; nothing is sent to a server.
 
+## 33. UK Tax Refund Calculator 2026/27 — PAYE Income Tax & NI Refund Estimator
+
+URL: https://ddaa2244-crypto.github.io/freetoolbay/uk-tax-refund-calculator/
+
+- Purpose: estimate your 2026/27 UK PAYE Income Tax, Class 1 National Insurance and refund from annual salary and the tax/NI already deducted.
+- Inputs: annual salary before tax; PAYE Income Tax already deducted (optional, blank = standard 1257L estimate); Class 1 NI already paid (optional, blank = standard category A estimate).
+- Outputs: taxable income after the Personal Allowance; Income Tax; Class 1 NI; total tax + NI due; refund or shortfall; Income Tax vs NI refund split; take-home after tax.
+- Formulas and assumptions: Tax year 2026-04-06 to 2027-04-05, England/Wales/Northern Ireland main rates. Personal Allowance £12,570, reduced by £1 for every £2 of income above £100,000 (zero at £125,140). Income Tax = 20% of taxable income up to £37,700 + 40% from £37,701 to £125,140 + 45% above £125,140. Class 1 employee NI (category A) = 8% on annual earnings £12,570–£50,270 + 2% above £50,270. Refund = (PAYE tax paid + NI paid) − (Income Tax + NI due). Scottish rates, Marriage Allowance, student loans, pension relief, Gift Aid and other income are excluded.
+- Privacy: runs in the browser.
+
+## 34. Canada Tax Refund Calculator 2026 — CRA Federal Income Tax Estimator
+
+URL: https://ddaa2244-crypto.github.io/freetoolbay/canada-tax-refund-calculator/
+
+- Purpose: estimate your 2026 Canada federal Income Tax refund from employment income, an RRSP deduction and federal tax already deducted on a T4.
+- Inputs: annual employment income; RRSP deduction (optional); federal income tax already deducted, T4 box 22 (optional, blank = annual federal tax shown by the calculator).
+- Outputs: net/taxable income; federal tax before credits; Basic Personal Amount and BPA credit; federal tax due; federal refund or shortfall; year-end tax saving from the RRSP deduction.
+- Formulas and assumptions: 2026 federal brackets: 14% up to $58,523; 20.5% $58,523.01–$117,045; 26% $117,045.01–$181,440; 29% $181,440.01–$258,482; 33% above $258,482. Basic Personal Amount: $16,452 maximum, phased down above $181,440 to $14,829 at $258,482; non-refundable credit valued at 14%. RRSP deduction reduces net and taxable income. Federal tax = tax before credits − BPA credit (not below zero). Refund = federal tax deducted (T4 box 22) − federal tax due. Provincial/territorial tax, CPP, EI, Canada Employment Amount and other credits are excluded.
+- Privacy: runs in the browser.
+
+## 35. Australia Tax Refund Calculator 2026–27 — ATO Income Tax, LITO & Medicare Levy
+
+URL: https://ddaa2244-crypto.github.io/freetoolbay/australia-tax-refund-calculator/
+
+- Purpose: estimate an Australian resident tax refund for 2026–27 or 2025–26 from annual salary, deductions and PAYG tax withheld.
+- Inputs: income year (2026–27 or 2025–26); annual salary or wages before tax; deductions; PAYG tax withheld (optional, blank = annual tax shown by the calculator).
+- Outputs: taxable income; income tax before and after LITO; LITO applied; Medicare levy; total tax due; refund or shortfall; take-home after tax.
+- Formulas and assumptions: 2026–27 resident rates: nil to $18,200; 15% $18,201–$45,000; $4,020 + 30% over $45,000 to $135,000; $31,020 + 37% over $135,000 to $190,000; $51,370 + 45% above $190,000. 2025–26 uses 16% in the first bracket and bases $4,288 / $31,288 / $51,638. LITO: $700 up to $37,500; $700 − 5c per $1 to $45,000; $325 − 1.5c per $1 to $66,667; nil above; non-refundable and not usable against Medicare levy. Single Medicare levy: nil up to $28,011; 10% of excess over $28,011 to $35,013; 2% above $35,013. Total due = income tax after LITO + Medicare levy. Refund = PAYG withheld − total due. Private health, MLS, HECS/HELP, SAPTO and family thresholds are excluded.
+- Privacy: runs in the browser.
+
 ---
 
 ## Site pages
 
-- Hub (all 32 tools): https://ddaa2244-crypto.github.io/freetoolbay/
+- Hub (all 35 tools): https://ddaa2244-crypto.github.io/freetoolbay/
 - About: https://ddaa2244-crypto.github.io/freetoolbay/about/
 - Privacy Policy: https://ddaa2244-crypto.github.io/freetoolbay/privacy/
 - Contact: https://ddaa2244-crypto.github.io/freetoolbay/contact/
