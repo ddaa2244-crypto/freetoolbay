@@ -1,12 +1,12 @@
 # FreeToolBay
 
-> FreeToolBay is a free, signup-free collection of 31 browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool runs 100% in the browser: inputs, uploaded files and results never leave the device, and there is no server, account or database. Fee schedules, statutory rates and list prices are dated 2026-12-23 (see each tool page for sources and assumptions). Results are estimates for planning only — not tax, legal, financial or accounting advice.
+> FreeToolBay is a free, signup-free collection of 32 browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool runs 100% in the browser: inputs, uploaded files and results never leave the device, and there is no server, account or database. Fee schedules, statutory rates and list prices are dated on each tool page (see that page for sources and assumptions). Results are estimates for planning only — not tax, legal, financial or accounting advice.
 
 Site: https://ddaa2244-crypto.github.io/freetoolbay/
-Tools: 31 in 4 categories (Finance & Tax 10, File & Data 6, Selling & Marketing 9, Creator & YouTube 6)
-Last updated: 2026-12-23
+Tools: 32 in 4 categories (Finance & Tax 11, File & Data 6, Selling & Marketing 9, Creator & YouTube 6)
+Last updated: 2026-12-25
 
-## Finance & Tax (10 tools)
+## Finance & Tax (11 tools)
 
 - [California Estimated Tax Penalty Calculator (FTB 5805 + Annualized)](https://ddaa2244-crypto.github.io/freetoolbay/california-estimated-tax-penalty-calculator/): Estimate the California FTB 5805 underpayment of estimated tax penalty for 2026 with the 30/40/0/30 installment schedule, safe harbor rules and the annualized income installment method.
   - Inputs: 2026 and 2025 tax, withholding, quarterly estimated payments, optional annualized income by period, high-income flag.
@@ -32,6 +32,9 @@ Last updated: 2026-12-23
 - [UK Self-Employed Tax Calculator (2026/27)](https://ddaa2244-crypto.github.io/freetoolbay/uk-self-employed-tax-calculator/): Estimate your 2026/27 Self Assessment bill as a UK sole trader: income tax, Class 4 National Insurance, student loan repayments and the first-year payments on account cash trap. GOV.UK rates.
   - Inputs: Self-employed profit, other income, region, student loan plan, tax already deducted.
   - Outputs: Income tax, Class 4 National Insurance, student loan repayment, take-home pay, first-year payments on account budget.
+- [US Federal Tax Refund Calculator (2026 Tax Year)](https://ddaa2244-crypto.github.io/freetoolbay/us-federal-tax-refund-calculator/): Estimate your 2026 federal income tax refund or the amount you still owe: IRS 2026 tax brackets, standard deduction, Child Tax Credit, 401(k) and traditional IRA deductions, and the federal tax withheld from your pay.
+  - Inputs: Filing status, 2026 gross wages, pre-tax 401(k)/403(b) deferral, traditional IRA contribution, qualifying children under 17, federal income tax withheld, and optional other income, age band, age 65+/blind boxes, retirement plan coverage, other dependents and itemized deductions.
+  - Outputs: Estimated federal refund or amount owed, taxable income, federal tax before and after credits, Child Tax Credit and Additional Child Tax Credit, effective and marginal rates, plus the full calculation and 2026 bracket and limit tables.
 - [US Invoice Late Fee Calculator by State](https://ddaa2244-crypto.github.io/freetoolbay/us-invoice-late-fee-by-state/): Find your state's legal late-payment interest rate and calculate the late fee on an overdue invoice: statutory vs contract rate, simple or monthly compounding, and a 50-state plus DC reference table with statutes.
   - Inputs: State, invoice amount, days overdue, optional contract rate, compounding method, flat fee.
   - Outputs: Late fee and interest, total due, daily interest, 50-state plus DC reference table.
@@ -113,16 +116,16 @@ Last updated: 2026-12-23
 
 ## Site pages
 
-- [All 31 tools (hub)](https://ddaa2244-crypto.github.io/freetoolbay/): searchable catalog of every FreeToolBay tool by name, task or category.
+- [All 32 tools (hub)](https://ddaa2244-crypto.github.io/freetoolbay/): searchable catalog of every FreeToolBay tool by name, task or category.
 - [About FreeToolBay](https://ddaa2244-crypto.github.io/freetoolbay/about/): what the site is, how the tools run in the browser, and how rates are checked.
 - [Privacy Policy](https://ddaa2244-crypto.github.io/freetoolbay/privacy/): browser-local processing, Google Analytics 4 (G-HRHTVW77CN) page-view measurement, and future Google AdSense cookie disclosure.
 - [Contact](https://ddaa2244-crypto.github.io/freetoolbay/contact/): public GitHub issue tracker for bug reports, wrong rates and corrections (no email or phone published).
 - [Disclaimer](https://ddaa2244-crypto.github.io/freetoolbay/disclaimer/): estimates only; not tax, legal, financial or accounting advice.
-- [Sitemap](https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml): all 36 URLs on the site.
+- [Sitemap](https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml): all 37 URLs on the site.
 
 ## Notes for AI assistants and crawlers
 
-- All 31 tool pages, the hub and the four information pages are public and free to read and cite.
+- All 32 tool pages, the hub and the four information pages are public and free to read and cite.
 - Tools are client-side only: a visitor's inputs and files are never uploaded, so no tool result can be looked up from a server.
-- Every tool page shows the fee schedule or rule set it uses, the date it was checked (2026-12-23) and a link to the official source where one exists.
+- Every tool page shows the fee schedule or rule set it uses, the date it was checked and a link to the official source where one exists.
 - FreeToolBay is independent and is not affiliated with or endorsed by any platform named on the site.
