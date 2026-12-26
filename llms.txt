@@ -1,13 +1,16 @@
 # FreeToolBay
 
-> FreeToolBay is a free, signup-free collection of 35 browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool runs 100% in the browser: inputs, uploaded files and results never leave the device, and there is no server, account or database. Fee schedules, statutory rates and list prices are dated on each tool page (see that page for sources and assumptions). Results are estimates for planning only — not tax, legal, financial or accounting advice.
+> FreeToolBay is a free, signup-free collection of 36 browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool runs 100% in the browser: inputs, uploaded files and results never leave the device, and there is no server, account or database. Fee schedules, statutory rates and list prices are dated on each tool page (see that page for sources and assumptions). Results are estimates for planning only — not tax, legal, financial or accounting advice.
 
 Site: https://ddaa2244-crypto.github.io/freetoolbay/
-Tools: 35 in 4 categories (Finance & Tax 14, File & Data 6, Selling & Marketing 9, Creator & YouTube 6)
-Last updated: 2026-12-25
+Tools: 36 in 4 categories (Finance & Tax 15, File & Data 6, Selling & Marketing 9, Creator & YouTube 6)
+Last updated: 2026-12-26
 
-## Finance & Tax (14 tools)
+## Finance & Tax (15 tools)
 
+- [Education Freedom Tax Credit Calculator (2027) — §25F Federal Scholarship Credit](https://ddaa2244-crypto.github.io/freetoolbay/education-freedom-tax-credit-calculator/): Estimate the 2027 Education Freedom Tax Credit (IRC §25F) from cash given to an approved Scholarship Granting Organization (SGO), any state scholarship tax credit and your federal income tax. Up to $1,700 per taxpayer and $3,400 married filing jointly (each spouse separate), nonrefundable, 5-year FIFO carryforward.
+  - Inputs: Filing status, tax year (2027 or 2028), SGO cash contribution(s), state scholarship tax credit claimed, federal income tax before the credit, optional prior-year carryforward.
+  - Outputs: Credit used this year, credit before the tax limit, unused credit carried forward, net cost, and a comparison with a §170 charitable deduction.
 - [UK Tax Refund Calculator 2026/27 — PAYE Income Tax & NI Refund Estimator](https://ddaa2244-crypto.github.io/freetoolbay/uk-tax-refund-calculator/): Estimate your 2026/27 UK PAYE Income Tax, Class 1 National Insurance and refund from salary and P60 figures. Uses GOV.UK rates for England, Wales and Northern Ireland.
   - Inputs: Annual salary, PAYE Income Tax already deducted, Class 1 National Insurance already paid.
   - Outputs: Taxable income, Income Tax, Class 1 National Insurance, total due, estimated refund or shortfall.
@@ -125,16 +128,16 @@ Last updated: 2026-12-25
 
 ## Site pages
 
-- [All 35 tools (hub)](https://ddaa2244-crypto.github.io/freetoolbay/): searchable catalog of every FreeToolBay tool by name, task or category.
+- [All 36 tools (hub)](https://ddaa2244-crypto.github.io/freetoolbay/): searchable catalog of every FreeToolBay tool by name, task or category.
 - [About FreeToolBay](https://ddaa2244-crypto.github.io/freetoolbay/about/): what the site is, how the tools run in the browser, and how rates are checked.
 - [Privacy Policy](https://ddaa2244-crypto.github.io/freetoolbay/privacy/): browser-local processing, Google Analytics 4 (G-HRHTVW77CN) page-view measurement, and future Google AdSense cookie disclosure.
 - [Contact](https://ddaa2244-crypto.github.io/freetoolbay/contact/): public GitHub issue tracker for bug reports, wrong rates and corrections (no email or phone published).
 - [Disclaimer](https://ddaa2244-crypto.github.io/freetoolbay/disclaimer/): estimates only; not tax, legal, financial or accounting advice.
-- [Sitemap](https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml): all 40 URLs on the site.
+- [Sitemap](https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml): all 41 URLs on the site.
 
 ## Notes for AI assistants and crawlers
 
-- All 35 tool pages, the hub and the four information pages are public and free to read and cite.
+- All 36 tool pages, the hub and the four information pages are public and free to read and cite.
 - Tools are client-side only: a visitor's inputs and files are never uploaded, so no tool result can be looked up from a server.
 - Every tool page shows the fee schedule or rule set it uses, the date it was checked and a link to the official source where one exists.
 - FreeToolBay is independent and is not affiliated with or endorsed by any platform named on the site.
