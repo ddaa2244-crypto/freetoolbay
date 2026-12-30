@@ -1,8 +1,8 @@
 # FreeToolBay — Full Tool Reference
 
-FreeToolBay (https://ddaa2244-crypto.github.io/freetoolbay/) is a collection of 36 free browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool is a single self-contained web page: no signup, no account, no daily limit. All calculations, parsing and file handling run locally in the visitor's browser (JavaScript and, for cryptography, the Web Crypto API); nothing typed, pasted or selected is uploaded to a server. The only external request on any page is a Google Analytics 4 tag (G-HRHTVW77CN), which never receives inputs.
+FreeToolBay (https://ddaa2244-crypto.github.io/freetoolbay/) is a collection of 38 free browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool is a single self-contained web page: no signup, no account, no daily limit. All calculations, parsing and file handling run locally in the visitor's browser (JavaScript and, for cryptography, the Web Crypto API); nothing typed, pasted or selected is uploaded to a server. The only external request on any page is a Google Analytics 4 tag (G-HRHTVW77CN), which never receives inputs.
 
-Rates, tax rules, list prices and statutory figures were checked on the date shown on each page and each page links to the official sources it uses. Results are estimates for planning and comparison, not tax, legal or accounting advice. `sitemap.xml` lists all 41 URLs (hub + 4 site pages + 36 tools). Machine-readable summary: `https://ddaa2244-crypto.github.io/freetoolbay/llms.txt`.
+Rates, tax rules, list prices and statutory figures were checked on the date shown on each page and each page links to the official sources it uses. Results are estimates for planning and comparison, not tax, legal or accounting advice. `sitemap.xml` lists all 44 URLs (hub + 4 site pages + 38 tools + 1 sub-hub). Machine-readable summary: `https://ddaa2244-crypto.github.io/freetoolbay/llms.txt`.
 
 ---
 
@@ -370,9 +370,34 @@ URL: https://ddaa2244-crypto.github.io/freetoolbay/education-freedom-tax-credit-
 
 ---
 
+## 37. SaaS Renewal Waste Calculator — Unused Seats, Duplicate Tools & Uplift Risk
+
+URL: https://ddaa2244-crypto.github.io/freetoolbay/b2b-leak-calculators/saas-renewal-waste-calculator/
+
+- Purpose: turn a SaaS subscription stack into an annual leak estimate — what is wasted on unused seats and duplicate tools, what an auto-renewal uplift would add, the 3-year cost and the notice deadlines before they pass.
+- Inputs: currency (USD/EUR/GBP symbol switch only); plan-from date; optional payment/FX fee %; up to 24 tools (7 category presets or blank: CRM, team chat, design, project management, analytics/BI, AI coding/docs, cloud storage) each with billing period (monthly or annual per seat), price per seat, purchased seats, active seats, auto-renewal uplift % (0–20%), days to renewal, notice period (30/60/90 days) and a duplicate-tool flag.
+- Outputs: annual SaaS spend; unused-seat waste ($ and % of spend); auto-renewal uplift risk; duplicate-tool saving; total exposure; 3-year cumulative waste; TOP-tool priority ranking; stacked bar chart; notice-deadline countdown checklist with dates; CSV export and one-page print view; 11 worked example scenarios and a static rules table.
+- Formulas and assumptions: per-seat annual price = monthly price × 12 or the annual price as entered; annual cost = per-seat annual price × purchased seats; unused-seat waste = (purchased seats − active seats) × per-seat annual price (active seats capped at purchased); optional payment/FX fee % loaded on top; uplift risk = annual cost × uplift % ÷ 100; duplicate-tool saving = active-seat annual cost of the tool flagged as duplicate; exposure = unused-seat waste + uplift risk + duplicate saving; renewal date = plan-from date + days to renewal; notice deadline = renewal date − notice period (negative = window closed); 3-year cumulative waste = year 1 × (1 + (1 + uplift) + (1 + uplift)²) per tool, summed. Rules and benchmarks cited: New York General Obligations Law § 5-903 (written notice 15–30 days before the deadline; reaches business contracts; not for auto-renewal periods of one month or less), FTC Negative Option Rule restored effective February 12, 2026 (Federal Register 2026-02866; consumer transactions), EU Consumer Rights Directive 2011/83/EU Art. 6 / Art. 9(1) (14-day withdrawal, consumer contracts), Zylo 2025 SaaS Management Index (Jan 16, 2025) and Zylo Feb 6, 2025 (53% of licences idle). Preset prices and seats are editable examples, not vendor price lists. Basis date 2026-12-30.
+- Privacy: runs in the browser; inputs and checklist are kept only in localStorage key ftb_saas_renewal_waste_v1; the only network request is the GA4 page-view tag (G-HRHTVW77CN). Not legal, tax or financial advice.
+
+---
+
+## 38. Failed-Payment Recovery Calculator — Involuntary Churn & Smart Retries
+
+URL: https://ddaa2244-crypto.github.io/freetoolbay/b2b-leak-calculators/failed-payment-recovery-calculator/
+
+- Purpose: estimate the MRR lost to failed recurring payments (expired card, insufficient funds, 3-D Secure failure, bank decline) and what a higher recovery rate would return after processing fees and tool cost, with a 12-month baseline vs improved chart and a Day 0–14 dunning checklist.
+- Inputs: currency (USD/EUR/GBP symbol switch only); current MRR; monthly payment failure rate (0.5–15%); current recovery rate (0–90%); improved recovery rate scenario (0–95%, an assumption); customer lifetime method (average lifetime in months 1–120, or monthly churn % 0.1–50 where lifetime = 100 ÷ churn %, capped at 120); monthly retry/dunning tool cost ($0 for built-in retries); processing fee % on recovered payments (0–10%).
+- Outputs: monthly failed payments; monthly and annual MRR/ARR lost; LTV loss; gross and net recovered revenue (after fee and tool cost); ROI multiple, ROI % and payback; 12-month cumulative baseline vs improved chart and table; Day 0 / 3 / 7 / 14 dunning recovery checklist; CSV export and one-page print view.
+- Formulas and assumptions: failed payments = MRR × failure rate; lost MRR = failed payments × (1 − current recovery rate); the scenario rate applies to the same pool of failed payments each month; extra recovered revenue = failed payments × (scenario rate − current rate); net recovered = extra recovered − processing fee − monthly tool cost; ROI multiple = net recovered ÷ tool cost. Sources cited: Stripe Docs — Revenue recovery, Smart Retries (new accounts: up to 8 retries within 2 weeks by default; hard-decline codes are not retried without a new payment method), Customer emails and automatic card updates / card account updater; Recurly benchmarks (2024 State of Subscriptions, 2025 intelligent payment retries). The improved recovery rate is a scenario, not a forecast or guarantee. Basis date 2026-12-30.
+- Privacy: runs in the browser; inputs and checklist are kept only in localStorage key ftb_failed_payment_recovery_v1; the only network request is the GA4 page-view tag (G-HRHTVW77CN). Not legal or financial advice.
+
+---
+
 ## Site pages
 
-- Hub (all 36 tools): https://ddaa2244-crypto.github.io/freetoolbay/
+- Hub (all 38 tools): https://ddaa2244-crypto.github.io/freetoolbay/
+- B2B leak calculators hub: https://ddaa2244-crypto.github.io/freetoolbay/b2b-leak-calculators/
 - About: https://ddaa2244-crypto.github.io/freetoolbay/about/
 - Privacy Policy: https://ddaa2244-crypto.github.io/freetoolbay/privacy/
 - Contact: https://ddaa2244-crypto.github.io/freetoolbay/contact/

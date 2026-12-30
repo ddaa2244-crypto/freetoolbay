@@ -5,7 +5,7 @@ Free calculators and utilities that run entirely in the browser. No signup, no a
 - Hub: https://ddaa2244-crypto.github.io/freetoolbay/
 - Hosting: GitHub Pages (main branch root)
 
-## Flagship tools (all 36 live)
+## Flagship tools (all 38 live)
 
 | Tool | Path | Rate basis |
 |---|---|---|
@@ -14,17 +14,19 @@ Free calculators and utilities that run entirely in the browser. No signup, no a
 | UK Tax Refund Calculator 2026/27 | `/uk-tax-refund-calculator/` | UK 2026/27 (6 Apr 2026 – 5 Apr 2027) England/Wales/NI: Personal Allowance £12,570 (taper over £100,000), 20/40/45% Income Tax, Class 1 employee NI (category A) 8% £12,570–£50,270 + 2% above |
 | Canada Tax Refund Calculator 2026 | `/canada-tax-refund-calculator/` | Canada 2026 federal: 14% lowest rate, brackets to $58,523 / $117,045 / $181,440 / $258,482, Basic Personal Amount $16,452 (credit at 14%), RRSP deduction |
 | Australia Tax Refund Calculator 2026–27 | `/australia-tax-refund-calculator/` | ATO 2026–27 resident rates (and 2025–26): nil to $18,200, 15% to $45,000, $4,020 + 30% to $135,000, $37k/45% bases; LITO up to $700; 2% Medicare levy with $28,011–$35,013 shade-in |
+| SaaS Renewal Waste Calculator | `/b2b-leak-calculators/saas-renewal-waste-calculator/` | Unused-seat waste, duplicate-tool saving, auto-renewal uplift risk 0–20%, notice deadlines 30/60/90 days; NY GOB § 5-903, FTC Negative Option Rule (FR 2026-02866), EU Directive 2011/83/EU, Zylo 2025 benchmark (basis 2026-12-30) |
+| Failed-Payment Recovery Calculator | `/b2b-leak-calculators/failed-payment-recovery-calculator/` | Involuntary churn: MRR × failure rate 0.5–15%, current and scenario recovery rates, LTV, processing fee and tool cost; Stripe Smart Retries / customer emails / card updater, Recurly benchmarks (basis 2026-12-30) |
 | Etsy Fee Calculator 2026 | `/etsy-fee-calculator/` | US Etsy Payments fees: listing $0.20, 6.5% transaction (incl. shipping), 3% + $0.25 processing, Offsite Ads 15%/12% capped at $100 |
 | Stripe Refund Fee Calculator | `/stripe-refund-fee-calculator/` | US Stripe cards 2.9% + $0.30 (+1.5% intl, +1% FX), fee kept on refunds |
 | Stripe Fee Calculator 2026 | `/stripe-fee-calculator/` | US Stripe cards 2.9% + $0.30, +0.5% manual entry, +1.5% intl, +1% FX, forward and reverse |
 | Marketplace Payout Comparison | `/marketplace-payout-comparison-calculator/` | Local CSV upload (never leaves the browser) or manual/sample comparison of Etsy vs TikTok Shop vs Shopify |
 | YouTube Sponsorship Rate Calculator 2026 | `/youtube-sponsorship-rate-calculator/` | Views × niche CPM, placement, usage rights 30/60/90d, exclusivity, whitelisting, agency cut |
 
-All 36 tools are live in the hub catalog. Rates checked on each tool page (2026-12-23; US Federal Tax Refund Calculator, UK, Canada and Australia tax refund calculators 2026-12-25; Education Freedom Tax Credit Calculator §25F 2026-12-26).
+All 38 tools are live in the hub catalog. Rates checked on each tool page (2026-12-23; US Federal Tax Refund Calculator, UK, Canada and Australia tax refund calculators 2026-12-25; Education Freedom Tax Credit Calculator §25F 2026-12-26; SaaS Renewal Waste Calculator and Failed-Payment Recovery Calculator 2026-12-30).
 
 ## Structure
 
-- `index.html` — hub: 36-tool catalog with search and category filters, FAQ
+- `index.html` — hub: 38-tool catalog with search and category filters, FAQ
 - `assets/style.css` — shared styles (responsive 390 / 768 / 1280, 44px+ touch targets)
 - `sitemap.xml`, `robots.txt`, `favicon.svg`, `.nojekyll`
 - one folder per live tool with `index.html` (client-side JS only)
