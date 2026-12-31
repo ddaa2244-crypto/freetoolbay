@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-HRHTVW77CN');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>LLMs.txt + Robots.txt AI Crawler Generator — Free llms.txt &amp; robots.txt Builder | FreeToolBay</title>
+<meta name="description" content="Free browser-only generator for an llms.txt (llmstxt.org v2.1), llms-full.txt and a robots.txt AI crawler policy for 9 bots, with role presets and a live RFC 9309 check.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/llms-robots-generator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="LLMs.txt + Robots.txt AI Crawler Generator">
+<meta property="og:description" content="Build a v2.1 llms.txt, llms-full.txt and a robots.txt AI crawler policy for 9 bots with 3 role-based presets and a live RFC 9309 check.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/llms-robots-generator/">
+<meta property="og:image" content="https://ddaa2244-crypto.github.io/freetoolbay/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLMs.txt + Robots.txt AI Crawler Generator">
+<meta name="twitter:description" content="Free browser-only llms.txt and robots.txt builder with Search / User / Training bot toggles and RFC 9309 syntax check.">
+<meta name="twitter:image" content="https://ddaa2244-crypto.github.io/freetoolbay/og-cover.png">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAANklEQVR42mPgNor8TwlmABH8tnlk4UFqAAyg85HFhogB2DSQFI">
+<style>
+:root{
+  --brand:#0f3d6e; --brand-2:#0b5e8a; --ink:#14202e; --muted:#44556a; --faint:#56677a;
+  --bg:#f1f4f8; --card:#ffffff; --line:#c9d3df; --line-soft:#e2e8f0;
+  --ok:#0c5a2b; --ok-bg:#e6f3ea; --warn:#7a3b00; --warn-bg:#fff1da; --bad:#8c1d1d; --bad-bg:#fbe9e9;
+  --chip:#e8eef6; --radius:10px;
+}
+*{box-sizing:border-box}
+button,input,select,textarea{font-family:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Liberation Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55}
+.proto-banner{position:sticky;top:0;z-index:50;background:#3a1400;color:#fff8ee;font-weight:700;font-size:13px;letter-spacing:.02em;text-align:center;padding:8px 12px;border-bottom:2px solid #ffb44d}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.site-head{background:linear-gradient(180deg,#0f3d6e 0%,#0b3259 100%);color:#fff;padding:26px 0 22px}
+.site-head .eyebrow{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#bfd6ee;font-weight:700}
+.site-head h1{margin:6px 0 8px;font-size:clamp(25px,3.6vw,38px);line-height:1.16;letter-spacing:-.01em}
+.site-head code{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);color:#fff}
+.site-head p.lead{margin:0;max-width:900px;color:#e3edf8;font-size:15.5px}
+.head-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);color:#fff;border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:600}
+nav.toc{background:#fff;border-bottom:1px solid var(--line);padding:10px 0}
+nav.toc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0}
+nav.toc a{display:inline-block;text-decoration:none;color:var(--brand);font-weight:700;font-size:13.5px;padding:7px 11px;border-radius:8px;border:1px solid var(--line-soft);background:#f7f9fc;min-height:36px}
+nav.toc a:hover,nav.toc a:focus{background:#e8eef6;border-color:var(--brand)}
+main{padding:22px 0 40px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;margin:0 0 22px;box-shadow:0 1px 2px rgba(15,61,110,.06)}
+section.card > h2[id]{scroll-margin-top:60px}
+section.card > h2{margin:0 0 4px;font-size:clamp(20px,2.4vw,26px);line-height:1.25;color:var(--brand)}
+.sec-sub{color:var(--muted);font-size:14.5px;margin:0 0 16px;max-width:920px}
+h3{font-size:17px;margin:22px 0 8px;color:#0e2f54}
+h4{font-size:14.5px;margin:16px 0 6px;color:#0e2f54}
+p{margin:8px 0}
+small,.small{font-size:12.8px;color:var(--muted)}
+a{color:#0b4f8a}
+a:hover{color:#08365e}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:#eef2f7;border:1px solid #d9e1ea;border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;background:#f6f8fb;border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;overflow-x:auto;margin:8px 0;line-height:1.45}
+textarea{width:100%;padding:9px 10px;border:1px solid #8798ac;border-radius:7px;font-size:14px;background:#fff;color:var(--ink);line-height:1.45}
+textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;min-height:220px;resize:vertical;white-space:pre;overflow:auto}
+input[type=text],input[type=url],select{width:100%;padding:9px 10px;border:1px solid #8798ac;border-radius:7px;font-size:15px;background:#fff;color:var(--ink);min-height:44px}
+input:focus,select:focus,button:focus,a:focus,summary:focus,textarea:focus{outline:3px solid #f0a020;outline-offset:1px}
+label{display:block;font-size:13.5px;font-weight:600;color:#1d2b3c;margin:12px 0 4px}
+.inline-check{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;margin:8px 0}
+.inline-check input{width:20px;height:20px;min-height:20px;accent-color:var(--brand)}
+.btn{display:inline-block;border:1px solid #0b3259;background:var(--brand);color:#fff;font-weight:700;font-size:13.5px;padding:9px 13px;border-radius:8px;cursor:pointer;min-height:44px;line-height:1.2}
+.btn:hover,.btn:focus{background:#0b3259}
+.btn.secondary{background:#fff;color:var(--brand);border-color:#8fa6bf}
+.btn.secondary:hover,.btn.secondary:focus{background:#e8eef6}
+.btn.small{padding:6px 10px;min-height:36px;font-size:12.5px}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.notice{border-left:4px solid var(--brand-2);background:#eef5fb;padding:10px 12px;border-radius:0 7px 7px 0;font-size:13.5px;color:#173049;margin:10px 0}
+.notice.warn{border-left-color:#b76900;background:var(--warn-bg);color:#4c2a00}
+.notice.ok{border-left-color:var(--ok);background:var(--ok-bg);color:#0c3a1e}
+.notice b{font-weight:700}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.stat-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.stat-chip{background:var(--chip);color:#1d334d;border:1px solid #cbd7e5;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700}
+.stat-chip b{color:var(--brand)}
+.sec-block{border:1px solid var(--line);border-radius:10px;padding:12px 14px 12px;margin:14px 0 0;background:#fbfcfe}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.sec-head label{margin-top:0}
+.link-rows{display:grid;gap:8px;margin-top:10px}
+.link-row{display:grid;grid-template-columns:minmax(110px,1fr) minmax(150px,1.5fr) minmax(120px,1.3fr) auto;gap:8px;align-items:center}
+.link-row input{font-size:13.5px;padding:7px 8px;min-height:40px}
+.link-head{font-size:12px;font-weight:700;color:var(--muted);margin-top:8px}
+.presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.preset{border:2px solid var(--line);border-radius:10px;padding:12px;background:#fbfcfe;text-align:left;cursor:pointer;min-height:44px;display:flex;flex-direction:column;gap:4px}
+.preset .p-name{font-weight:800;font-size:14.5px;color:var(--brand)}
+.preset .p-desc{font-size:12.5px;color:var(--muted)}
+.preset .p-tag{font-size:11.5px;font-weight:800;color:#0c5a2b;background:var(--ok-bg);border-radius:999px;padding:1px 8px;align-self:flex-start}
+.preset[aria-pressed="true"]{border-color:var(--brand);background:#eef5fb;box-shadow:0 0 0 1px var(--brand) inset}
+.role-block{margin-top:14px}
+.role-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 6px}
+.role-title h4{margin:0;font-size:15px}
+.role-title span{font-size:12.5px;color:var(--muted)}
+.bot-row{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line-soft);border-radius:8px;padding:8px 10px;margin:6px 0;background:#fff}
+.bot-row .b-token{font-weight:800;color:#0e2f54;font-size:14px}
+.bot-row .b-owner{font-size:11.5px;color:var(--muted);font-weight:600}
+.bot-row .b-note{font-size:12.3px;color:var(--muted)}
+.toggle{border:2px solid var(--line);border-radius:999px;font-weight:800;font-size:12.5px;padding:6px 14px;min-height:40px;min-width:98px;cursor:pointer;background:#fff}
+.toggle.allow{background:var(--ok-bg);color:var(--ok);border-color:#6fbf8e}
+.toggle.disallow{background:var(--bad-bg);color:var(--bad);border-color:#d99a9a}
+.out-block{margin-top:14px}
+.out-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.out-head h3{margin:0}
+.lint-list{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+.lint-list li{border:1px solid var(--line-soft);border-radius:8px;padding:7px 10px;font-size:13px;background:#fbfcfe;overflow-wrap:anywhere}
+.lint-list li.err{border-color:#d99a9a;background:var(--bad-bg);color:#5f1010}
+.lint-list li.warn{border-color:#e3bd7a;background:var(--warn-bg);color:#4c2a00}
+.lint-list li.ok{border-color:#8fc9a5;background:var(--ok-bg);color:#0c3a1e}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.err{background:var(--bad-bg);color:var(--bad)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line-soft);padding:8px 8px;text-align:left;vertical-align:top}
+th{background:#f4f7fb;color:#0e2f54;font-size:12.5px;letter-spacing:.01em}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td code{font-size:11.5px;word-break:break-all}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.kv div{background:#f4f7fb;border:1px solid var(--line-soft);border-radius:8px;padding:8px 10px}
+.kv .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.kv .v{font-size:19px;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.checklist{margin:8px 0 0;padding-left:20px;font-size:13.5px}
+.checklist li{margin:4px 0}
+.faq-list{display:grid;gap:8px;margin-top:8px}
+details.faq-item{border:1px solid var(--line-soft);border-radius:8px;background:#fbfcfe;padding:0 12px}
+details.faq-item summary{cursor:pointer;font-weight:700;padding:11px 0;font-size:14.5px;color:#0e2f54;min-height:44px}
+details.faq-item .faq-a{margin:0 0 12px;font-size:13.8px;color:#26364a}
+footer.site-foot{background:#0f3d6e;color:#cfe0f2;padding:18px 0;font-size:12.8px}
+footer.site-foot a{color:#fff}
+.skip{position:absolute;left:-9999px}
+@media (max-width:860px){
+  .grid-2,.grid-3,.field-row,.presets{grid-template-columns:1fr}
+  .link-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+  .link-row .ln-note{grid-column:1 / -1}
+  .link-row button{grid-column:1 / -1;justify-self:start}
+  .sec-head{grid-template-columns:1fr}
+  .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bot-row{grid-template-columns:minmax(0,1fr) auto}
+  .bot-row .b-note{grid-column:1 / -1}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LLMs.txt + Robots.txt AI Crawler Generator","description":"Free browser-only generator for llms.txt (llmstxt.org v2.1), llms-full.txt and a robots.txt policy for 9 AI crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, ClaudeBot, GPTBot, Google-Extended, CCBot, Applebot-Extended) with Search, User-requested and Training role toggles, three presets and a live RFC 9309 syntax check.","applicationCategory":"DeveloperApplication","operatingSystem":"Any modern web browser","browserRequirements":"Requires JavaScript. Runs fully client-side; no server, no signup.","softwareVersion":"1.0.0","datePublished":"2026-12-31","url":"https://ddaa2244-crypto.github.io/freetoolbay/llms-robots-generator/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["llms.txt generator following llmstxt.org v2.1 (H1, blockquote summary, Base URL line, H2 file lists)","llms-full.txt expanded variant generated from the same sections and links","Dynamic section and link editor, up to 40 links, add and remove links and sections","robots.txt policy builder for 9 AI crawlers across Search, User-requested and Training roles","Individual Allow / Disallow toggle per bot and three one-click presets","Merge existing Sitemap and Disallow / Allow paths into the generated robots.txt","RFC 9309 syntax check (empty Disallow, invalid path, duplicate group, unknown directive, Sitemap URL)","One-click copy and download for llms.txt, llms-full.txt and robots.txt","Handoff checklist for the AI Citation Readiness Checker"],"publisher":{"@type":"Organization","name":"FreeToolBay","url":"https://ddaa2244-crypto.github.io/freetoolbay/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FreeToolBay","item":"https://ddaa2244-crypto.github.io/freetoolbay/"},{"@type":"ListItem","position":2,"name":"LLMs.txt + Robots.txt AI Crawler Generator","item":"https://ddaa2244-crypto.github.io/freetoolbay/llms-robots-generator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this llms.txt + robots.txt generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool runs entirely in your browser, needs no signup or account, and costs $0. There is no server-side processing."}},{"@type":"Question","name":"What is the difference between Search, User-requested and Training crawlers?","acceptedAnswer":{"@type":"Answer","text":"Search crawlers build AI search results and cite pages (OAI-SearchBot, PerplexityBot, Claude-SearchBot). User-requested fetches happen because a person asked the assistant (ChatGPT-User). Training crawlers collect content for model training (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended)."}},{"@type":"Question","name":"Which preset should I choose?","acceptedAnswer":{"@type":"Answer","text":"For most websites the recommended preset Search-Friendly, Block Training is the safest default: search and citation crawlers are allowed while training crawlers are disallowed. Choose Allow All AI to let every listed bot in, or Block All AI to disallow all nine."}},{"@type":"Question","name":"Does an empty Disallow line block everything?","acceptedAnswer":{"@type":"Answer","text":"No. Under RFC 9309 an empty Disallow value matches nothing, which means everything is allowed. The checker flags an empty Disallow as a warning so you do not block or allow bots by accident."}},{"@type":"Question","name":"How many links can I put in llms.txt?","acceptedAnswer":{"@type":"Answer","text":"Up to 40 links across all sections. llms.txt is a curated index, not a sitemap; keep each section short and link to the pages you most want an AI assistant to read and cite."}},{"@type":"Question","name":"What is llms-full.txt?","acceptedAnswer":{"@type":"Answer","text":"llms-full.txt is the expanded companion of llms.txt. The tool builds it from the same sections and links, turning each link into a subsection with its URL and note so you can paste the full page text under each heading if you want to ship complete content."}},{"@type":"Question","name":"Does ChatGPT-User follow robots.txt?","acceptedAnswer":{"@type":"Answer","text":"OpenAI documents that because ChatGPT-User actions are initiated by a user, robots.txt rules may not apply. The toggle still writes a group for that token so your policy is explicit, but do not rely on it alone."}},{"@type":"Question","name":"Can I check the generated files?","acceptedAnswer":{"@type":"Answer","text":"Yes. The live validation panel runs an RFC 9309 syntax check on the generated robots.txt and an llms.txt structure lint on every change. For a full 0-100 audit including JSON-LD, hreflang and citable facts, paste your page into the free AI Citation Readiness Checker (see section 5)."}}]}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="eyebrow">FreeToolBay · Free browser tool · $0 · no signup</div>
+    <h1>LLMs.txt + Robots.txt AI Crawler Generator</h1>
+    <p class="lead">Write an <code>llms.txt</code> that follows llmstxt.org v2.1, an expanded <code>llms-full.txt</code>, and a <code>robots.txt</code> AI crawler policy for 9 bots — with Search / User-requested / Training role toggles, three one-click presets and a live RFC 9309 syntax check. Everything runs in this tab; nothing is uploaded.</p>
+    <div class="head-chips">
+      <span class="chip">llmstxt.org v2.1</span>
+      <span class="chip">RFC 9309</span>
+      <span class="chip">9 AI crawlers · 3 roles</span>
+      <span class="chip">3 presets</span>
+      <span class="chip">0 network requests</span>
+    </div>
+  </div>
+</header>
+<nav class="toc" aria-label="On this page">
+  <div class="wrap">
+    <ol>
+      <li><a href="#site">1. Site &amp; links</a></li>
+      <li><a href="#llms">2. llms.txt output</a></li>
+      <li><a href="#robots">3. robots.txt policy</a></li>
+      <li><a href="#check">4. Live validation</a></li>
+      <li><a href="#next">5. Verify your site</a></li>
+      <li><a href="#sources">6. Sources</a></li>
+      <li><a href="#faq">7. FAQ</a></li>
+    </ol>
+  </div>
+</nav>
+<main class="wrap">
+
+<section class="card">
+  <h2 id="site">1. Site details &amp; link editor</h2>
+  <p class="sec-sub">The site name becomes the H1 of llms.txt, the summary becomes the blockquote, and the URL gives you the <code>Base URL:</code> line. Add sections (H2) and links ([title](url): note). Maximum 40 links in total.</p>
+  <div class="field-row">
+    <div>
+      <label for="site-name">Site name (H1, required)</label>
+      <input type="text" id="site-name" autocomplete="off" spellcheck="false">
+    </div>
+    <div>
+      <label for="site-url">Site URL (required)</label>
+      <input type="url" id="site-url" autocomplete="off" spellcheck="false" placeholder="https://example.com">
+    </div>
+  </div>
+  <label for="site-summary">One-line summary (blockquote)</label>
+  <textarea id="site-summary" rows="2" style="min-height:64px"></textarea>
+  <label for="site-base">Base URL (optional — defaults to the site URL)</label>
+  <input type="text" id="site-base" autocomplete="off" spellcheck="false" placeholder="https://example.com">
+  <div class="stat-chips" aria-live="polite">
+    <span class="stat-chip">Links: <b id="stat-links">0 / 40</b></span>
+    <span class="stat-chip">Sections: <b id="stat-sections">0</b></span>
+    <span class="stat-chip">Policy: <b id="stat-bots">-</b></span>
+    <span class="stat-chip">Preset: <b id="stat-preset">-</b></span>
+  </div>
+  <div id="sections-editor"></div>
+  <div class="btn-row">
+    <button type="button" class="btn" id="add-section">+ Add section</button>
+    <button type="button" class="btn secondary" id="reset-example">Reset to example site</button>
+  </div>
+  <p class="small" id="editor-msg" role="status"></p>
+</section>
+
+<section class="card">
+  <h2 id="llms">2. Generated llms.txt &amp; llms-full.txt</h2>
+  <p class="sec-sub">Both outputs update as you type. <code>llms.txt</code> follows the llmstxt.org v2.1 layout: H1, <code>&gt; summary</code> blockquote, optional <code>Base URL:</code> line, then H2 sections with markdown file lists. <code>llms-full.txt</code> expands every link into a subsection with its URL and note.</p>
+  <div class="out-block">
+    <div class="out-head">
+      <h3>llms.txt</h3>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn small" data-copy="llms" data-label="Copy llms.txt">Copy llms.txt</button>
+        <button type="button" class="btn small secondary" data-download="llms">Download llms.txt</button>
+      </div>
+    </div>
+    <textarea id="out-llms" class="code" readonly aria-label="Generated llms.txt" spellcheck="false"></textarea>
+  </div>
+  <div class="out-block">
+    <div class="out-head">
+      <h3>llms-full.txt</h3>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn small" data-copy="full" data-label="Copy llms-full.txt">Copy llms-full.txt</button>
+        <button type="button" class="btn small secondary" data-download="full">Download llms-full.txt</button>
+      </div>
+    </div>
+    <textarea id="out-full" class="code" readonly aria-label="Generated llms-full.txt" spellcheck="false"></textarea>
+  </div>
+  <p class="small" id="llms-msg" role="status"></p>
+</section>
+
+<section class="card">
+  <h2 id="robots">3. robots.txt AI crawler policy builder</h2>
+  <p class="sec-sub">Pick a preset or toggle each bot between <b>Allow</b> and <b>Disallow</b>. The nine bots are grouped by role. Add your own <code>Sitemap:</code> and <code>Disallow:</code> paths to merge them into the output.</p>
+  <div class="presets" role="group" aria-label="Policy presets">
+    <button type="button" class="preset" data-preset="search-friendly" aria-pressed="false"><span class="p-tag">Recommended</span><span class="p-name">Search-Friendly, Block Training</span><span class="p-desc">Let AI search cite the site; block training crawlers.</span></button>
+    <button type="button" class="preset" data-preset="allow-all" aria-pressed="false"><span class="p-name">Allow All AI</span><span class="p-desc">Allow search, user-requested and training bots.</span></button>
+    <button type="button" class="preset" data-preset="block-all" aria-pressed="false"><span class="p-name">Block All AI</span><span class="p-desc">Disallow all nine bots.</span></button>
+  </div>
+  <div id="bot-groups"></div>
+  <h3>Merge your existing robots.txt rules</h3>
+  <div class="grid-3">
+    <div>
+      <label for="ex-sitemaps">Sitemap URL (one per line)</label>
+      <textarea id="ex-sitemaps" rows="2" style="min-height:64px" spellcheck="false" placeholder="https://example.com/sitemap.xml"></textarea>
+    </div>
+    <div>
+      <label for="ex-disallow">Disallow paths (one per line)</label>
+      <textarea id="ex-disallow" rows="2" style="min-height:64px" spellcheck="false" placeholder="/admin/"></textarea>
+    </div>
+    <div>
+      <label for="ex-allow">Allow paths (optional, one per line)</label>
+      <textarea id="ex-allow" rows="2" style="min-height:64px" spellcheck="false" placeholder="/public/"></textarea>
+    </div>
+  </div>
+  <label class="inline-check" for="ex-apply-all"><input type="checkbox" id="ex-apply-all" checked> Also add these Disallow/Allow paths to every AI bot group (publish the lines the same for all bots)</label>
+  <div class="notice">ChatGPT-User is a fetch a person triggers inside ChatGPT. OpenAI documents that robots.txt rules may not apply to user-initiated actions, so the ChatGPT-User group states your policy explicitly but is not guaranteed to be honoured the way a search crawler is.</div>
+  <div class="out-block">
+    <div class="out-head">
+      <h3>robots.txt</h3>
+      <div class="btn-row" style="margin-top:0">
+        <button type="button" class="btn small" data-copy="robots" data-label="Copy robots.txt">Copy robots.txt</button>
+        <button type="button" class="btn small secondary" data-download="robots">Download robots.txt</button>
+      </div>
+    </div>
+    <textarea id="out-robots" class="code" readonly aria-label="Generated robots.txt" spellcheck="false"></textarea>
+  </div>
+  <p class="small" id="robots-msg" role="status"></p>
+</section>
+
+<section class="card">
+  <h2 id="check">4. Live validation (RFC 9309 syntax + llms.txt lint)</h2>
+  <p class="sec-sub">Every change re-runs three checks: your site &amp; link inputs, the llms.txt structure, and an RFC 9309 syntax pass over the generated robots.txt (group rules, path format, empty Disallow/Allow values, duplicate groups, unknown directives, Sitemap URLs).</p>
+  <div class="stat-chips" aria-live="polite">
+    <span class="stat-chip" id="lint-summary">Errors: <b id="lint-errors">0</b> · Warnings: <b id="lint-warnings">0</b></span>
+    <span class="badge ok" id="lint-ok-badge">No errors</span>
+  </div>
+  <h3>robots.txt structure (RFC 9309 parse of the generated file)</h3>
+  <div class="kv">
+    <div><div class="k">Groups</div><div class="v" id="rs-groups">0</div></div>
+    <div><div class="k">Agents</div><div class="v" id="rs-agents">0</div></div>
+    <div><div class="k">Allow rules</div><div class="v" id="rs-allow">0</div></div>
+    <div><div class="k">Disallow rules</div><div class="v" id="rs-disallow">0</div></div>
+  </div>
+  <h3>Site &amp; links</h3>
+  <ul class="lint-list" id="lint-site"></ul>
+  <h3>llms.txt</h3>
+  <ul class="lint-list" id="lint-llms"></ul>
+  <h3>robots.txt</h3>
+  <ul class="lint-list" id="lint-robots"></ul>
+</section>
+
+<section class="card">
+  <h2 id="next">5. Verify your site with the AI Citation Readiness Checker</h2>
+  <p class="sec-sub">Generating the files is half the job. Paste the page you want cited into the free <b>AI Citation Readiness Checker</b> to get a 0–100 score, a prioritised fix list and per-check evidence — including the same robots.txt and llms.txt checks used here.</p>
+  <ul class="checklist">
+    <li>Copy <code>llms.txt</code>, <code>llms-full.txt</code> and <code>robots.txt</code> to the root of your site: <code>https://your-domain/llms.txt</code>, <code>/llms-full.txt</code>, <code>/robots.txt</code>.</li>
+    <li>Open the checker, choose <b>Paste &amp; Audit</b>, and paste your page HTML plus the two llms files and robots.txt.</li>
+    <li>Confirm the checker's robots.txt check sees the same Allow / Disallow decisions you picked here (OAI-SearchBot, Claude-SearchBot, PerplexityBot, ChatGPT-User, GPTBot, ClaudeBot).</li>
+    <li>Fix any remaining points (JSON-LD, hreflang, citable facts, Q&amp;A) and re-run until the score reaches the Ready band (85–100).</li>
+  </ul>
+  <p style="margin-top:12px"><a class="btn" href="https://ddaa2244-crypto.github.io/freetoolbay/ai-citation-readiness-checker/" target="_blank" rel="noopener noreferrer">Open the AI Citation Readiness Checker</a></p>
+  <div class="notice ok"><b>Tip:</b> an <code>llms.txt</code> that lists your pricing, API reference and comparison pages gives an AI assistant the exact URLs it should cite. Pair it with the checker's JSON-LD and Q&amp;A findings for the strongest result.</div>
+</section>
+
+<section class="card">
+  <h2 id="sources">6. Sources (measured 2026-12-31, HTTP 200)</h2>
+  <p class="sec-sub">Every rule in this tool comes from a first-party document. All nine URLs were fetched once with curl on 2026-12-31; the machine-readable log ships in <code>sources/url_http_check.json</code>.</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>#</th><th>Source</th><th>Used for</th><th>HTTP</th><th>Bytes</th><th>Token check</th></tr></thead>
+      <tbody>
+<tr><td>1</td><td><a href="https://platform.openai.com/docs/bots" target="_blank" rel="noopener noreferrer">OpenAI - Overview of OpenAI crawlers (OAI-SearchBot, ChatGPT-User, GPTBot)</a></td><td>robots.txt tokens and roles</td><td><span class="badge ok">200</span></td><td class="num">394,810</td><td><code>OK</code></td></tr>
+<tr><td>2</td><td><a href="https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler" target="_blank" rel="noopener noreferrer">Anthropic - Crawlers and your site (ClaudeBot, Claude-SearchBot, Claude-User)</a></td><td>robots.txt tokens and roles</td><td><span class="badge ok">200</span></td><td class="num">223,966</td><td><code>OK</code></td></tr>
+<tr><td>3</td><td><a href="https://docs.perplexity.ai/guides/bots" target="_blank" rel="noopener noreferrer">Perplexity - Perplexity crawlers (PerplexityBot, Perplexity-User)</a></td><td>robots.txt token and role</td><td><span class="badge ok">200</span></td><td class="num">217,148</td><td><code>OK</code></td></tr>
+<tr><td>4</td><td><a href="https://llmstxt.org/" target="_blank" rel="noopener noreferrer">llmstxt.org - The /llms.txt file (v2.1)</a></td><td>llms.txt format (H1, blockquote summary, Base URL, H2 file lists)</td><td><span class="badge ok">200</span></td><td class="num">36,833</td><td><code>OK</code></td></tr>
+<tr><td>5</td><td><a href="https://www.rfc-editor.org/rfc/rfc9309.txt" target="_blank" rel="noopener noreferrer">RFC 9309 - Robots Exclusion Protocol (plain text)</a></td><td>robots.txt syntax and matching rules</td><td><span class="badge ok">200</span></td><td class="num">25,265</td><td><code>OK</code></td></tr>
+<tr><td>6</td><td><a href="https://www.rfc-editor.org/info/rfc9309/" target="_blank" rel="noopener noreferrer">RFC Editor - RFC 9309 landing page</a></td><td>citation link</td><td><span class="badge ok">200</span></td><td class="num">361,677</td><td><code>OK</code></td></tr>
+<tr><td>7</td><td><a href="https://developers.google.com/search/docs/crawling-indexing/overview-google-crawlers" target="_blank" rel="noopener noreferrer">Google Search Central - Google-Extended / crawlers overview</a></td><td>Google-Extended token (Google AI training control)</td><td><span class="badge ok">200</span></td><td class="num">76,030</td><td><code>OK</code></td></tr>
+<tr><td>8</td><td><a href="https://commoncrawl.org/ccbot" target="_blank" rel="noopener noreferrer">Common Crawl - CCBot (crawler info page)</a></td><td>CCBot token and purpose</td><td><span class="badge ok">200</span></td><td class="num">18,918</td><td><code>OK</code></td></tr>
+<tr><td>9</td><td><a href="https://support.apple.com/en-us/119829" target="_blank" rel="noopener noreferrer">Apple - About Applebot and Applebot-Extended</a></td><td>Applebot-Extended token (Apple Intelligence training control)</td><td><span class="badge ok">200</span></td><td class="num">134,431</td><td><code>OK</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2 id="faq">7. FAQ</h2>
+  <div class="faq-list">
+    <details class="faq-item"><summary>Is this llms.txt + robots.txt generator really free?</summary><p class="faq-a">Yes. The tool runs entirely in your browser, needs no signup or account, and costs $0. There is no server-side processing.</p></details>
+    <details class="faq-item"><summary>What is the difference between Search, User-requested and Training crawlers?</summary><p class="faq-a">Search crawlers build AI search results and cite pages (OAI-SearchBot, PerplexityBot, Claude-SearchBot). User-requested fetches happen because a person asked the assistant (ChatGPT-User). Training crawlers collect content for model training (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended).</p></details>
+    <details class="faq-item"><summary>Which preset should I choose?</summary><p class="faq-a">For most websites the recommended preset Search-Friendly, Block Training is the safest default: search and citation crawlers are allowed while training crawlers are disallowed. Choose Allow All AI to let every listed bot in, or Block All AI to disallow all nine.</p></details>
+    <details class="faq-item"><summary>Does an empty Disallow line block everything?</summary><p class="faq-a">No. Under RFC 9309 an empty Disallow value matches nothing, which means everything is allowed. The checker flags an empty Disallow as a warning so you do not block or allow bots by accident.</p></details>
+    <details class="faq-item"><summary>How many links can I put in llms.txt?</summary><p class="faq-a">Up to 40 links across all sections. llms.txt is a curated index, not a sitemap; keep each section short and link to the pages you most want an AI assistant to read and cite.</p></details>
+    <details class="faq-item"><summary>What is llms-full.txt?</summary><p class="faq-a">llms-full.txt is the expanded companion of llms.txt. The tool builds it from the same sections and links, turning each link into a subsection with its URL and note so you can paste the full page text under each heading if you want to ship complete content.</p></details>
+    <details class="faq-item"><summary>Does ChatGPT-User follow robots.txt?</summary><p class="faq-a">OpenAI documents that because ChatGPT-User actions are initiated by a user, robots.txt rules may not apply. The toggle still writes a group for that token so your policy is explicit, but do not rely on it alone.</p></details>
+    <details class="faq-item"><summary>Can I check the generated files?</summary><p class="faq-a">Yes. The live validation panel runs an RFC 9309 syntax check on the generated robots.txt and an llms.txt structure lint on every change. For a full 0-100 audit including JSON-LD, hreflang and citable facts, paste your page into the free AI Citation Readiness Checker (see section 5).</p></details>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p><b>FreeToolBay · LLMs.txt + Robots.txt AI Crawler Generator v1.0.0</b> — free, browser-only, no server, no signup · Built 2026-12-31 · 0 network requests.</p>
+    <p>This tool provides general information about robots.txt and llms.txt conventions and is not legal advice. <a href="../">All FreeToolBay tools</a> · <a href="../ai-citation-readiness-checker/">AI Citation Readiness Checker</a>.</p>
+  </div>
+</footer>
+<script src="engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.FTBLlmsRobots;
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  var state = {
+    site: E.defaultSite(),
+    policy: E.defaultPolicy(),
+    extras: E.defaultExtrasText()
+  };
+
+  /* ---------------- inputs -> state ---------------- */
+  function readSiteInputs() {
+    state.site.name = el('site-name').value;
+    state.site.url = el('site-url').value;
+    state.site.summary = el('site-summary').value;
+    state.site.baseUrl = el('site-base').value;
+  }
+  function readExtrasInputs() {
+    state.extras.sitemaps = el('ex-sitemaps').value;
+    state.extras.disallow = el('ex-disallow').value;
+    state.extras.allow = el('ex-allow').value;
+    state.extras.applyToAll = el('ex-apply-all').checked;
+  }
+
+  /* ---------------- editor ---------------- */
+  function renderEditor() {
+    var html = '';
+    state.site.sections.forEach(function (sec, si) {
+      html += '<div class="sec-block" data-si="' + si + '">' +
+        '<div class="sec-head"><div><label for="sec-title-' + si + '">Section title (H2)</label>' +
+        '<input type="text" id="sec-title-' + si + '" class="sec-title" data-si="' + si + '" value="' + esc(sec.title) + '" placeholder="e.g. Docs"></div>' +
+        '<button type="button" class="btn small secondary del-section" data-si="' + si + '">Remove section</button></div>' +
+        '<div class="link-head">Links (title · URL · optional note)</div><div class="link-rows">';
+      sec.links.forEach(function (l, li) {
+        var base = 'si-' + si + '-li-' + li;
+        html += '<div class="link-row" data-si="' + si + '" data-li="' + li + '">' +
+          '<input type="text" id="' + base + '-t" class="ln-title" data-si="' + si + '" data-li="' + li + '" value="' + esc(l.title) + '" placeholder="Link title" aria-label="Link title">' +
+          '<input type="text" id="' + base + '-u" class="ln-url" data-si="' + si + '" data-li="' + li + '" value="' + esc(l.url) + '" placeholder="https://example.com/page" aria-label="Link URL">' +
+          '<input type="text" id="' + base + '-n" class="ln-note" data-si="' + si + '" data-li="' + li + '" value="' + esc(l.note) + '" placeholder="Optional note" aria-label="Link note">' +
+          '<button type="button" class="btn small secondary del-link" data-si="' + si + '" data-li="' + li + '">Remove</button></div>';
+      });
+      html += '</div><div class="btn-row"><button type="button" class="btn small add-link" data-si="' + si + '">+ Add link</button></div></div>';
+    });
+    el('sections-editor').innerHTML = html;
+  }
+
+  /* ---------------- bot toggles ---------------- */
+  function renderBots() {
+    var html = '';
+    E.ROLES.forEach(function (role) {
+      html += '<div class="role-block"><div class="role-title"><h4>' + esc(role.label) + '</h4><span>' + esc(role.desc) + '</span></div>';
+      E.BOTS.filter(function (b) { return b.role === role.id; }).forEach(function (b) {
+        var d = state.policy[b.id] === 'allow' ? 'allow' : 'disallow';
+        html += '<div class="bot-row" data-bot-row="' + b.id + '">' +
+          '<div><div class="b-token">' + esc(b.token) + '</div><div class="b-owner">' + esc(b.owner) + '</div></div>' +
+          '<div class="b-note">' + esc(b.note) + '</div>' +
+          '<button type="button" class="toggle ' + d + '" data-bot="' + b.id + '" aria-pressed="' + (d === 'allow' ? 'true' : 'false') + '" aria-label="' + esc(b.token) + ' policy">' + (d === 'allow' ? 'Allow' : 'Disallow') + '</button></div>';
+      });
+      html += '</div>';
+    });
+    el('bot-groups').innerHTML = html;
+    var ps = E.PRESETS;
+    for (var i = 0; i < ps.length; i++) {
+      var btn = document.querySelector('[data-preset="' + ps[i].id + '"]');
+      if (btn) btn.setAttribute('aria-pressed', E.presetOfPolicy(state.policy) === ps[i].id ? 'true' : 'false');
+    }
+  }
+
+  /* ---------------- lint rendering ---------------- */
+  function renderList(ulId, items, okMsg) {
+    var ul = el(ulId), html = '';
+    if (!items.length) { html = '<li class="ok">' + esc(okMsg) + '</li>'; }
+    else {
+      items.forEach(function (it) {
+        var lv = it.level || (it.code && it.code.charAt(0) === 'E' ? 'error' : 'warning');
+        var cls = lv === 'error' || lv === 'err' ? 'err' : (lv === 'warning' || lv === 'warn' ? 'warn' : 'ok');
+        html += '<li class="' + cls + '">' + esc(it.message) + '</li>';
+      });
+    }
+    ul.innerHTML = html;
+  }
+
+  /* ---------------- main update ---------------- */
+  function update() {
+    var site = state.site;
+    var v = E.validateSite(site);
+    var ve = E.validateExtras(state.extras);
+    var llms = E.buildLlmsTxt(site);
+    var full = E.buildLlmsFullTxt(site);
+    var robots = E.buildRobotsTxt(site, state.policy, state.extras);
+    el('out-llms').value = llms;
+    el('out-full').value = full;
+    el('out-robots').value = robots;
+
+    var llmsIssues = E.llmsLint(site);
+    var robotCheck = E.checkRobotsText(robots);
+    var siteIssues = v.errors.map(function (x) { return { level: 'error', message: x.message }; })
+      .concat(v.warnings.map(function (x) { return { level: 'warning', message: x.message }; }))
+      .concat(ve.errors.map(function (x) { return { level: 'error', message: x.message }; }))
+      .concat(ve.warnings.map(function (x) { return { level: 'warning', message: x.message }; }));
+    renderList('lint-site', siteIssues, 'Site details and links look valid.');
+    renderList('lint-llms', llmsIssues, 'llms.txt passes the structure lint.');
+    renderList('lint-robots', robotCheck.errors.concat(robotCheck.warnings), 'robots.txt passes the RFC 9309 syntax check.');
+
+    var errCount = v.errors.length + ve.errors.length + llmsIssues.filter(function (x) { return x.level === 'error'; }).length + robotCheck.errors.length;
+    var warnCount = v.warnings.length + ve.warnings.length + llmsIssues.filter(function (x) { return x.level === 'warning'; }).length + robotCheck.warnings.length;
+    el('lint-errors').textContent = String(errCount);
+    el('lint-warnings').textContent = String(warnCount);
+    var badge = el('lint-ok-badge');
+    badge.textContent = errCount === 0 ? (warnCount === 0 ? 'No errors, no warnings' : 'No errors · ' + warnCount + ' warning' + (warnCount > 1 ? 's' : '')) : errCount + ' error' + (errCount > 1 ? 's' : '');
+    badge.className = 'badge ' + (errCount === 0 ? (warnCount === 0 ? 'ok' : 'warn') : 'err');
+
+    el('rs-groups').textContent = String(robotCheck.stats.groups);
+    el('rs-agents').textContent = String(robotCheck.stats.agents);
+    el('rs-allow').textContent = String(robotCheck.stats.allow);
+    el('rs-disallow').textContent = String(robotCheck.stats.disallow);
+
+    var total = E.countLinks(site);
+    el('stat-links').textContent = total + ' / ' + E.MAX_LINKS;
+    el('stat-sections').textContent = String(E.countSections(site));
+    var ps = E.policySummary(state.policy);
+    el('stat-bots').textContent = ps.allow + ' allow / ' + ps.disallow + ' disallow';
+    var pid = E.presetOfPolicy(state.policy), pname = 'Custom';
+    E.PRESETS.forEach(function (p) { if (p.id === pid) pname = p.name; });
+    el('stat-preset').textContent = pname;
+
+    el('editor-msg').textContent = total >= E.MAX_LINKS ? 'Link limit reached: 40 is the maximum.' : '';
+  }
+
+  function syncInputsFromState() {
+    el('site-name').value = state.site.name;
+    el('site-url').value = state.site.url;
+    el('site-summary').value = state.site.summary;
+    el('site-base').value = state.site.baseUrl;
+    el('ex-sitemaps').value = state.extras.sitemaps;
+    el('ex-disallow').value = state.extras.disallow;
+    el('ex-allow').value = state.extras.allow;
+    el('ex-apply-all').checked = state.extras.applyToAll !== false;
+  }
+
+  /* ---------------- events ---------------- */
+  ['site-name', 'site-url', 'site-summary', 'site-base'].forEach(function (id) {
+    el(id).addEventListener('input', function () { readSiteInputs(); update(); });
+  });
+  ['ex-sitemaps', 'ex-disallow', 'ex-allow'].forEach(function (id) {
+    el(id).addEventListener('input', function () { readExtrasInputs(); update(); });
+  });
+  el('ex-apply-all').addEventListener('change', function () { readExtrasInputs(); update(); });
+
+  el('sections-editor').addEventListener('input', function (ev) {
+    var t = ev.target, si = parseInt(t.getAttribute('data-si'), 10);
+    if (isNaN(si) || !state.site.sections[si]) return;
+    if (t.classList.contains('sec-title')) { state.site.sections[si].title = t.value; }
+    else if (t.classList.contains('ln-title') || t.classList.contains('ln-url') || t.classList.contains('ln-note')) {
+      var li = parseInt(t.getAttribute('data-li'), 10), l = state.site.sections[si].links[li];
+      if (!l) return;
+      if (t.classList.contains('ln-title')) l.title = t.value;
+      else if (t.classList.contains('ln-url')) l.url = t.value;
+      else l.note = t.value;
+    }
+    update();
+  });
+  el('sections-editor').addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (t.classList.contains('del-link')) {
+      var si = parseInt(t.getAttribute('data-si'), 10), li = parseInt(t.getAttribute('data-li'), 10);
+      state.site.sections[si].links.splice(li, 1);
+      renderEditor(); update();
+    } else if (t.classList.contains('add-link')) {
+      var si2 = parseInt(t.getAttribute('data-si'), 10);
+      if (E.countLinks(state.site) >= E.MAX_LINKS) { el('editor-msg').textContent = 'Link limit reached: 40 is the maximum.'; return; }
+      state.site.sections[si2].links.push({ title: '', url: '', note: '' });
+      renderEditor(); update();
+    } else if (t.classList.contains('del-section')) {
+      var si3 = parseInt(t.getAttribute('data-si'), 10);
+      state.site.sections.splice(si3, 1);
+      renderEditor(); update();
+    }
+  });
+  el('add-section').addEventListener('click', function () {
+    state.site.sections.push({ title: '', links: [{ title: '', url: '', note: '' }] });
+    renderEditor(); update();
+  });
+  el('reset-example').addEventListener('click', function () {
+    state.site = E.defaultSite();
+    state.policy = E.defaultPolicy();
+    state.extras = E.defaultExtrasText();
+    syncInputsFromState(); renderEditor(); renderBots(); update();
+  });
+
+  el('bot-groups').addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t.getAttribute) return;
+    var id = t.getAttribute('data-bot');
+    if (!id) return;
+    state.policy[id] = state.policy[id] === 'allow' ? 'disallow' : 'allow';
+    renderBots(); update();
+  });
+  document.querySelectorAll('[data-preset]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.policy = E.policyFromPreset(btn.getAttribute('data-preset'));
+      renderBots(); update();
+    });
+  });
+
+  /* ---------------- copy / download ---------------- */
+  function outputText(key) {
+    if (key === 'llms') return el('out-llms').value;
+    if (key === 'full') return el('out-full').value;
+    return el('out-robots').value;
+  }
+  function outputName(key) {
+    if (key === 'llms') return 'llms.txt';
+    if (key === 'full') return 'llms-full.txt';
+    return 'robots.txt';
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta); return ok;
+  }
+  function flash(btn, msg) {
+    var label = btn.getAttribute('data-label') || btn.textContent;
+    btn.textContent = msg;
+    window.setTimeout(function () { btn.textContent = label; }, 1400);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-copy'), text = outputText(key);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { flash(btn, 'Copied!'); },
+          function () { flash(btn, fallbackCopy(text) ? 'Copied!' : 'Copy failed'); });
+      } else { flash(btn, fallbackCopy(text) ? 'Copied!' : 'Copy failed'); }
+    });
+  });
+  document.querySelectorAll('[data-download]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var key = btn.getAttribute('data-download');
+      var blob = new Blob([outputText(key)], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = outputName(key);
+      document.body.appendChild(a); a.click();
+      window.setTimeout(function () { URL.revokeObjectURL(url); if (a.parentNode) a.parentNode.removeChild(a); }, 600);
+      var msg = el(key === 'robots' ? 'robots-msg' : 'llms-msg');
+      msg.textContent = 'Downloaded ' + outputName(key) + ' (' + outputText(key).length + ' chars).';
+    });
+  });
+
+  /* ---------------- init ---------------- */
+  syncInputsFromState();
+  renderEditor();
+  renderBots();
+  update();
+})();
+</script>
+</body>
+</html>

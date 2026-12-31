@@ -1,8 +1,8 @@
 # FreeToolBay — Full Tool Reference
 
-FreeToolBay (https://ddaa2244-crypto.github.io/freetoolbay/) is a collection of 38 free browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool is a single self-contained web page: no signup, no account, no daily limit. All calculations, parsing and file handling run locally in the visitor's browser (JavaScript and, for cryptography, the Web Crypto API); nothing typed, pasted or selected is uploaded to a server. The only external request on any page is a Google Analytics 4 tag (G-HRHTVW77CN), which never receives inputs.
+FreeToolBay (https://ddaa2244-crypto.github.io/freetoolbay/) is a collection of 40 free browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool is a single self-contained web page: no signup, no account, no daily limit. All calculations, parsing and file handling run locally in the visitor's browser (JavaScript and, for cryptography, the Web Crypto API); nothing typed, pasted or selected is uploaded to a server. The only external request on any page is a Google Analytics 4 tag (G-HRHTVW77CN), which never receives inputs.
 
-Rates, tax rules, list prices and statutory figures were checked on the date shown on each page and each page links to the official sources it uses. Results are estimates for planning and comparison, not tax, legal or accounting advice. `sitemap.xml` lists all 44 URLs (hub + 4 site pages + 38 tools + 1 sub-hub). Machine-readable summary: `https://ddaa2244-crypto.github.io/freetoolbay/llms.txt`.
+Rates, tax rules, list prices and statutory figures were checked on the date shown on each page and each page links to the official sources it uses. Results are estimates for planning and comparison, not tax, legal or accounting advice. `sitemap.xml` lists all 46 URLs (hub + 4 site pages + 40 tools + 1 sub-hub). Machine-readable summary: `https://ddaa2244-crypto.github.io/freetoolbay/llms.txt`.
 
 ---
 
@@ -394,9 +394,33 @@ URL: https://ddaa2244-crypto.github.io/freetoolbay/b2b-leak-calculators/failed-p
 
 ---
 
+## 39. AI Citation Readiness Checker — llms.txt, robots.txt & JSON-LD Audit
+
+URL: https://ddaa2244-crypto.github.io/freetoolbay/ai-citation-readiness-checker/
+
+- Purpose: score any web page 0-100 for AI citation readiness — whether AI answer engines can crawl it, read it without JavaScript, parse its structured data and quote concrete facts — then hand back a prioritized fix list and copy-ready llms.txt, JSON-LD and robots.txt templates.
+- Inputs: URL (live fetch when the site allows CORS), pasted page source with optional robots.txt and llms.txt text, or 3 one-click sample presets (strong, partial, blocked).
+- Outputs: 0-100 readiness score and grade (Ready 85-100, Needs Fixes 60-84, At Risk 35-59, Blocked 0-34); 8 weighted checks (robots.txt 16, llms.txt 14, JSON-LD 14, rendered text 12, citable facts 12, Q&A 12, hreflang 10, links 10); prioritized fix list; templates; Markdown/JSON report download; A4 print summary.
+- Basis: robots.txt parsing per RFC 9309; llms.txt per the llmstxt.org convention; crawler names and behaviour from OpenAI, Anthropic, Perplexity, Google and Apple public documentation (sources listed on the page with status codes and check date 2026-12-31).
+- Privacy: runs in the browser; live fetch is done by the browser itself (most sites block it via CORS — the page says so); the only network request is the GA4 page-view tag (G-HRHTVW77CN). Not affiliated with OpenAI, Anthropic, Perplexity or Google.
+
+---
+
+## 40. LLMs.txt + Robots.txt AI Crawler Generator — Free llms.txt & robots.txt Builder
+
+URL: https://ddaa2244-crypto.github.io/freetoolbay/llms-robots-generator/
+
+- Purpose: generate an llms.txt and llms-full.txt in the llmstxt.org v2.1 format together with a robots.txt AI crawler policy for 9 bots, with role-based toggles (Search / User-requested / Training), three presets and a live RFC 9309 syntax check.
+- Inputs: site name (H1), site URL (Base URL), one-line summary (blockquote), up to 40 section links ([title](url): note); 9 bots (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, ClaudeBot, GPTBot, Google-Extended, CCBot, Applebot-Extended) each Allow/Disallow; presets Search-Friendly Block Training, Allow All AI, Block All AI; existing Sitemap/Disallow/Allow paths to merge.
+- Outputs: live llms.txt, llms-full.txt and robots.txt output, one-click copy and download for each, validation errors and warnings (RFC 9309: empty Disallow, path not starting with /, full URL path, duplicate groups, unknown directives, Sitemap URL format).
+- Basis: llmstxt.org v2.1, RFC 9309, and OpenAI, Anthropic, Perplexity, Google Search Central, Common Crawl and Apple crawler documentation (sources listed on the page, checked 2026-12-31).
+- Privacy: runs in the browser; nothing is sent to a server; the only network request is the GA4 page-view tag (G-HRHTVW77CN). General information, not legal advice.
+
+---
+
 ## Site pages
 
-- Hub (all 38 tools): https://ddaa2244-crypto.github.io/freetoolbay/
+- Hub (all 40 tools): https://ddaa2244-crypto.github.io/freetoolbay/
 - B2B leak calculators hub: https://ddaa2244-crypto.github.io/freetoolbay/b2b-leak-calculators/
 - About: https://ddaa2244-crypto.github.io/freetoolbay/about/
 - Privacy Policy: https://ddaa2244-crypto.github.io/freetoolbay/privacy/

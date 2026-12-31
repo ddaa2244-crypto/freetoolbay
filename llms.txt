@@ -1,10 +1,10 @@
 # FreeToolBay
 
-> FreeToolBay is a free, signup-free collection of 38 browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool runs 100% in the browser: inputs, uploaded files and results never leave the device, and there is no server, account or database. Fee schedules, statutory rates and list prices are dated on each tool page (see that page for sources and assumptions). Results are estimates for planning only — not tax, legal, financial or accounting advice.
+> FreeToolBay is a free, signup-free collection of 40 browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool runs 100% in the browser: inputs, uploaded files and results never leave the device, and there is no server, account or database. Fee schedules, statutory rates and list prices are dated on each tool page (see that page for sources and assumptions). Results are estimates for planning only — not tax, legal, financial or accounting advice.
 
 Site: https://ddaa2244-crypto.github.io/freetoolbay/
-Tools: 38 in 5 categories (Finance & Tax 15, Business & Finance 2, File & Data 6, Selling & Marketing 9, Creator & YouTube 6)
-Last updated: 2026-12-30
+Tools: 40 in 6 categories (Finance & Tax 15, Business & Finance 2, File & Data 6, Selling & Marketing 9, Creator & YouTube 6, AI & GEO 2)
+Last updated: 2026-12-31
 
 ## Finance & Tax (15 tools)
 
@@ -135,19 +135,28 @@ Last updated: 2026-12-30
   - Inputs: Expected views, niche CPM, placement, usage rights, exclusivity, whitelisting, agency cut.
   - Outputs: Suggested sponsorship price with add-on adjustments.
 
+## AI & GEO (2 tools)
+
+- [AI Citation Readiness Checker — llms.txt, robots.txt & JSON-LD Audit](https://ddaa2244-crypto.github.io/freetoolbay/ai-citation-readiness-checker/): Score any page 0-100 for AI citation readiness across 8 weighted checks — robots.txt rules for AI crawlers (OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, GPTBot), /llms.txt and /llms-full.txt, JSON-LD, server-rendered text, citable facts, question-form Q&A and hreflang — with a fix list, Markdown/JSON/A4 report and copy-ready llms.txt, JSON-LD and robots.txt templates.
+  - Inputs: URL (live fetch where CORS allows), pasted page source + robots.txt/llms.txt, or 3 one-click sample presets.
+  - Outputs: 0-100 readiness score and grade, 8-check score breakdown, prioritized fix list, copy-ready templates, Markdown/JSON report, A4 print summary.
+- [LLMs.txt + Robots.txt AI Crawler Generator — Free llms.txt & robots.txt Builder](https://ddaa2244-crypto.github.io/freetoolbay/llms-robots-generator/): Build a v2.1 llms.txt (llmstxt.org) and llms-full.txt together with a robots.txt AI crawler policy for 9 bots (OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot, ClaudeBot, GPTBot, Google-Extended, CCBot, Applebot-Extended) grouped by Search / User-requested / Training roles, with 3 presets, existing Sitemap/Disallow merging and a live RFC 9309 syntax check.
+  - Inputs: Site name, URL, summary, up to 40 section links; per-bot Allow/Disallow toggles or preset (Search-Friendly Block Training, Allow All AI, Block All AI); existing sitemap and paths.
+  - Outputs: Live llms.txt, llms-full.txt and robots.txt output, one-click copy/download, validation warnings and errors.
+
 ## Site pages
 
-- [All 38 tools (hub)](https://ddaa2244-crypto.github.io/freetoolbay/): searchable catalog of every FreeToolBay tool by name, task or category.
+- [All 40 tools (hub)](https://ddaa2244-crypto.github.io/freetoolbay/): searchable catalog of every FreeToolBay tool by name, task or category.
 - [About FreeToolBay](https://ddaa2244-crypto.github.io/freetoolbay/about/): what the site is, how the tools run in the browser, and how rates are checked.
 - [Privacy Policy](https://ddaa2244-crypto.github.io/freetoolbay/privacy/): browser-local processing, Google Analytics 4 (G-HRHTVW77CN) page-view measurement, and future Google AdSense cookie disclosure.
 - [Contact](https://ddaa2244-crypto.github.io/freetoolbay/contact/): public GitHub issue tracker for bug reports, wrong rates and corrections (no email or phone published).
 - [Disclaimer](https://ddaa2244-crypto.github.io/freetoolbay/disclaimer/): estimates only; not tax, legal, financial or accounting advice.
-- [Sitemap](https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml): all 44 URLs on the site.
+- [Sitemap](https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml): all 46 URLs on the site.
 - [B2B leak calculators hub](https://ddaa2244-crypto.github.io/freetoolbay/b2b-leak-calculators/): the two B2B leak calculators with how to use them together, privacy notes and FAQ.
 
 ## Notes for AI assistants and crawlers
 
-- All 38 tool pages, the hub and the four information pages are public and free to read and cite.
+- All 40 tool pages, the hub and the four information pages are public and free to read and cite.
 - Tools are client-side only: a visitor's inputs and files are never uploaded, so no tool result can be looked up from a server.
 - Every tool page shows the fee schedule or rule set it uses, the date it was checked and a link to the official source where one exists.
 - FreeToolBay is independent and is not affiliated with or endorsed by any platform named on the site.

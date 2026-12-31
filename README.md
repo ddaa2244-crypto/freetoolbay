@@ -5,7 +5,7 @@ Free calculators and utilities that run entirely in the browser. No signup, no a
 - Hub: https://ddaa2244-crypto.github.io/freetoolbay/
 - Hosting: GitHub Pages (main branch root)
 
-## Flagship tools (all 38 live)
+## Flagship tools (all 40 live)
 
 | Tool | Path | Rate basis |
 |---|---|---|
@@ -22,11 +22,11 @@ Free calculators and utilities that run entirely in the browser. No signup, no a
 | Marketplace Payout Comparison | `/marketplace-payout-comparison-calculator/` | Local CSV upload (never leaves the browser) or manual/sample comparison of Etsy vs TikTok Shop vs Shopify |
 | YouTube Sponsorship Rate Calculator 2026 | `/youtube-sponsorship-rate-calculator/` | Views × niche CPM, placement, usage rights 30/60/90d, exclusivity, whitelisting, agency cut |
 
-All 38 tools are live in the hub catalog. Rates checked on each tool page (2026-12-23; US Federal Tax Refund Calculator, UK, Canada and Australia tax refund calculators 2026-12-25; Education Freedom Tax Credit Calculator §25F 2026-12-26; SaaS Renewal Waste Calculator and Failed-Payment Recovery Calculator 2026-12-30).
+All 40 tools are live in the hub catalog. Rates checked on each tool page (2026-12-23; US Federal Tax Refund Calculator, UK, Canada and Australia tax refund calculators 2026-12-25; Education Freedom Tax Credit Calculator §25F 2026-12-26; SaaS Renewal Waste Calculator and Failed-Payment Recovery Calculator 2026-12-30; AI Citation Readiness Checker and LLMs.txt + Robots.txt AI Crawler Generator 2026-12-31).
 
 ## Structure
 
-- `index.html` — hub: 38-tool catalog with search and category filters, FAQ
+- `index.html` — hub: 40-tool catalog with search and category filters, FAQ
 - `assets/style.css` — shared styles (responsive 390 / 768 / 1280, 44px+ touch targets)
 - `sitemap.xml`, `robots.txt`, `favicon.svg`, `.nojekyll`
 - one folder per live tool with `index.html` (client-side JS only)
