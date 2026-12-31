@@ -350,7 +350,7 @@
     var presetName = presets === 'custom' ? 'Custom' : (function () { for (var p = 0; p < PRESETS.length; p++) if (PRESETS[p].id === presets) return PRESETS[p].name; return 'Custom'; })();
     var out = [];
     out.push('# robots.txt - AI crawler policy');
-    out.push('# Generated with FreeToolBay LLMs.txt + Robots.txt AI Crawler Generator (v' + VERSION + ', staging preview build)');
+    out.push('# Generated with FreeToolBay LLMs.txt + Robots.txt AI Crawler Generator (v' + VERSION + ')');
     out.push('# Policy preset: ' + presetName);
     out.push('# RFC 9309: product tokens are case-insensitive; the most specific matching group wins; Allow wins a tie.');
     out.push('# Roles in this file:');
