@@ -1,8 +1,8 @@
 # FreeToolBay — Full Tool Reference
 
-FreeToolBay (https://ddaa2244-crypto.github.io/freetoolbay/) is a collection of 40 free browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool is a single self-contained web page: no signup, no account, no daily limit. All calculations, parsing and file handling run locally in the visitor's browser (JavaScript and, for cryptography, the Web Crypto API); nothing typed, pasted or selected is uploaded to a server. The only external request on any page is a Google Analytics 4 tag (G-HRHTVW77CN), which never receives inputs.
+FreeToolBay (https://ddaa2244-crypto.github.io/freetoolbay/) is a collection of 41 free browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool is a single self-contained web page: no signup, no account, no daily limit. All calculations, parsing and file handling run locally in the visitor's browser (JavaScript and, for cryptography, the Web Crypto API); nothing typed, pasted or selected is uploaded to a server. The only external request on any page is a Google Analytics 4 tag (G-HRHTVW77CN), which never receives inputs.
 
-Rates, tax rules, list prices and statutory figures were checked on the date shown on each page and each page links to the official sources it uses. Results are estimates for planning and comparison, not tax, legal or accounting advice. `sitemap.xml` lists all 46 URLs (hub + 4 site pages + 40 tools + 1 sub-hub). Machine-readable summary: `https://ddaa2244-crypto.github.io/freetoolbay/llms.txt`.
+Rates, tax rules, list prices and statutory figures were checked on the date shown on each page and each page links to the official sources it uses. Results are estimates for planning and comparison, not tax, legal or accounting advice. `sitemap.xml` lists all 47 URLs (hub + 4 site pages + 41 tools + 1 sub-hub). Machine-readable summary: `https://ddaa2244-crypto.github.io/freetoolbay/llms.txt`.
 
 ---
 
@@ -418,9 +418,21 @@ URL: https://ddaa2244-crypto.github.io/freetoolbay/llms-robots-generator/
 
 ---
 
+## 41. Trump Account ($1,000 + Growth) Calculator — Eligibility & Compound Growth
+
+URL: https://ddaa2244-crypto.github.io/freetoolbay/trump-account-calculator/
+
+- Purpose: check whether a child qualifies for the one-time $1,000 federal Trump Account pilot contribution under IRC §6434 and the final regulations T.D. 10062 (91 FR 87868, Dec 30, 2026), then project how a Trump Account could grow with family and section 128 employer contributions, fees and inflation.
+- Inputs: Child's date of birth, election date, and four facts (U.S. citizen, SSN issued, anticipated qualifying child under IRC 152(c), no prior processed pilot election); birth year, $1,000 seed on/off, family contribution per year, employer contribution per year, annual return (5% / 7% / 10% presets or slider), annual expense ratio, inflation (2026 dollars), horizon age (18, 25, 30, 59.5 or 18-90), optional projection of the statutory limit indexing after 2027.
+- Outputs: Per-test eligibility verdict and election deadline (December 31 of the year the child attains age 17), ending balance nominal and in 2026 dollars, total contributed, growth after fees, fees, net annual return; milestone timeline, pure HTML/CSS stacked-bar chart, year-by-year table, four-scenario comparison (seed only, $50/month, $100/month, maximum limit), CSV downloads and a 1-page A4 print summary.
+- Basis: T.D. 10062 (91 FR 87868-87880, FR Doc. 2026-26575, RIN 1545-BS00, published Dec 30, 2026; effective Mar 1, 2027; applies on or after Jan 1, 2026) adds 26 CFR 301.6434-1: eligible child (born after Dec 31, 2024 and before Jan 1, 2029, U.S. citizen, SSN, no prior processed election, anticipated qualifying child), election period and deadlines by birth year (2042-2045), first-election rule, no §9100 relief. IRC 530A: $5,000 annual limit for 2026-2027, indexed after 2027 (base year 2026, rounded down to the next $100), exempt contributions, 0.1% fee cap and no leverage for eligible investments, distribution rules. IRC 128: employer contributions excluded up to $2,500 per employee per year (2026-2027), counted toward the $5,000 limit. Growth period ends December 31 of the year the child attains age 17 (T.D. 10056, 26 CFR 1.530A-1T). 2028 and later indexed limits and the final eligible-investment and employer-contribution rules are marked PENDING as of 2026-12-31 (not guessed). Facts checked 2026-12-31; 26 official sources listed with HTTP status on the page (25 HTTP 200, 1 HTTP 403 Congress.gov bot protection).
+- Privacy: runs in the browser; inputs stay on the device (localStorage optional); the only network request is the GA4 page-view tag (G-HRHTVW77CN). Not tax, legal or financial advice.
+
+---
+
 ## Site pages
 
-- Hub (all 40 tools): https://ddaa2244-crypto.github.io/freetoolbay/
+- Hub (all 41 tools): https://ddaa2244-crypto.github.io/freetoolbay/
 - B2B leak calculators hub: https://ddaa2244-crypto.github.io/freetoolbay/b2b-leak-calculators/
 - About: https://ddaa2244-crypto.github.io/freetoolbay/about/
 - Privacy Policy: https://ddaa2244-crypto.github.io/freetoolbay/privacy/

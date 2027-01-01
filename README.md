@@ -5,10 +5,11 @@ Free calculators and utilities that run entirely in the browser. No signup, no a
 - Hub: https://ddaa2244-crypto.github.io/freetoolbay/
 - Hosting: GitHub Pages (main branch root)
 
-## Flagship tools (all 40 live)
+## Flagship tools (all 41 live)
 
 | Tool | Path | Rate basis |
 |---|---|---|
+| Trump Account ($1,000 + Growth) Calculator | `/trump-account-calculator/` | IRC §6434 pilot $1,000 contribution, T.D. 10062 (91 FR 87868, Dec 30 2026, effective 2027-03-01), eligible child born 2025–2028, election deadline Dec 31 of the year the child turns 17; IRC 530A $5,000 limit and IRC 128 $2,500 employer limit (2026–2027, indexed after); 2028+ limits PENDING (basis 2026-12-31) |
 | Education Freedom Tax Credit Calculator (2027) | `/education-freedom-tax-credit-calculator/` | IRC §25F (P.L. 119-21 §70411): $1,700 cap per taxpayer, $3,400 married filing jointly (each spouse separate), state scholarship tax credit subtracted first, nonrefundable with 5-year FIFO carryforward; IRS IR-2026-154 · Notice 2027-3 · REG-117199-25 |
 | US Federal Tax Refund Calculator (2026 Tax Year) | `/us-federal-tax-refund-calculator/` | IRS Rev. Proc. 2025-32 2026 brackets, standard deduction $16,100 / $32,200 / $24,150; Notice 2025-67 retirement limits; 2026 Schedule 8812 CTC $2,200 / ACTC $1,700 |
 | UK Tax Refund Calculator 2026/27 | `/uk-tax-refund-calculator/` | UK 2026/27 (6 Apr 2026 – 5 Apr 2027) England/Wales/NI: Personal Allowance £12,570 (taper over £100,000), 20/40/45% Income Tax, Class 1 employee NI (category A) 8% £12,570–£50,270 + 2% above |
@@ -22,11 +23,11 @@ Free calculators and utilities that run entirely in the browser. No signup, no a
 | Marketplace Payout Comparison | `/marketplace-payout-comparison-calculator/` | Local CSV upload (never leaves the browser) or manual/sample comparison of Etsy vs TikTok Shop vs Shopify |
 | YouTube Sponsorship Rate Calculator 2026 | `/youtube-sponsorship-rate-calculator/` | Views × niche CPM, placement, usage rights 30/60/90d, exclusivity, whitelisting, agency cut |
 
-All 40 tools are live in the hub catalog. Rates checked on each tool page (2026-12-23; US Federal Tax Refund Calculator, UK, Canada and Australia tax refund calculators 2026-12-25; Education Freedom Tax Credit Calculator §25F 2026-12-26; SaaS Renewal Waste Calculator and Failed-Payment Recovery Calculator 2026-12-30; AI Citation Readiness Checker and LLMs.txt + Robots.txt AI Crawler Generator 2026-12-31).
+All 41 tools are live in the hub catalog. Rates checked on each tool page (2026-12-23; US Federal Tax Refund Calculator, UK, Canada and Australia tax refund calculators 2026-12-25; Education Freedom Tax Credit Calculator §25F 2026-12-26; SaaS Renewal Waste Calculator and Failed-Payment Recovery Calculator 2026-12-30; AI Citation Readiness Checker and LLMs.txt + Robots.txt AI Crawler Generator 2026-12-31; Trump Account ($1,000 + Growth) Calculator 2027-01-01).
 
 ## Structure
 
-- `index.html` — hub: 40-tool catalog with search and category filters, FAQ
+- `index.html` — hub: 41-tool catalog with search and category filters, FAQ
 - `assets/style.css` — shared styles (responsive 390 / 768 / 1280, 44px+ touch targets)
 - `sitemap.xml`, `robots.txt`, `favicon.svg`, `.nojekyll`
 - one folder per live tool with `index.html` (client-side JS only)

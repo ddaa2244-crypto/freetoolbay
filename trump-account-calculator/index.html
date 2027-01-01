@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script src="ga4.js"></script>
+<meta name="robots" content="index,follow">
+<title>Trump Account ($1,000 + Growth) Calculator - Free Pilot Eligibility &amp; Compound Growth Estimate | FreeToolBay</title>
+<meta name="description" content="Free browser-only calculator for the Trump Account $1,000 pilot contribution (IRC 6434, T.D. 10062, 91 FR 87868) and long-term growth: eligibility check, $5,000 annual limit, $2,500 employer limit, fee and inflation adjustment, scenario comparison, CSV and A4 print. No server, no signup, $0.">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/trump-account-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="Trump Account ($1,000 + Growth) Calculator">
+<meta property="og:description" content="Check $1,000 pilot contribution eligibility under T.D. 10062 and project Trump Account growth with family and employer contributions, fees and inflation.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/trump-account-calculator/">
+<meta property="og:image" content="https://ddaa2244-crypto.github.io/freetoolbay/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trump Account ($1,000 + Growth) Calculator">
+<meta name="twitter:description" content="Free offline estimate of the $1,000 Trump Account pilot contribution and long-term compound growth, with official source links.">
+<meta name="twitter:image" content="https://ddaa2244-crypto.github.io/freetoolbay/og-cover.png">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAFZElEQVR42u1bbUxTZxR+ettCrRQo1gItCC2gfMlUmGwwdDriotv8guliTMZG4ua+QpYtm8kWScTFoMTFzGVOMGNkP6ZjhmyEIBr5EAcMmEyoUOUbqrUF20LLR2nZn7Fs3IttkY7eW87P877n9D7Pfc6957zpZcEB80n5YBo0MH3NGZa9e1lMAT1fMggmg7cHA4upwO1VA+Eu4OfCRrgL+LkwEnBzI9zp7lNhJdwN/GwSlkrA3QlgLab8f847jIhgMc4VV+OrH6+7nwIkIl8EB/jBV8BfKgHGl8CaEH+8lBKHp2NCER4shthPAB+vZQAAi9UKzfAIVFo9FJ0qXGtoR0W9AqOmCfoTECULRG5WGlLWRzgUN6Q34mRhOc4VV2N62nmXyOaFJGY7K/nuLetwOe8dyKQih2P5PA+kJkYhVLICZbWtTiPBaQRsiFyFSyffBpfDfqI8seFSeHA5qGpS0ush+MX7e8Bhk9MPG4zIyS/Fzqyz6BzQAACKrzXj2Plf0f9gmDLXe/u3ICRwBX0ICPIX4pm1cpJ/QP0ICQeO49T3V1DdrITZbAEAdA9qkVdUgWczTuBmSycpjsthI3N3Mn0ISIgOofTnFpZj2GCcM27UNIFDOUWYslhJa3u3bnAKARxnJBULBZR+RZfKZuyA+hEqGzsgk4rQNaBB16AW3YNadA1owCYIWKxW1yfANGGm9HvxeXbFp3/8Db07QdVDHaX/4I5El+sEnaKAFmU/Js0WeHD/+wpMT42HxTqN4/ml6Jvjic8IAob0RpTV3sau59eR1vZvS8CrqfGobOqASOi16AQ4rRFqvafCge2J8OCSOWaxWJBJReDzPP5pml5MikGQvxAjxnGohwzMGIZe2fQUCo6+TioFW9Y9qEVRaR0ulNRCN2KipwIAQNmrRlVTB7ZujIL3cp7dcUJvPjbHr0bGziQMG0xoUQ7QkwAAGNTocKGkFlrdKIID/CDytb/ueZ5cbE+Oha+Aj6v1d+hJAABMWaxoVPQi/3INSipb0K8ehnnKgmB/P7DZtt/ECdGh0OpG0dzeR98DESqrKzyCSFkAqpuVMI1NYsvGSHhyqV9MI8ZxxKRnw2Aco8c06Ig1tPbgtSPnsXrXZ8g+9wvGJ8mdpGA5D2kvLPw84FJngvrRMXz5w1W8cfQ7yvXkdWHMJmDGympb0Xt/iOQPlYgW/LcWvBP05HKwJjQA0WGBiJFLEC2XIEYeiH2ffIs/79r/OlNpdKRDED6P6/oEPLc+HMWnDpP8L2+Kc4gAsZ83+TRJb3L9Eqht6cQ4xTj8VtomBIh87MqRGCtDWNBKkn/mCM2lCRifMONiRSPJ7+O1DCWn30VcRJBNBRUee5Ny7UpdGz36ALlUhJuFn4LnQV2zv7f1oL61G/u2JUAsFODGH/eg6L6PpDg5YsOllDF3+x4iKeMEzFMWejRCh/amIDcrfUFyTZinsOfDrykPTF22FW6604eJySlsjl8NFos17zwG4xgyswtxvbGDfrNA3e0uVDUpESUPhGSlr2PPkkkzfqpoxsHPC3Cro5+e5wH/tpgwCXYkr0V8dAgiVokhFgog+HtEHhufxKBGB/WQAe09D9DQ2o0rdQo8Mpicfl0c/E/W1qlCW6eKchg6e7ESOfml887tm6kl+XQFItciwBlGBXz2mi0iCCaCd2TfohJw49Y9lP/Whrt9aqeAt2f/opbAR6cvLbqSCKZK3964pT9KLhHg7gQ48oER00xfc4ZFOwXY2+HZG7dUAjNSYLIKqPbPYCZmO5hGwuPA034YmgH3JNMg6a4z/fOZ2UonbG1gMnhKBTBRDY+7qcR8A5kA3qYC6KoIR27cX6zwCG4wp5XvAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Trump Account ($1,000 + Growth) Calculator","url":"https://ddaa2244-crypto.github.io/freetoolbay/trump-account-calculator/","description":"Free browser-only calculator that checks eligibility for the one-time $1,000 Trump Account pilot contribution (IRC 6434; T.D. 10062, 91 FR 87868, effective March 1, 2027) and projects long-term growth with family and section 128 employer contributions, expense ratio and inflation.","applicationCategory":"FinanceApplication","applicationSubCategory":"Retirement savings and compound growth calculator","operatingSystem":"Any (static HTML, CSS and JavaScript; runs in the browser, no server)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Eligibility check for the $1,000 pilot contribution under 26 CFR 301.6434-1(b)(1) and (d)(1)","$1,000 government seed plus family and section 128 employer contributions","$5,000 annual limit (2026-2027) and $2,500 employer limit, with optional projected indexing after 2027","Annual return presets 5% / 7% / 10% with a slider, expense ratio and inflation adjustment","Pure HTML/CSS stacked-bar chart and milestone timeline, plus a year-by-year table","Four-scenario comparison, CSV downloads and an A4 print summary"],"publisher":{"@type":"Organization","name":"FreeToolBay","url":"https://ddaa2244-crypto.github.io/freetoolbay/"},"datePublished":"2027-01-01","dateModified":"2027-01-01","version":"2.0.0","inLanguage":"en","isBasedOn":["https://www.federalregister.gov/documents/2026/12/30/2026-26575/trump-accounts-contribution-pilot-program","https://www.federalregister.gov/documents/2026/09/30/2026-20026/trump-accounts","https://www.law.cornell.edu/uscode/text/26/530A","https://www.law.cornell.edu/uscode/text/26/6434","https://www.law.cornell.edu/uscode/text/26/128","https://www.irs.gov/instructions/i4547"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FreeToolBay","item":"https://ddaa2244-crypto.github.io/freetoolbay/"},{"@type":"ListItem","position":2,"name":"Trump Account ($1,000 + Growth) Calculator","item":"https://ddaa2244-crypto.github.io/freetoolbay/trump-account-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Who is eligible for the $1,000 Trump Account pilot contribution?","acceptedAnswer":{"@type":"Answer","text":"A child must: (1) be a U.S. citizen; (2) be born after December 31, 2024 and before January 1, 2029 (birth years 2025 through 2028); (3) have been issued a social security number; (4) have no prior pilot program election that was made and processed for them; and (5) be anticipated by the person making the election to be that person's qualifying child under section 152(c) for the taxable year in which the election is made. The definitions are in 26 CFR 301.6434-1(b)(1) of T.D. 10062 and section 6434(c) of the Internal Revenue Code."}},{"@type":"Question","name":"When is the deadline to elect the $1,000 pilot program contribution?","acceptedAnswer":{"@type":"Answer","text":"Under 26 CFR 301.6434-1(d)(1), the election can be made no earlier than the day the child meets the definition of an eligible child and no later than December 31 of the calendar year in which the child attains age 17. That is December 31, 2042 for a child born in 2025, December 31, 2043 for 2026, December 31, 2044 for 2027 and December 31, 2045 for 2028. Only the first election processed by the IRS counts, and late-election relief under section 9100 is not available."}},{"@type":"Question","name":"Does the $1,000 pilot contribution count toward the $5,000 annual contribution limit?","acceptedAnswer":{"@type":"Answer","text":"No. Section 6434 contributions are exempt contributions under section 530A(c)(2)(B)(iii), so they do not count toward the $5,000 annual limit. The same is true for qualified general contributions and qualified rollover contributions. Section 128 employer contributions do count toward the $5,000 limit."}},{"@type":"Question","name":"How much can family and others contribute to a Trump account each year?","acceptedAnswer":{"@type":"Answer","text":"During the growth period, the total of all contributions other than exempt contributions is limited to $5,000 per calendar year. Section 530A(c)(2) sets $5,000 for 2026 and 2027, indexed for taxable years after 2027 using section 1(f)(3) with 2026 as the base year and rounded down to the next lowest $100. The $1,000 pilot contribution, qualified general contributions and qualified rollover contributions are not counted. Contributions from family and others are not deductible under section 219, can be made even if the child has no compensation, and cannot be made before July 4, 2026."}},{"@type":"Question","name":"How much can an employer contribute to a Trump account?","acceptedAnswer":{"@type":"Answer","text":"Under section 128, employer contributions to an employee's Trump account, or to the Trump account of the employee's dependent, are excluded from the employee's gross income up to $2,500 per employee per year. That $2,500 is also indexed for taxable years after 2027 and rounded down to the next lowest $100. Section 128 employer contributions count toward the $5,000 annual limit, so a $2,500 employer contribution leaves $2,500 of room for other non-exempt contributions in 2026 and 2027."}},{"@type":"Question","name":"How can the money be invested during the growth period?","acceptedAnswer":{"@type":"Answer","text":"During the growth period, section 530A(b)(1)(C)(iii) and (b)(3) allow only eligible investments: a mutual fund or exchange-traded fund that tracks a qualified index (the S&P 500, or another index of primarily U.S. companies for which regulated futures contracts are traded on a qualified board or exchange, and not a sector or industry index), uses no leverage, and charges annual fees and expenses of no more than 0.1 percent. Proposed regulations on eligible investments (CC-00349938-26) were published on August 21, 2026, with a hearing noticed on November 4, 2026, and were not final as of December 31, 2026."}},{"@type":"Question","name":"When can money be taken out of a Trump account?","acceptedAnswer":{"@type":"Answer","text":"Generally no distribution is allowed before the first day of the calendar year in which the account beneficiary attains age 18. During the growth period the only permitted distributions are a qualified rollover contribution to another Trump account, a qualified ABLE rollover contribution at age 17, a refund of excess contributions, and distributions on death. After the growth period, traditional IRA rules generally apply, including ordinary income tax on distributions and the 10% additional tax on early distributions before age 59 1/2 unless an exception applies."}},{"@type":"Question","name":"How is the $1,000 pilot contribution taxed?","acceptedAnswer":{"@type":"Answer","text":"The $1,000 is not gross income to the child when it is contributed. T.D. 10062 treats the election as a $1,000 deemed payment of tax that creates a $1,000 overpayment, which is refunded only as a contribution to the child's Trump account and is not offset against debts or other taxes. The contribution does not create basis, so under section 530A(d)(2)(B) it is generally included in gross income when distributed from the account."}},{"@type":"Question","name":"What does the December 30, 2026 final rule T.D. 10062 actually cover?","acceptedAnswer":{"@type":"Answer","text":"T.D. 10062 (91 FR 87868, 13 pages, RIN 1545-BS00) adds 26 CFR 301.6434-1, which governs only the pilot program election for the $1,000 contribution: who is an eligible child, who may elect, the election period, the $1,000 deemed payment and overpayment, the first-election rule, the form or electronic manner of election, and the social security number requirement. It is effective on March 1, 2027 and applies on or after January 1, 2026. It does not set the $5,000 or $2,500 limits, the eligible-investment rules or the distribution rules; those come from sections 530A and 128, T.D. 10056 and other guidance."}},{"@type":"Question","name":"Can this calculator tell me whether my child will receive the $1,000 or what the account will be worth?","acceptedAnswer":{"@type":"Answer","text":"No. It is an informational estimate, not tax, legal or financial advice. The eligibility result applies the five tests in T.D. 10062 to the facts you enter, but only the IRS and the account trustee can decide an election. Growth results depend entirely on the return, fee and inflation assumptions you choose; actual returns will differ, and the 2028 and later inflation-adjusted limits have not been published yet."}}]}</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <div class="eyebrow">FreeToolBay &#183; Free browser-only calculator &#183; Fact basis: December 31, 2026</div>
+    <h1>Trump Account: $1,000 + Growth Calculator</h1>
+    <p class="lead">Check whether a child qualifies for the one-time $1,000 federal pilot contribution under IRC &#167;6434 and T.D. 10062 (91 FR 87868), then project how a Trump Account could grow with family and employer contributions, fees and inflation. Everything runs in this page; nothing you enter is uploaded (the only network request is the Google Analytics 4 page tag).</p>
+    <div class="head-chips">
+      <span class="chip">T.D. 10062 &#183; 91 FR 87868 &#183; Dec 30, 2026</span>
+      <span class="chip">$1,000 seed &#183; born 2025&#8211;2028</span>
+      <span class="chip">$5,000 / yr limit &#183; $2,500 employer</span>
+      <span class="chip">Pure HTML/CSS charts &#183; CSV &#183; A4 print</span>
+    </div>
+    <p class="head-disclaimer">Not tax, legal, or financial advice &#8212; informational estimate based on Federal Register TD 10062 and IRS guidance.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="On this page">
+  <div class="wrap">
+    <ol>
+      <li><a href="#eligibility">1. Eligibility check</a></li>
+      <li><a href="#calculator">2. Growth calculator</a></li>
+      <li><a href="#timeline">3. Timeline &amp; table</a></li>
+      <li><a href="#scenarios">4. Scenarios, CSV &amp; print</a></li>
+      <li><a href="#rules">5. Rule summary</a></li>
+      <li><a href="#method">6. Method</a></li>
+      <li><a href="#faq">7. FAQ</a></li>
+      <li><a href="#sources">8. Sources</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+
+  <!-- ============================================================ 1. ELIGIBILITY -->
+  <section class="card">
+    <h2 id="eligibility">1. $1,000 pilot contribution: eligibility check</h2>
+    <p class="sec-sub">Applies the five tests for an eligible child in 26 CFR 301.6434-1(b)(1) (T.D. 10062) and the election period in 26 CFR 301.6434-1(d)(1). Answer for the child you are checking; example values are pre-filled until you change them.</p>
+
+    <div class="ex-row" aria-label="Example presets">
+      <button type="button" class="btn small secondary" id="ex-eligible">Example: born 2026 (eligible)</button>
+      <button type="button" class="btn small secondary" id="ex-born2024">Example: born 2024 (no seed)</button>
+      <button type="button" class="btn small secondary" id="ex-born2029">Example: born 2029 (no seed)</button>
+      <button type="button" class="btn small secondary" id="ex-expired">Example: election after deadline</button>
+    </div>
+
+    <div class="elig-grid">
+      <div class="field">
+        <label for="birth-date">Child's date of birth</label>
+        <input type="date" id="birth-date" min="1990-01-01" max="2100-12-31" autocomplete="off">
+        <p class="field-help">The pilot window is January 1, 2025 through December 31, 2028 (IRC 6434(c)(1)).</p>
+      </div>
+      <div class="field">
+        <label for="election-date">Election date to check (defaults to today)</label>
+        <input type="date" id="election-date" min="1990-01-01" max="2100-12-31" autocomplete="off">
+        <p class="field-help">The deadline is December 31 of the calendar year in which the child attains age 17.</p>
+      </div>
+      <div class="field full">
+        <label>Facts for the check</label>
+        <label class="inline-check" for="chk-citizen"><input type="checkbox" id="chk-citizen" checked> The child is a United States citizen</label>
+        <label class="inline-check" for="chk-ssn"><input type="checkbox" id="chk-ssn" checked> A social security number has been issued for the child</label>
+        <label class="inline-check" for="chk-qualifying"><input type="checkbox" id="chk-qualifying" checked> I anticipate the child will be my qualifying child under IRC 152(c) for the tax year of the election</label>
+        <label class="inline-check" for="chk-prior"><input type="checkbox" id="chk-prior"> A prior pilot program election has already been processed for this child</label>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="btn-check">Check eligibility</button>
+    </div>
+
+    <div class="elig-result" id="elig-result" aria-live="polite">
+      <div class="elig-top">
+        <span class="verdict-badge" id="elig-badge">ELIGIBLE</span>
+        <p class="elig-headline" id="elig-headline">Eligible for the $1,000 pilot contribution</p>
+      </div>
+      <p class="elig-sub" id="elig-sub"></p>
+      <div class="elig-meta" id="elig-meta"></div>
+      <div class="tbl-scroll">
+        <table class="tbl">
+          <thead>
+            <tr><th>Test (26 CFR 301.6434-1)</th><th class="col-res">Result</th><th>What the rule says</th></tr>
+          </thead>
+          <tbody id="elig-checks-body"></tbody>
+        </table>
+      </div>
+      <div class="notice" id="elig-regular"></div>
+      <p class="foot-note">Informational check only: the IRS processes the election (Form 4547 or the electronic application it provides), and the child's social security number must be included. Basis: 26 CFR 301.6434-1; IRC 6434; T.D. 10062, 91 FR 87868. See <a href="#rules">section 5</a> for the rule text summary and <a href="#sources">section 8</a> for the sources.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ 2. CALCULATOR -->
+  <section class="card">
+    <h2 id="calculator">2. $1,000 + long-term growth calculator</h2>
+    <p class="sec-sub">Set the contribution, return, fee and inflation assumptions. Results update as you type. Contributions are allowed only through December 31 of the calendar year the child attains age 17 (the growth period), then the balance keeps compounding to your horizon.</p>
+
+    <div class="inputs-grid">
+      <div class="field">
+        <label for="birth-year">Child's birth year</label>
+        <select id="birth-year">
+          <option value="2024">2024</option>
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+          <option value="2029">2029</option>
+        </select>
+        <p class="field-help">Born 2025&#8211;2028 can receive the $1,000 pilot seed. Older or later-born children can still hold a regular Trump Account without the seed.</p>
+      </div>
+
+      <div class="field">
+        <label>Government seed ($1,000 pilot contribution)</label>
+        <label class="inline-check" for="chk-seed"><input type="checkbox" id="chk-seed" checked> Include the one-time $1,000 pilot contribution</label>
+        <p class="field-help">Not counted toward the $5,000 annual limit (IRC 530A(c)(2)(B)(iii)). Disabled for birth years outside 2025&#8211;2028.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="personal">Family contribution per year</label><span class="field-val" id="val-personal">$600 / yr</span></div>
+        <div class="range-row">
+          <input type="range" id="personal-range" min="0" max="5000" step="50" value="600" aria-label="Family contribution per year slider">
+          <input type="number" id="personal" min="0" max="5000" step="50" value="600" inputmode="numeric">
+        </div>
+        <p class="field-help">Counts toward the $5,000 annual limit together with employer contributions. Not deductible under section 219.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="employer">Employer contribution per year (IRC &#167;128)</label><span class="field-val" id="val-employer">$0 / yr</span></div>
+        <div class="range-row">
+          <input type="range" id="employer-range" min="0" max="2500" step="50" value="0" aria-label="Employer contribution per year slider">
+          <input type="number" id="employer" min="0" max="2500" step="50" value="0" inputmode="numeric">
+        </div>
+        <p class="field-help">Excluded from employee income up to $2,500 per employee per year (2026&#8211;2027), and counted inside the same $5,000 limit.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="rate">Assumed annual return</label><span class="field-val" id="val-rate">7%</span></div>
+        <div class="seg-btns" role="group" aria-label="Return presets">
+          <button type="button" class="seg-btn" data-rate="5" aria-pressed="false">Conservative 5%</button>
+          <button type="button" class="seg-btn" data-rate="7" aria-pressed="true">Base 7%</button>
+          <button type="button" class="seg-btn" data-rate="10" aria-pressed="false">Growth 10%</button>
+        </div>
+        <div class="range-row">
+          <input type="range" id="rate-range" min="0" max="15" step="0.5" value="7" aria-label="Assumed annual return slider">
+          <input type="number" id="rate" min="0" max="15" step="0.5" value="7" inputmode="decimal">
+        </div>
+        <p class="field-help">A planning assumption, not a forecast. The eligible-investment statute allows only low-cost broad U.S. equity index funds during the growth period.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="er">Annual expense ratio (ER %)</label><span class="field-val" id="val-er">0.05%</span></div>
+        <div class="range-row">
+          <input type="range" id="er-range" min="0" max="0.5" step="0.01" value="0.05" aria-label="Expense ratio slider">
+          <input type="number" id="er" min="0" max="0.5" step="0.01" value="0.05" inputmode="decimal">
+        </div>
+        <p class="field-help">Deducted from the return each year. Eligible investments may charge no more than 0.10% a year (IRC 530A(b)(3)(A)(iii)).</p>
+        <p class="msg" id="er-warning" hidden></p>
+      </div>
+
+      <div class="field">
+        <div class="field-head"><label for="inflation">Inflation (for 2026 dollars)</label><span class="field-val" id="val-inflation">2.5%</span></div>
+        <div class="range-row">
+          <input type="range" id="inflation-range" min="0" max="5" step="0.1" value="2.5" aria-label="Inflation slider">
+          <input type="number" id="inflation" min="0" max="5" step="0.1" value="2.5" inputmode="decimal">
+        </div>
+        <p class="field-help">Used to restate the ending balance in 2026 dollars and, if you tick the box below, to project the indexed limits after 2027.</p>
+      </div>
+
+      <div class="field">
+        <label for="horizon">Investment horizon</label>
+        <select id="horizon">
+          <option value="18" selected>Age 18 (end of the year the child turns 18)</option>
+          <option value="25">Age 25</option>
+          <option value="30">Age 30</option>
+          <option value="59.5">Age 59.5 (10% early-distribution tax ends)</option>
+          <option value="custom">Custom age</option>
+        </select>
+        <div class="range-row" id="custom-age-wrap" hidden>
+          <span class="field-help">Custom horizon age (18&#8211;90)</span>
+          <input type="number" id="custom-age" min="18" max="90" step="1" value="40" inputmode="numeric">
+        </div>
+        <p class="field-help">Contributions stop at the end of the growth period; after that the balance compounds with no new contributions.</p>
+      </div>
+
+      <div class="field full">
+        <label class="inline-check" for="chk-project-limits"><input type="checkbox" id="chk-project-limits"> Project the statutory limit increases after 2027 with my inflation rate (assumption, not an official figure)</label>
+        <p class="field-help">IRC 530A(c)(2)(C) and 128(b)(2) index $5,000 and $2,500 for tax years after 2027 using CPI with 2026 as the base year, rounded down to the next $100. The 2028 figures are not published yet, so by default the projection stays at $5,000 / $2,500.</p>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn secondary" id="btn-reset">Reset to defaults</button>
+    </div>
+    <p class="msg" id="calc-error" role="alert"></p>
+
+    <h3>Results</h3>
+    <div class="stats-grid">
+      <div class="stat primary">
+        <span class="st-k">Ending balance (nominal)</span>
+        <span class="st-v" id="res-end">$0</span>
+        <span class="st-s" id="res-end-sub"></span>
+      </div>
+      <div class="stat">
+        <span class="st-k">In 2026 dollars</span>
+        <span class="st-v" id="res-real">$0</span>
+        <span class="st-s" id="res-real-sub"></span>
+      </div>
+      <div class="stat">
+        <span class="st-k">Total contributed</span>
+        <span class="st-v" id="res-contrib">$0</span>
+        <span class="st-s" id="res-contrib-sub"></span>
+      </div>
+      <div class="stat">
+        <span class="st-k">Investment growth (after fees)</span>
+        <span class="st-v" id="res-growth">$0</span>
+        <span class="st-s" id="res-growth-sub"></span>
+      </div>
+      <div class="stat">
+        <span class="st-k">Total fees paid</span>
+        <span class="st-v" id="res-fees">$0</span>
+        <span class="st-s" id="res-fees-sub"></span>
+      </div>
+      <div class="stat">
+        <span class="st-k">Net annual return after fees</span>
+        <span class="st-v" id="res-netrate">0%</span>
+        <span class="st-s" id="res-netrate-sub"></span>
+      </div>
+    </div>
+    <div class="notice" id="calc-note"></div>
+  </section>
+
+  <!-- ============================================================ 3. TIMELINE -->
+  <section class="card">
+    <h2 id="timeline">3. Growth timeline, chart and year-by-year table</h2>
+    <p class="sec-sub">A pure HTML/CSS timeline and stacked-bar chart (no images, no canvas, no third-party chart library) plus the full year-by-year table. The table is the accessible version of the chart.</p>
+
+    <h3>Milestone timeline</h3>
+    <div class="timeline" id="milestones"></div>
+
+    <h3>Balance build-up by year (stacked bars)</h3>
+    <div class="legend" aria-hidden="true">
+      <span><i class="swatch sw-seed"></i>$1,000 government seed</span>
+      <span><i class="swatch sw-personal"></i>Family contributions</span>
+      <span><i class="swatch sw-employer"></i>Employer contributions</span>
+      <span><i class="swatch sw-growth"></i>Compound growth after fees</span>
+    </div>
+    <div class="chart" id="chart-bars" role="img" aria-label="Stacked bar chart of the year-end balance by calendar year, split into the government seed, family contributions, employer contributions and compound growth. The same numbers are in the table below." aria-describedby="chart-caption"></div>
+    <p class="chart-note" id="chart-caption"></p>
+
+    <h3>Year-by-year table</h3>
+    <div class="tbl-scroll">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th class="num">Age</th>
+            <th class="num m-hide">Seed</th>
+            <th class="num m-hide">Family</th>
+            <th class="num m-hide">Employer</th>
+            <th class="num">Growth</th>
+            <th class="num m-hide">Fees</th>
+            <th class="num">End balance</th>
+            <th class="num">2026 $</th>
+          </tr>
+        </thead>
+        <tbody id="year-table-body"></tbody>
+      </table>
+    </div>
+    <p class="chart-note" id="table-caption"></p>
+    <p class="foot-note">Age is calendar year minus birth year (the age the child attains during that year). Rows after the growth period follow traditional IRA rules; the projection continues to compound but adds no contributions.</p>
+  </section>
+
+  <!-- ============================================================ 4. SCENARIOS -->
+  <section class="card">
+    <h2 id="scenarios">4. Scenario comparison, CSV and A4 print</h2>
+    <p class="sec-sub">Four contribution paths under the same return, fee, inflation and horizon assumptions: the seed alone, $50 a month, $100 a month, and the maximum annual limit.</p>
+
+    <div class="scn-grid" id="scenario-cards"></div>
+    <div class="legend" aria-hidden="true"><span><i class="swatch sw-seed"></i>Ending balance at the horizon</span></div>
+    <div class="chart scn-bars" id="scenario-bars" role="img" aria-label="Bar chart comparing the ending balance of the four scenarios. The scenario cards above give the same figures." aria-describedby="scenario-caption"></div>
+    <p class="chart-note" id="scenario-caption"></p>
+
+    <div class="btn-row">
+      <button type="button" class="btn" id="btn-csv-projection">Download year-by-year CSV</button>
+      <button type="button" class="btn" id="btn-csv-scenarios">Download scenarios CSV</button>
+      <button type="button" class="btn secondary" id="btn-print">Print A4 summary</button>
+    </div>
+    <p class="msg ok" id="dl-status" role="status"></p>
+    <div class="notice">
+      <b>CSV format.</b> The projection CSV has one row per calendar year with these columns: Year, Age, Phase, Starting balance, Government seed, Family contribution, Employer contribution, Investment growth, Fees, Ending balance, Ending balance in 2026 dollars. Numbers use two decimals and no thousands separators, so any spreadsheet opens them as numbers. The scenarios CSV has one row per scenario.
+    </div>
+  </section>
+
+  <!-- ============================================================ 5. RULES -->
+  <section class="card">
+    <h2 id="rules">5. Rule summary: T.D. 10062, IRC &#167;530A and the limits</h2>
+    <p class="sec-sub">Every figure below is taken from the documents in section 8; fact basis December 31, 2026. Where a number has not been published, the page says so instead of guessing.</p>
+
+    <h3>T.D. 10062 at a glance</h3>
+    <div class="tbl-scroll">
+      <table class="tbl">
+        <thead><tr><th>Item</th><th>What the Federal Register says</th></tr></thead>
+        <tbody>
+          <tr><td>Document</td><td>T.D. 10062, Trump Accounts Contribution Pilot Program; 26 CFR part 301; RIN 1545-BS00</td></tr>
+          <tr><td>Citation</td><td>91 FR 87868&#8211;87880 (13 pages), FR Doc. 2026-26575, Federal Register Vol. 91, No. 248, December 30, 2026</td></tr>
+          <tr><td>Regulation added</td><td>26 CFR 301.6434-1, Election for Trump accounts contribution pilot program</td></tr>
+          <tr><td>Effective date</td><td>March 1, 2027</td></tr>
+          <tr><td>Applicability date</td><td>On or after January 1, 2026 (26 CFR 301.6434-1(f)); issued within 18 months of enactment under section 7805(b)(2)</td></tr>
+          <tr><td>Proposed rule</td><td>REG-117002-25, 91 FR 11203 (March 9, 2026); adopted without substantive change</td></tr>
+          <tr><td>Comments</td><td>14 comments on the proposed rule (58 in total on Notice 2025-68)</td></tr>
+          <tr><td>What it covers</td><td>Only the IRC 6434 election for the one-time $1,000 pilot program contribution; initial account elections under IRC 530A are separate</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Who is an eligible child for the $1,000 (26 CFR 301.6434-1(b)(1))</h3>
+    <div class="tbl-scroll">
+      <table class="tbl">
+        <thead><tr><th>Test</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td>Qualifying child</td><td>The pilot program-electing individual anticipates the child will be that individual's qualifying child under IRC 152(c) for the taxable year in which the election is made.</td></tr>
+          <tr><td>Birth window</td><td>Born after December 31, 2024 and before January 1, 2029 (calendar years 2025, 2026, 2027 and 2028).</td></tr>
+          <tr><td>Citizenship</td><td>United States citizen.</td></tr>
+          <tr><td>Social security number</td><td>A social security number has been issued for the child and must be included with the election (26 CFR 301.6434-1(e)(2)).</td></tr>
+          <tr><td>One election per child</td><td>No prior pilot program election has been made by any individual and processed by the Secretary; only the first processed election counts (26 CFR 301.6434-1(d)(2)).</td></tr>
+          <tr><td>Election period</td><td>No earlier than the day the child meets the definition, and no later than December 31 of the calendar year in which the child attains age 17. Section 9100 late-election relief is not available (26 CFR 301.6434-1(d)(3)).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Election deadlines by birth year (26 CFR 301.6434-1(d)(1)(ii))</h3>
+    <div class="tbl-scroll">
+      <table class="tbl">
+        <thead><tr><th>Birth year</th><th>Child attains age 17</th><th>Last day to elect</th><th>Eligible child for the $1,000</th></tr></thead>
+        <tbody>
+          <tr><td>2025</td><td>2042</td><td>December 31, 2042</td><td>Yes</td></tr>
+          <tr><td>2026</td><td>2043</td><td>December 31, 2043</td><td>Yes</td></tr>
+          <tr><td>2027</td><td>2044</td><td>December 31, 2044</td><td>Yes</td></tr>
+          <tr><td>2028</td><td>2045</td><td>December 31, 2045</td><td>Yes</td></tr>
+          <tr><td>2024 or earlier</td><td>&#8212;</td><td>&#8212;</td><td>No &#8212; a regular Trump Account may still be available</td></tr>
+          <tr><td>2029 or later</td><td>&#8212;</td><td>&#8212;</td><td>No &#8212; would need a statutory change</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Contribution limits during the growth period</h3>
+    <div class="tbl-scroll">
+      <table class="tbl tbl-stack">
+        <thead><tr><th>Contribution</th><th>2026&#8211;2027 limit</th><th>Indexed after 2027?</th><th>Counts toward $5,000?</th><th>Basis in the account</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Contribution">$1,000 pilot contribution (IRC 6434)</td><td data-label="2026&#8211;2027 limit">One-time $1,000 per child</td><td data-label="Indexed after 2027?">No</td><td data-label="Counts toward $5,000?">No &#8212; exempt (IRC 530A(c)(2)(B)(iii))</td><td data-label="Basis in the account">No basis; generally taxable when distributed</td></tr>
+          <tr><td data-label="Contribution">Qualified general contribution (IRC 530A(f))</td><td data-label="2026&#8211;2027 limit">Equal amount for every beneficiary in the qualified class</td><td data-label="Indexed after 2027?">n/a</td><td data-label="Counts toward $5,000?">No &#8212; exempt</td><td data-label="Basis in the account">No basis</td></tr>
+          <tr><td data-label="Contribution">Qualified rollover contribution</td><td data-label="2026&#8211;2027 limit">Entire account balance</td><td data-label="Indexed after 2027?">n/a</td><td data-label="Counts toward $5,000?">No &#8212; exempt</td><td data-label="Basis in the account">Basis carries over</td></tr>
+          <tr><td data-label="Contribution">Section 128 employer contribution</td><td data-label="2026&#8211;2027 limit">$2,500 per employee per year, excluded from income</td><td data-label="Indexed after 2027?">Yes &#8212; rounded down to the next $100</td><td data-label="Counts toward $5,000?">Yes</td><td data-label="Basis in the account">No basis</td></tr>
+          <tr><td data-label="Contribution">Family, child or other contributions</td><td data-label="2026&#8211;2027 limit">Shared $5,000 total for all non-exempt contributions</td><td data-label="Indexed after 2027?">Yes &#8212; base year 2026, rounded down to the next $100</td><td data-label="Counts toward $5,000?">Yes</td><td data-label="Basis in the account">Creates basis; no section 219 deduction</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Contributions cannot be made before July 4, 2026 (IRC 530A(b)(1)(C)(i)(I); Instructions for Form 4547). A child does not need earned income, and the annual limit is separate from any other IRA limit (IRC 530A(h)(3)).</p>
+
+    <h3>Investing during the growth period</h3>
+    <ul>
+      <li><b>Eligible investments (statute, IRC 530A(b)(3)):</b> a mutual fund or exchange-traded fund that tracks a qualified index &#8212; the S&amp;P 500, or another index of primarily U.S. companies for which regulated futures contracts are traded on a qualified board or exchange, but not a sector or industry index &#8212; with no leverage and annual fees and expenses of no more than <b>0.1%</b> of the balance.</li>
+      <li><b>Proposed guidance (not final):</b> CC-00349938-26, 91 FR 54280 (August 21, 2026); hearing notice 91 FR 69522 (November 4, 2026). No final rule had appeared in the Federal Register by December 31, 2026.</li>
+      <li><b>Qualified stock contributions:</b> T.D. 10056 (26 CFR 1.530A-7T(d)) allows qualifying publicly traded stock contributed in a qualified stock contribution; it may not be sold before the earlier of five years after the contribution or the end of the growth period.</li>
+    </ul>
+
+    <h3>Distributions and tax treatment</h3>
+    <ul>
+      <li><b>Growth period (through December 31 of the year the child attains age 17):</b> no distributions except a qualified rollover to another Trump account, a qualified ABLE rollover in the year the child attains age 17, a refund of excess contributions, and death of the beneficiary (IRC 530A(d)).</li>
+      <li><b>From January 1 of the year the child attains age 18:</b> traditional IRA rules generally apply (IRC 530A(a)). Distributions are ordinary income to the extent of pre-tax amounts, the 10% additional tax under section 72(t) applies before age 59 1/2 unless an exception applies (IRS Topic 557), and required minimum distributions begin at the applicable age &#8212; age 75 for anyone born on or after January 1, 1960 (T.D. 10001, 89 FR 58886).</li>
+      <li><b>Basis:</b> family and other after-tax contributions create basis; the $1,000 pilot contribution, section 128 employer contributions and qualified general contributions do not (IRC 530A(d)(2); Instructions for Form 4547).</li>
+      <li><b>$1,000 pilot contribution:</b> treated as a $1,000 deemed tax payment that produces a $1,000 overpayment, refunded only as a contribution to the child's Trump account and protected from offset (26 CFR 301.6434-1(c)). It is not gross income when contributed, and no interest accrues before January 1, 2028 (IRC 6434(g)).</li>
+    </ul>
+
+    <h3>Rule status on December 31, 2026</h3>
+    <div class="tbl-scroll">
+      <table class="tbl">
+        <thead><tr><th>Topic</th><th>Instrument</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>$1,000 pilot program election</td><td>T.D. 10062, 91 FR 87868 (Dec 30, 2026)</td><td><span class="status-chip ok">FINAL</span> Effective Mar 1, 2027; applies on or after Jan 1, 2026.</td></tr>
+          <tr><td>General requirements, initial accounts, auto enrollment, qualified general and qualified stock contributions</td><td>T.D. 10056, 91 FR 61705 (Sep 30, 2026), corrected at 91 FR 83960 (Dec 18, 2026)</td><td><span class="status-chip ok">TEMPORARY</span> Applies to tax years from Jan 1, 2026; expires Sep 30, 2029. Companion proposed rules CC-00226466-26 (91 FR 61812) reopened for comments to Jan 19, 2027.</td></tr>
+          <tr><td>Eligible investments</td><td>CC-00349938-26, 91 FR 54280 (Aug 21, 2026); hearing notice 91 FR 69522 (Nov 4, 2026)</td><td><span class="status-chip warn">PROPOSED</span> Not final as of Dec 31, 2026.</td></tr>
+          <tr><td>Employer contributions (IRC 128)</td><td>REG-101355-26, 91 FR 51611 (Aug 11, 2026)</td><td><span class="status-chip warn">PROPOSED</span> Not final as of Dec 31, 2026.</td></tr>
+          <tr><td>Inflation-adjusted limits for 2028 and later</td><td>IRC 530A(c)(2)(C) and 128(b)(2)</td><td><span class="status-chip muted">PENDING</span> The 2028 figures have not been published.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="notice warn">
+      <b>What is still open (shown as PENDING, never guessed):</b> the 2028 and later indexed limits (the $5,000 and $2,500 amounts are indexed by the section 1(f)(3) cost-of-living adjustment with 2026 as the base year, rounded down to the next $100); the final eligible-investment rules; the final employer-contribution rules; and the investment return, fees and inflation you will actually experience.
+    </div>
+  </section>
+
+  <!-- ============================================================ 6. METHOD -->
+  <section class="card">
+    <h2 id="method">6. Calculation method, assumptions and limits</h2>
+    <p class="sec-sub">The engine (<code>trump-account-engine.js</code>) is pure JavaScript with no DOM, storage or network access, and the same logic is mirrored in Python for cross-checking.</p>
+
+    <h3>Formulas</h3>
+    <div class="formula">net annual rate        = (1 + annual return) x (1 - expense ratio) - 1
+growth in year y       = beginning balance x net annual rate
+fees in year y         = beginning balance x annual return - growth in year y
+ending balance in y    = beginning balance + seed + family + employer + growth in year y
+real balance in y      = ending balance / (1 + inflation) ^ (y - 2026)
+annual limit (y &gt;= 2028, projected) = base + floor(base x ((1 + inflation) ^ (y - 2027) - 1) / 100) x 100</div>
+
+    <h3>Assumptions</h3>
+    <ul>
+      <li><b>Start year:</b> max(2026, birth year). Contributions to a Trump Account were prohibited before July 4, 2026 (IRC 530A(b)(1)(C)(i)(I)), so 2026 is the first possible calendar year.</li>
+      <li><b>Contribution years:</b> from the start year through December 31 of (birth year + 17) &#8212; the last day of the growth period (26 CFR 1.530A-1T; Instructions for Form 4547).</li>
+      <li><b>Timing:</b> the $1,000 seed and each year's contributions are placed at the end of the calendar year, so they earn no growth in the year they are added. Monthly contributions of $50 or $100 are annualised as $600 or $1,200.</li>
+      <li><b>Seed:</b> $1,000 once, in the first projection year, only if the birth year is 2025&#8211;2028 and the box is ticked. It is not counted toward the $5,000 annual limit.</li>
+      <li><b>Limits:</b> $5,000 non-exempt per year and $2,500 section 128 employer per year for every growth year unless the projection box is ticked. With it ticked, the statutory formula is applied with your inflation rate and rounded down to the next $100 &#8212; an assumption, because the actual 2028 and later figures are not published.</li>
+      <li><b>Horizon ages:</b> 18, 25, 30, 59.5 or a custom age from 18 to 90. "Age 18" means the end of the calendar year in which the child turns 18 (the first year under traditional IRA rules). "Age 59.5" is modelled as the end of the calendar year in which the child turns 60.</li>
+      <li><b>Fees:</b> the expense ratio reduces the return every year; the chart and table show the fee amount as the difference between gross growth at the assumed return and net growth after fees.</li>
+      <li><b>Growth period:</b> begins when the initial Trump account is established and ends December 31 of the year the beneficiary attains age 17 (26 CFR 1.530A-1T; TD 10056). Age is attained on the birthday (26 CFR 1.530A-1T(c)(5)).</li>
+    </ul>
+
+    <h3>What is not modelled</h3>
+    <ul>
+      <li>Income tax on distributions, the 10% additional tax under section 72(t) before age 59 1/2, required minimum distributions, and state or local taxes.</li>
+      <li>Withdrawals or rollovers; trustee or advisory fees beyond the expense ratio; sales loads, tracking error or trading costs.</li>
+      <li>Changes in law, actual 2028 and later inflation-adjusted limits, actual CPI figures, and whether an election is accepted or a contribution is processed on time.</li>
+      <li>The child's eligibility itself is checked only from the facts you enter; the IRS and the account trustee make the actual decision.</li>
+    </ul>
+
+    <h3>Data integrity</h3>
+    <p>All limits, deadlines, birth-year windows, fee caps and effective dates in this page come from the documents listed in section 8, fetched and checked on December 31, 2026. No figure in the calculator is invented. The one statutory quantity that does not yet exist &#8212; the indexed limit for 2028 and later &#8212; is kept at the 2026&#8211;2027 amount and labelled, with an optional, clearly marked projection you control.</p>
+  </section>
+
+  <!-- ============================================================ 7. FAQ -->
+  <section class="card">
+    <h2 id="faq">7. Frequently asked questions</h2>
+    <p class="sec-sub">The same ten questions and answers are mirrored character for character in the FAQPage structured data (JSON-LD) in the page head.</p>
+    <details class="faq-item"><summary>Who is eligible for the $1,000 Trump Account pilot contribution?</summary><p>A child must: (1) be a U.S. citizen; (2) be born after December 31, 2024 and before January 1, 2029 (birth years 2025 through 2028); (3) have been issued a social security number; (4) have no prior pilot program election that was made and processed for them; and (5) be anticipated by the person making the election to be that person's qualifying child under section 152(c) for the taxable year in which the election is made. The definitions are in 26 CFR 301.6434-1(b)(1) of T.D. 10062 and section 6434(c) of the Internal Revenue Code.</p></details>
+    <details class="faq-item"><summary>When is the deadline to elect the $1,000 pilot program contribution?</summary><p>Under 26 CFR 301.6434-1(d)(1), the election can be made no earlier than the day the child meets the definition of an eligible child and no later than December 31 of the calendar year in which the child attains age 17. That is December 31, 2042 for a child born in 2025, December 31, 2043 for 2026, December 31, 2044 for 2027 and December 31, 2045 for 2028. Only the first election processed by the IRS counts, and late-election relief under section 9100 is not available.</p></details>
+    <details class="faq-item"><summary>Does the $1,000 pilot contribution count toward the $5,000 annual contribution limit?</summary><p>No. Section 6434 contributions are exempt contributions under section 530A(c)(2)(B)(iii), so they do not count toward the $5,000 annual limit. The same is true for qualified general contributions and qualified rollover contributions. Section 128 employer contributions do count toward the $5,000 limit.</p></details>
+    <details class="faq-item"><summary>How much can family and others contribute to a Trump account each year?</summary><p>During the growth period, the total of all contributions other than exempt contributions is limited to $5,000 per calendar year. Section 530A(c)(2) sets $5,000 for 2026 and 2027, indexed for taxable years after 2027 using section 1(f)(3) with 2026 as the base year and rounded down to the next lowest $100. The $1,000 pilot contribution, qualified general contributions and qualified rollover contributions are not counted. Contributions from family and others are not deductible under section 219, can be made even if the child has no compensation, and cannot be made before July 4, 2026.</p></details>
+    <details class="faq-item"><summary>How much can an employer contribute to a Trump account?</summary><p>Under section 128, employer contributions to an employee's Trump account, or to the Trump account of the employee's dependent, are excluded from the employee's gross income up to $2,500 per employee per year. That $2,500 is also indexed for taxable years after 2027 and rounded down to the next lowest $100. Section 128 employer contributions count toward the $5,000 annual limit, so a $2,500 employer contribution leaves $2,500 of room for other non-exempt contributions in 2026 and 2027.</p></details>
+    <details class="faq-item"><summary>How can the money be invested during the growth period?</summary><p>During the growth period, section 530A(b)(1)(C)(iii) and (b)(3) allow only eligible investments: a mutual fund or exchange-traded fund that tracks a qualified index (the S&amp;P 500, or another index of primarily U.S. companies for which regulated futures contracts are traded on a qualified board or exchange, and not a sector or industry index), uses no leverage, and charges annual fees and expenses of no more than 0.1 percent. Proposed regulations on eligible investments (CC-00349938-26) were published on August 21, 2026, with a hearing noticed on November 4, 2026, and were not final as of December 31, 2026.</p></details>
+    <details class="faq-item"><summary>When can money be taken out of a Trump account?</summary><p>Generally no distribution is allowed before the first day of the calendar year in which the account beneficiary attains age 18. During the growth period the only permitted distributions are a qualified rollover contribution to another Trump account, a qualified ABLE rollover contribution at age 17, a refund of excess contributions, and distributions on death. After the growth period, traditional IRA rules generally apply, including ordinary income tax on distributions and the 10% additional tax on early distributions before age 59 1/2 unless an exception applies.</p></details>
+    <details class="faq-item"><summary>How is the $1,000 pilot contribution taxed?</summary><p>The $1,000 is not gross income to the child when it is contributed. T.D. 10062 treats the election as a $1,000 deemed payment of tax that creates a $1,000 overpayment, which is refunded only as a contribution to the child's Trump account and is not offset against debts or other taxes. The contribution does not create basis, so under section 530A(d)(2)(B) it is generally included in gross income when distributed from the account.</p></details>
+    <details class="faq-item"><summary>What does the December 30, 2026 final rule T.D. 10062 actually cover?</summary><p>T.D. 10062 (91 FR 87868, 13 pages, RIN 1545-BS00) adds 26 CFR 301.6434-1, which governs only the pilot program election for the $1,000 contribution: who is an eligible child, who may elect, the election period, the $1,000 deemed payment and overpayment, the first-election rule, the form or electronic manner of election, and the social security number requirement. It is effective on March 1, 2027 and applies on or after January 1, 2026. It does not set the $5,000 or $2,500 limits, the eligible-investment rules or the distribution rules; those come from sections 530A and 128, T.D. 10056 and other guidance.</p></details>
+    <details class="faq-item"><summary>Can this calculator tell me whether my child will receive the $1,000 or what the account will be worth?</summary><p>No. It is an informational estimate, not tax, legal or financial advice. The eligibility result applies the five tests in T.D. 10062 to the facts you enter, but only the IRS and the account trustee can decide an election. Growth results depend entirely on the return, fee and inflation assumptions you choose; actual returns will differ, and the 2028 and later inflation-adjusted limits have not been published yet.</p></details>
+  </section>
+
+  <!-- ============================================================ 8. SOURCES -->
+  <section class="card">
+    <h2 id="sources">8. Official sources and HTTP verification (2026-12-31)</h2>
+    <p class="sec-sub">Primary documents used for every rule on this page. Each URL was requested on December 31, 2026 and the response status and byte count were recorded in <code>sources/sources_http_log.json</code>. 26 sources listed: 25 returned HTTP 200; not 200: CONGRESS_HR1 (403).</p>
+    <div class="tbl-scroll">
+      <table class="tbl src-table">
+        <thead><tr><th>Source</th><th>Citation</th><th>HTTP</th><th>Used for</th></tr></thead>
+        <tbody>
+          <tr data-source="TD10062_FR"><td><a href="https://www.federalregister.gov/documents/2026/12/30/2026-26575/trump-accounts-contribution-pilot-program" target="_blank" rel="noopener noreferrer">T.D. 10062 - Trump Accounts Contribution Pilot Program (Federal Register document page)</a><br><span class="foot-note">Federal Register (IRS / Treasury)</span><br><span class="src-url">https://www.federalregister.gov/documents/2026/12/30/2026-26575/trump-accounts-contribution-pilot-program</span></td><td>91 FR 87868-87880, FR Doc. 2026-26575, RIN 1545-BS00, published Dec 30, 2026</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">188,942 B</span></td><td>Primary instrument: 26 CFR 301.6434-1, effective date March 1, 2027, applicability on or after Jan 1, 2026, exact text of the pilot program election rules.</td></tr>
+          <tr data-source="TD10062_HTML"><td><a href="https://www.federalregister.gov/documents/full_text/html/2026/12/30/2026-26575.html" target="_blank" rel="noopener noreferrer">T.D. 10062 full text (Federal Register HTML)</a><br><span class="foot-note">Federal Register</span><br><span class="src-url">https://www.federalregister.gov/documents/full_text/html/2026/12/30/2026-26575.html</span></td><td>FR Doc. 2026-26575 full text</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">129,753 B</span></td><td>Full preamble and regulation text parsed for every figure and quote in section 5 and the FAQ.</td></tr>
+          <tr data-source="TD10062_PDF"><td><a href="https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26575.pdf" target="_blank" rel="noopener noreferrer">T.D. 10062 (GovInfo PDF, 13 pages)</a><br><span class="foot-note">U.S. Government Publishing Office</span><br><span class="src-url">https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26575.pdf</span></td><td>FR-2026-12-30, 2026-26575</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">283,943 B</span></td><td>Official PDF of the same document (13 pages, 91 FR 87868-87880).</td></tr>
+          <tr data-source="TD10062_GOVINFO"><td><a href="https://www.govinfo.gov/app/details/FR-2026-12-30/2026-26575" target="_blank" rel="noopener noreferrer">T.D. 10062 - GovInfo details page</a><br><span class="foot-note">U.S. Government Publishing Office</span><br><span class="src-url">https://www.govinfo.gov/app/details/FR-2026-12-30/2026-26575</span></td><td>Federal Register Vol. 91, No. 248, Dec 30, 2026</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">49,095 B</span></td><td>Confirms publication in Federal Register Volume 91, Issue 248.</td></tr>
+          <tr data-source="TD10056"><td><a href="https://www.federalregister.gov/documents/2026/09/30/2026-20026/trump-accounts" target="_blank" rel="noopener noreferrer">T.D. 10056 - Trump Accounts (temporary regulations)</a><br><span class="foot-note">Federal Register (IRS / Treasury)</span><br><span class="src-url">https://www.federalregister.gov/documents/2026/09/30/2026-20026/trump-accounts</span></td><td>91 FR 61705-61727, Sep 30, 2026; 26 CFR 1.530A-1T and 1.530A-7T</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">290,210 B</span></td><td>Growth period definition, auto accounts from Oct 1, 2026, contribution rules, qualified general and qualified stock contributions; applies to tax years from Jan 1, 2026 and expires Sep 30, 2029.</td></tr>
+          <tr data-source="TD10056_CORR"><td><a href="https://www.federalregister.gov/documents/2026/12/18/2026-25926/trump-accounts-correction" target="_blank" rel="noopener noreferrer">T.D. 10056 correction</a><br><span class="foot-note">Federal Register (IRS / Treasury)</span><br><span class="src-url">https://www.federalregister.gov/documents/2026/12/18/2026-25926/trump-accounts-correction</span></td><td>91 FR 83960, Dec 18, 2026 (effective Dec 18, 2026)</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">70,386 B</span></td><td>Correcting amendments to 1.530A-7T (approved class, qualified stock); no change to the limits used here.</td></tr>
+          <tr data-source="NPRM_GENERAL"><td><a href="https://www.federalregister.gov/documents/2026/09/30/2026-20027/trump-accounts" target="_blank" rel="noopener noreferrer">CC-00226466-26 - Trump Accounts proposed regulations (general requirements, initial account, qualified general contributions)</a><br><span class="foot-note">Federal Register (IRS / Treasury)</span><br><span class="src-url">https://www.federalregister.gov/documents/2026/09/30/2026-20027/trump-accounts</span></td><td>91 FR 61812-61817, Sep 30, 2026, RIN 1545-BR91</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">150,229 B</span></td><td>Status of proposed rules that accompany the temporary regulations; still proposed as of Dec 31, 2026.</td></tr>
+          <tr data-source="NPRM_GENERAL_REOPEN"><td><a href="https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts" target="_blank" rel="noopener noreferrer">CC-00226466-26 - comment period reopened</a><br><span class="foot-note">Federal Register (IRS / Treasury)</span><br><span class="src-url">https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts</span></td><td>91 FR 83962, Dec 18, 2026</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">96,979 B</span></td><td>Comments on the general Trump Accounts proposed rules are due January 19, 2027 (status as of Dec 31, 2026).</td></tr>
+          <tr data-source="NPRM_INVEST"><td><a href="https://www.federalregister.gov/documents/2026/08/21/2026-17123/guidance-on-eligible-investments-for-trump-accounts" target="_blank" rel="noopener noreferrer">CC-00349938-26 - Guidance on Eligible Investments for Trump Accounts (proposed)</a><br><span class="foot-note">Federal Register (IRS / Treasury)</span><br><span class="src-url">https://www.federalregister.gov/documents/2026/08/21/2026-17123/guidance-on-eligible-investments-for-trump-accounts</span></td><td>91 FR 54280-54295, Aug 21, 2026, RIN 1545-BS14</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">241,899 B</span></td><td>Proposed eligible-investment rules; not final as of Dec 31, 2026. The statutory definition in IRC 530A(b)(3) is used in the tool.</td></tr>
+          <tr data-source="NPRM_INVEST_HEARING"><td><a href="https://www.federalregister.gov/documents/2026/11/04/2026-22506/guidance-on-eligible-investments-for-trump-accounts-hearing" target="_blank" rel="noopener noreferrer">CC-00349938-26 - eligible investments public hearing notice</a><br><span class="foot-note">Federal Register (IRS / Treasury)</span><br><span class="src-url">https://www.federalregister.gov/documents/2026/11/04/2026-22506/guidance-on-eligible-investments-for-trump-accounts-hearing</span></td><td>91 FR 69522, Nov 4, 2026</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">69,229 B</span></td><td>Most recent Federal Register action on eligible investments before Dec 31, 2026 (still a proposed rule).</td></tr>
+          <tr data-source="NPRM_EMPLOYER"><td><a href="https://www.federalregister.gov/documents/2026/08/11/2026-16314/employer-contributions-to-trump-accounts-and-nondiscrimination-rules-for-dependent-care-assistance" target="_blank" rel="noopener noreferrer">REG-101355-26 - Employer Contributions to Trump Accounts (proposed)</a><br><span class="foot-note">Federal Register (IRS / Treasury)</span><br><span class="src-url">https://www.federalregister.gov/documents/2026/08/11/2026-16314/employer-contributions-to-trump-accounts-and-nondiscrimination-rules-for-dependent-care-assistance</span></td><td>91 FR 51611-51633, Aug 11, 2026, RIN 1545-BS19</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">282,272 B</span></td><td>Proposed rules under IRC 128; not final as of Dec 31, 2026. The $2,500 limit is taken from the statute.</td></tr>
+          <tr data-source="NPRM_PILOT"><td><a href="https://www.federalregister.gov/documents/2026/03/09/2026-04534/trump-accounts-contribution-pilot-program" target="_blank" rel="noopener noreferrer">REG-117002-25 - Trump Accounts Contribution Pilot Program (proposed rule)</a><br><span class="foot-note">Federal Register (IRS / Treasury)</span><br><span class="src-url">https://www.federalregister.gov/documents/2026/03/09/2026-04534/trump-accounts-contribution-pilot-program</span></td><td>91 FR 11203-11212, Mar 9, 2026, RIN 1545-BS00</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">163,077 B</span></td><td>The proposed rule that T.D. 10062 adopts without substantive change.</td></tr>
+          <tr data-source="IRC530A"><td><a href="https://www.law.cornell.edu/uscode/text/26/530A" target="_blank" rel="noopener noreferrer">26 U.S.C. 530A - Trump accounts</a><br><span class="foot-note">U.S. Code (Cornell Legal Information Institute)</span><br><span class="src-url">https://www.law.cornell.edu/uscode/text/26/530A</span></td><td>Added by Pub. L. 119-21, title VII, sec. 70204(a)(1), July 4, 2025, 139 Stat. 179</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">86,683 B</span></td><td>$5,000 annual limit, exempt contributions, cost-of-living adjustment after 2027, eligible investments (0.1% fee cap, no leverage), distribution restrictions, basis rules.</td></tr>
+          <tr data-source="IRC6434"><td><a href="https://www.law.cornell.edu/uscode/text/26/6434" target="_blank" rel="noopener noreferrer">26 U.S.C. 6434 - Trump accounts contribution pilot program</a><br><span class="foot-note">U.S. Code (Cornell Legal Information Institute)</span><br><span class="src-url">https://www.law.cornell.edu/uscode/text/26/6434</span></td><td>Added by Pub. L. 119-21, sec. 70204(d)(1), 139 Stat. 187</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">37,222 B</span></td><td>Eligible child (born 2025-2028, U.S. citizen), $1,000 deemed payment, SSN requirement, no offset, no interest before Jan 1, 2028.</td></tr>
+          <tr data-source="IRC128"><td><a href="https://www.law.cornell.edu/uscode/text/26/128" target="_blank" rel="noopener noreferrer">26 U.S.C. 128 - Employer contributions to Trump accounts</a><br><span class="foot-note">U.S. Code (Cornell Legal Information Institute)</span><br><span class="src-url">https://www.law.cornell.edu/uscode/text/26/128</span></td><td>Added by Pub. L. 119-21, sec. 70204(b)(1), 139 Stat. 186</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">36,004 B</span></td><td>$2,500 employer contribution exclusion, inflation adjustment after 2027, Trump account contribution program requirements.</td></tr>
+          <tr data-source="PL11921"><td><a href="https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm" target="_blank" rel="noopener noreferrer">Public Law 119-21 - One Big Beautiful Bill Act (full text)</a><br><span class="foot-note">U.S. Government Publishing Office</span><br><span class="src-url">https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm</span></td><td>Pub. L. 119-21, 139 Stat. 72 (July 4, 2025), sec. 70204</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">1,217,741 B</span></td><td>Enacted statute adding IRC 530A, 6434 and 128; effective for tax years beginning after Dec 31, 2025.</td></tr>
+          <tr data-source="IRS_TRUMPACCOUNTS"><td><a href="https://www.irs.gov/trumpaccounts" target="_blank" rel="noopener noreferrer">IRS - Trump Accounts</a><br><span class="foot-note">Internal Revenue Service</span><br><span class="src-url">https://www.irs.gov/trumpaccounts</span></td><td>Page last reviewed or updated Oct 21, 2026</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">104,503 B</span></td><td>Automatic enrollment from Oct 1, 2026, the $1,000 requirements, and how to elect (Form 4547, app, website or IRS Individual Account).</td></tr>
+          <tr data-source="IRS_I4547"><td><a href="https://www.irs.gov/instructions/i4547" target="_blank" rel="noopener noreferrer">IRS - Instructions for Form 4547, Trump Account Election(s) (12/2025)</a><br><span class="foot-note">Internal Revenue Service</span><br><span class="src-url">https://www.irs.gov/instructions/i4547</span></td><td>Revised 12/2025; OMB 1545-2336</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">133,637 B</span></td><td>Growth period example, contribution types and limits, no contributions before July 4, 2026, eligible investments and distribution rules in plain language.</td></tr>
+          <tr data-source="IRS_F4547"><td><a href="https://www.irs.gov/forms-pubs/about-form-4547" target="_blank" rel="noopener noreferrer">IRS - About Form 4547, Trump Account Election(s)</a><br><span class="foot-note">Internal Revenue Service</span><br><span class="src-url">https://www.irs.gov/forms-pubs/about-form-4547</span></td><td>Form page</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">100,127 B</span></td><td>Form 4547 is the election form for an initial Trump account and the $1,000 pilot program contribution.</td></tr>
+          <tr data-source="TREAS_SB0508"><td><a href="https://home.treasury.gov/news/press-releases/sb0508" target="_blank" rel="noopener noreferrer">U.S. Treasury - Treasury Announces the Launch of the Trump Accounts App and Next Steps (May 28, 2026)</a><br><span class="foot-note">U.S. Department of the Treasury</span><br><span class="src-url">https://home.treasury.gov/news/press-releases/sb0508</span></td><td>Press release sb0508, May 28, 2026</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">69,448 B</span></td><td>Contributions and $1,000 pilot contributions began July 4, 2026; app and trumpaccounts.gov launch.</td></tr>
+          <tr data-source="TREAS_SB0642"><td><a href="https://home.treasury.gov/news/press-releases/sb0642" target="_blank" rel="noopener noreferrer">U.S. Treasury - Treasury Announces the Completion of Automatic Enrollment (Oct 1, 2026)</a><br><span class="foot-note">U.S. Department of the Treasury</span><br><span class="src-url">https://home.treasury.gov/news/press-releases/sb0642</span></td><td>Press release sb0642, Oct 1, 2026</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">64,867 B</span></td><td>Automatic enrollment complete; a parent or guardian must claim the account to manage it and to receive the $1,000 seed.</td></tr>
+          <tr data-source="TRUMPACCOUNTS_GOV"><td><a href="https://www.trumpaccounts.gov/" target="_blank" rel="noopener noreferrer">trumpaccounts.gov - official Trump Accounts program website</a><br><span class="foot-note">U.S. Department of the Treasury</span><br><span class="src-url">https://www.trumpaccounts.gov/</span></td><td>Official program site</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">102,148 B</span></td><td>Official program information and the account app entry point.</td></tr>
+          <tr data-source="IRS_TC557"><td><a href="https://www.irs.gov/taxtopics/tc557" target="_blank" rel="noopener noreferrer">IRS - Topic no. 557, Additional tax on early distributions from traditional and Roth IRAs</a><br><span class="foot-note">Internal Revenue Service</span><br><span class="src-url">https://www.irs.gov/taxtopics/tc557</span></td><td>IRS Tax Topic 557</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">107,455 B</span></td><td>10% additional tax on IRA distributions before age 59 1/2 unless an exception applies (applies after the growth period).</td></tr>
+          <tr data-source="IRS_RMD"><td><a href="https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs" target="_blank" rel="noopener noreferrer">IRS - Retirement plan and IRA required minimum distributions FAQs</a><br><span class="foot-note">Internal Revenue Service</span><br><span class="src-url">https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs</span></td><td>RMD FAQs (page updated Jan 29, 2026)</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">115,078 B</span></td><td>Traditional IRA required minimum distribution rules apply after the growth period.</td></tr>
+          <tr data-source="TD_RMD"><td><a href="https://www.federalregister.gov/documents/2024/07/19/2024-14542/required-minimum-distributions" target="_blank" rel="noopener noreferrer">T.D. 10001 - Required Minimum Distributions (final regulations)</a><br><span class="foot-note">Federal Register (IRS / Treasury)</span><br><span class="src-url">https://www.federalregister.gov/documents/2024/07/19/2024-14542/required-minimum-distributions</span></td><td>89 FR 58886-58954, July 19, 2024</td><td><span class="status-chip ok">HTTP 200</span><br><span class="foot-note">839,336 B</span></td><td>Applicable RMD age: 75 for individuals born on or after January 1, 1960 (all children born 2025-2028).</td></tr>
+          <tr data-source="CONGRESS_HR1"><td><a href="https://www.congress.gov/bill/119th-congress/house-bill/1" target="_blank" rel="noopener noreferrer">Congress.gov - H.R. 1 (119th Congress), One Big Beautiful Bill Act</a><br><span class="foot-note">Library of Congress</span><br><span class="src-url">https://www.congress.gov/bill/119th-congress/house-bill/1</span></td><td>H.R. 1 (119th Congress)</td><td><span class="status-chip warn">HTTP 403</span><br><span class="foot-note">0 B</span></td><td>Bill page for P.L. 119-21. Automated requests received HTTP 403 (bot protection); the statute text was read from GovInfo and Cornell LII instead.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot-note">One repository page (Congress.gov) answered an automated request with HTTP 403 (bot protection); it is listed for transparency and was not used for any figure. The statute text was read from GovInfo (Public Law 119-21) and the Cornell Legal Information Institute. Links open in a new tab.</p>
+  </section>
+
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-disclaimer">Not tax, legal, or financial advice &#8212; informational estimate based on Federal Register TD 10062 and IRS guidance.</p>
+    <p>FreeToolBay &#183; Trump Account ($1,000 + Growth) Calculator v2.0.0 &#183; fact basis 2026-12-31 &#183; runs entirely in your browser; the only network request is the Google Analytics 4 page tag (G-HRHTVW77CN); no signup, $0.</p>
+    <p>Primary documents: <a href="https://www.federalregister.gov/documents/2026/12/30/2026-26575/trump-accounts-contribution-pilot-program" target="_blank" rel="noopener noreferrer">T.D. 10062, 91 FR 87868</a> &#183; <a href="https://www.irs.gov/instructions/i4547" target="_blank" rel="noopener noreferrer">Instructions for Form 4547</a> &#183; <a href="https://www.law.cornell.edu/uscode/text/26/530A" target="_blank" rel="noopener noreferrer">26 U.S.C. 530A</a> &#183; <a href="https://www.irs.gov/trumpaccounts" target="_blank" rel="noopener noreferrer">IRS - Trump Accounts</a></p>
+    <p>FreeToolBay: <a href="../">all free tools</a> &#183; <a href="../education-freedom-tax-credit-calculator/">Education Freedom Tax Credit Calculator (2027)</a> &#183; <a href="../us-federal-tax-refund-calculator/">US Federal Tax Refund Calculator (2026)</a></p>
+  </div>
+</footer>
+
+<div id="print-summary" aria-hidden="true"></div>
+
+<script src="trump-account-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

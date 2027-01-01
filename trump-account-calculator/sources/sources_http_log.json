@@ -1,0 +1,298 @@
+{
+  "generated_at": "2026-12-31T08:23:24+09:00",
+  "basis_date": "2026-12-31",
+  "request_method": "GET",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+  "total": 26,
+  "status_counts": {
+    "200": 25,
+    "403": 1
+  },
+  "sources": [
+    {
+      "id": "TD10062_FR",
+      "title": "T.D. 10062 - Trump Accounts Contribution Pilot Program (Federal Register document page)",
+      "org": "Federal Register (IRS / Treasury)",
+      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26575/trump-accounts-contribution-pilot-program",
+      "checked_at": "2026-12-31T08:22:44+09:00",
+      "http_status": 200,
+      "bytes": 188942,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.federalregister.gov/documents/2026/12/30/2026-26575/trump-accounts-contribution-pilot-program"
+    },
+    {
+      "id": "TD10062_HTML",
+      "title": "T.D. 10062 full text (Federal Register HTML)",
+      "org": "Federal Register",
+      "url": "https://www.federalregister.gov/documents/full_text/html/2026/12/30/2026-26575.html",
+      "checked_at": "2026-12-31T08:22:46+09:00",
+      "http_status": 200,
+      "bytes": 129753,
+      "content_type": "text/html",
+      "final_url": "https://www.federalregister.gov/documents/full_text/html/2026/12/30/2026-26575.html"
+    },
+    {
+      "id": "TD10062_PDF",
+      "title": "T.D. 10062 (GovInfo PDF, 13 pages)",
+      "org": "U.S. Government Publishing Office",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26575.pdf",
+      "checked_at": "2026-12-31T08:22:47+09:00",
+      "http_status": 200,
+      "bytes": 283943,
+      "content_type": "application/pdf",
+      "final_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26575.pdf"
+    },
+    {
+      "id": "TD10062_GOVINFO",
+      "title": "T.D. 10062 - GovInfo details page",
+      "org": "U.S. Government Publishing Office",
+      "url": "https://www.govinfo.gov/app/details/FR-2026-12-30/2026-26575",
+      "checked_at": "2026-12-31T08:22:49+09:00",
+      "http_status": 200,
+      "bytes": 49095,
+      "content_type": "text/html;charset=UTF-8",
+      "final_url": "https://www.govinfo.gov/app/details/FR-2026-12-30/2026-26575"
+    },
+    {
+      "id": "TD10056",
+      "title": "T.D. 10056 - Trump Accounts (temporary regulations)",
+      "org": "Federal Register (IRS / Treasury)",
+      "url": "https://www.federalregister.gov/documents/2026/09/30/2026-20026/trump-accounts",
+      "checked_at": "2026-12-31T08:22:50+09:00",
+      "http_status": 200,
+      "bytes": 290210,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.federalregister.gov/documents/2026/09/30/2026-20026/trump-accounts"
+    },
+    {
+      "id": "TD10056_CORR",
+      "title": "T.D. 10056 correction",
+      "org": "Federal Register (IRS / Treasury)",
+      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25926/trump-accounts-correction",
+      "checked_at": "2026-12-31T08:22:52+09:00",
+      "http_status": 200,
+      "bytes": 70386,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.federalregister.gov/documents/2026/12/18/2026-25926/trump-accounts-correction"
+    },
+    {
+      "id": "NPRM_GENERAL",
+      "title": "CC-00226466-26 - Trump Accounts proposed regulations (general requirements, initial account, qualified general contributions)",
+      "org": "Federal Register (IRS / Treasury)",
+      "url": "https://www.federalregister.gov/documents/2026/09/30/2026-20027/trump-accounts",
+      "checked_at": "2026-12-31T08:22:54+09:00",
+      "http_status": 200,
+      "bytes": 150229,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.federalregister.gov/documents/2026/09/30/2026-20027/trump-accounts"
+    },
+    {
+      "id": "NPRM_GENERAL_REOPEN",
+      "title": "CC-00226466-26 - comment period reopened",
+      "org": "Federal Register (IRS / Treasury)",
+      "url": "https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts",
+      "checked_at": "2026-12-31T08:22:55+09:00",
+      "http_status": 200,
+      "bytes": 96979,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.federalregister.gov/documents/2026/12/18/2026-25927/trump-accounts"
+    },
+    {
+      "id": "NPRM_INVEST",
+      "title": "CC-00349938-26 - Guidance on Eligible Investments for Trump Accounts (proposed)",
+      "org": "Federal Register (IRS / Treasury)",
+      "url": "https://www.federalregister.gov/documents/2026/08/21/2026-17123/guidance-on-eligible-investments-for-trump-accounts",
+      "checked_at": "2026-12-31T08:22:57+09:00",
+      "http_status": 200,
+      "bytes": 241899,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.federalregister.gov/documents/2026/08/21/2026-17123/guidance-on-eligible-investments-for-trump-accounts"
+    },
+    {
+      "id": "NPRM_INVEST_HEARING",
+      "title": "CC-00349938-26 - eligible investments public hearing notice",
+      "org": "Federal Register (IRS / Treasury)",
+      "url": "https://www.federalregister.gov/documents/2026/11/04/2026-22506/guidance-on-eligible-investments-for-trump-accounts-hearing",
+      "checked_at": "2026-12-31T08:22:59+09:00",
+      "http_status": 200,
+      "bytes": 69229,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.federalregister.gov/documents/2026/11/04/2026-22506/guidance-on-eligible-investments-for-trump-accounts-hearing"
+    },
+    {
+      "id": "NPRM_EMPLOYER",
+      "title": "REG-101355-26 - Employer Contributions to Trump Accounts (proposed)",
+      "org": "Federal Register (IRS / Treasury)",
+      "url": "https://www.federalregister.gov/documents/2026/08/11/2026-16314/employer-contributions-to-trump-accounts-and-nondiscrimination-rules-for-dependent-care-assistance",
+      "checked_at": "2026-12-31T08:23:00+09:00",
+      "http_status": 200,
+      "bytes": 282272,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.federalregister.gov/documents/2026/08/11/2026-16314/employer-contributions-to-trump-accounts-and-nondiscrimination-rules-for-dependent-care-assistance"
+    },
+    {
+      "id": "NPRM_PILOT",
+      "title": "REG-117002-25 - Trump Accounts Contribution Pilot Program (proposed rule)",
+      "org": "Federal Register (IRS / Treasury)",
+      "url": "https://www.federalregister.gov/documents/2026/03/09/2026-04534/trump-accounts-contribution-pilot-program",
+      "checked_at": "2026-12-31T08:23:02+09:00",
+      "http_status": 200,
+      "bytes": 163077,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.federalregister.gov/documents/2026/03/09/2026-04534/trump-accounts-contribution-pilot-program"
+    },
+    {
+      "id": "IRC530A",
+      "title": "26 U.S.C. 530A - Trump accounts",
+      "org": "U.S. Code (Cornell Legal Information Institute)",
+      "url": "https://www.law.cornell.edu/uscode/text/26/530A",
+      "checked_at": "2026-12-31T08:23:04+09:00",
+      "http_status": 200,
+      "bytes": 86683,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.law.cornell.edu/uscode/text/26/530A"
+    },
+    {
+      "id": "IRC6434",
+      "title": "26 U.S.C. 6434 - Trump accounts contribution pilot program",
+      "org": "U.S. Code (Cornell Legal Information Institute)",
+      "url": "https://www.law.cornell.edu/uscode/text/26/6434",
+      "checked_at": "2026-12-31T08:23:06+09:00",
+      "http_status": 200,
+      "bytes": 37222,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.law.cornell.edu/uscode/text/26/6434"
+    },
+    {
+      "id": "IRC128",
+      "title": "26 U.S.C. 128 - Employer contributions to Trump accounts",
+      "org": "U.S. Code (Cornell Legal Information Institute)",
+      "url": "https://www.law.cornell.edu/uscode/text/26/128",
+      "checked_at": "2026-12-31T08:23:07+09:00",
+      "http_status": 200,
+      "bytes": 36004,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.law.cornell.edu/uscode/text/26/128"
+    },
+    {
+      "id": "PL11921",
+      "title": "Public Law 119-21 - One Big Beautiful Bill Act (full text)",
+      "org": "U.S. Government Publishing Office",
+      "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+      "checked_at": "2026-12-31T08:23:09+09:00",
+      "http_status": 200,
+      "bytes": 1217741,
+      "content_type": "text/html",
+      "final_url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
+    },
+    {
+      "id": "IRS_TRUMPACCOUNTS",
+      "title": "IRS - Trump Accounts",
+      "org": "Internal Revenue Service",
+      "url": "https://www.irs.gov/trumpaccounts",
+      "checked_at": "2026-12-31T08:23:10+09:00",
+      "http_status": 200,
+      "bytes": 104503,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.irs.gov/trumpaccounts"
+    },
+    {
+      "id": "IRS_I4547",
+      "title": "IRS - Instructions for Form 4547, Trump Account Election(s) (12/2025)",
+      "org": "Internal Revenue Service",
+      "url": "https://www.irs.gov/instructions/i4547",
+      "checked_at": "2026-12-31T08:23:12+09:00",
+      "http_status": 200,
+      "bytes": 133637,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.irs.gov/instructions/i4547"
+    },
+    {
+      "id": "IRS_F4547",
+      "title": "IRS - About Form 4547, Trump Account Election(s)",
+      "org": "Internal Revenue Service",
+      "url": "https://www.irs.gov/forms-pubs/about-form-4547",
+      "checked_at": "2026-12-31T08:23:13+09:00",
+      "http_status": 200,
+      "bytes": 100127,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.irs.gov/forms-pubs/about-form-4547"
+    },
+    {
+      "id": "TREAS_SB0508",
+      "title": "U.S. Treasury - Treasury Announces the Launch of the Trump Accounts App and Next Steps (May 28, 2026)",
+      "org": "U.S. Department of the Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/sb0508",
+      "checked_at": "2026-12-31T08:23:14+09:00",
+      "http_status": 200,
+      "bytes": 69448,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://home.treasury.gov/news/press-releases/sb0508"
+    },
+    {
+      "id": "TREAS_SB0642",
+      "title": "U.S. Treasury - Treasury Announces the Completion of Automatic Enrollment (Oct 1, 2026)",
+      "org": "U.S. Department of the Treasury",
+      "url": "https://home.treasury.gov/news/press-releases/sb0642",
+      "checked_at": "2026-12-31T08:23:16+09:00",
+      "http_status": 200,
+      "bytes": 64867,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://home.treasury.gov/news/press-releases/sb0642"
+    },
+    {
+      "id": "TRUMPACCOUNTS_GOV",
+      "title": "trumpaccounts.gov - official Trump Accounts program website",
+      "org": "U.S. Department of the Treasury",
+      "url": "https://www.trumpaccounts.gov/",
+      "checked_at": "2026-12-31T08:23:17+09:00",
+      "http_status": 200,
+      "bytes": 102148,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://trumpaccounts.gov/"
+    },
+    {
+      "id": "IRS_TC557",
+      "title": "IRS - Topic no. 557, Additional tax on early distributions from traditional and Roth IRAs",
+      "org": "Internal Revenue Service",
+      "url": "https://www.irs.gov/taxtopics/tc557",
+      "checked_at": "2026-12-31T08:23:18+09:00",
+      "http_status": 200,
+      "bytes": 107455,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.irs.gov/taxtopics/tc557"
+    },
+    {
+      "id": "IRS_RMD",
+      "title": "IRS - Retirement plan and IRA required minimum distributions FAQs",
+      "org": "Internal Revenue Service",
+      "url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs",
+      "checked_at": "2026-12-31T08:23:20+09:00",
+      "http_status": 200,
+      "bytes": 115078,
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://www.irs.gov/retirement-plans/retirement-plan-and-ira-required-minimum-distributions-faqs"
+    },
+    {
+      "id": "TD_RMD",
+      "title": "T.D. 10001 - Required Minimum Distributions (final regulations)",
+      "org": "Federal Register (IRS / Treasury)",
+      "url": "https://www.federalregister.gov/documents/2024/07/19/2024-14542/required-minimum-distributions",
+      "checked_at": "2026-12-31T08:23:21+09:00",
+      "http_status": 200,
+      "bytes": 839336,
+      "content_type": "text/html; charset=utf-8",
+      "final_url": "https://www.federalregister.gov/documents/2024/07/19/2024-14542/required-minimum-distributions"
+    },
+    {
+      "id": "CONGRESS_HR1",
+      "title": "Congress.gov - H.R. 1 (119th Congress), One Big Beautiful Bill Act",
+      "org": "Library of Congress",
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/1",
+      "checked_at": "2026-12-31T08:23:23+09:00",
+      "http_status": 403,
+      "bytes": 0,
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    }
+  ]
+}
