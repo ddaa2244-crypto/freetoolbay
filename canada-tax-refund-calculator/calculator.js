@@ -1,28 +1,50 @@
-/* FreeToolBay — Canada Federal Income Tax Refund Estimator (2026 tax year)
- * Rates: CRA "Current year tax rates and income brackets (2026)" and
- * T4127 Payroll Deductions Formulas (Jan 2026): 14% / 20.5% / 26% / 29% / 33%.
- * Basic Personal Amount: $16,452 (phased down to $14,829), valued at the 14% lowest rate.
+/* FreeToolBay — Canada Federal Income Tax Refund Estimator (2027 and 2026 tax years)
+ * 2027: CRA T4127 Payroll Deductions Formulas (124th edition, effective January 1, 2027) —
+ *       indexing 2.6%: 14% / 20.5% / 26% / 29% / 33% with thresholds
+ *       $60,044 / $120,088 / $186,157 / $265,203; Basic Personal Amount $16,879 (phased down to $15,214).
+ * 2026: 14% / 20.5% / 26% / 29% / 33%, thresholds $58,523 / $117,045 / $181,440 / $258,482;
+ *       BPA $16,452 down to $14,829.
  * Federal tax only. Provincial/territorial tax, CPP, EI and other credits are excluded.
  */
 (function (root) {
   'use strict';
 
-  var V = {
-    TAX_YEAR: 2026,
-    BRACKETS: [
-      { upTo: 58523, rate: 0.14 },
-      { upTo: 117045, rate: 0.205 },
-      { upTo: 181440, rate: 0.26 },
-      { upTo: 258482, rate: 0.29 },
-      { upTo: Infinity, rate: 0.33 }
-    ],
-    BPA_MAX: 16452,
-    BPA_MIN: 14829,
-    BPA_PHASE_START: 181440,
-    BPA_PHASE_END: 258482,
-    BPA_SUPPLEMENT: 1623,
-    LOWEST_RATE: 0.14
+  var YEARS = {
+    2026: {
+      TAX_YEAR: 2026,
+      BRACKETS: [
+        { upTo: 58523, rate: 0.14 },
+        { upTo: 117045, rate: 0.205 },
+        { upTo: 181440, rate: 0.26 },
+        { upTo: 258482, rate: 0.29 },
+        { upTo: Infinity, rate: 0.33 }
+      ],
+      BPA_MAX: 16452,
+      BPA_MIN: 14829,
+      BPA_PHASE_START: 181440,
+      BPA_PHASE_END: 258482,
+      BPA_SUPPLEMENT: 1623,
+      LOWEST_RATE: 0.14
+    },
+    2027: {
+      TAX_YEAR: 2027,
+      BRACKETS: [
+        { upTo: 60044, rate: 0.14 },
+        { upTo: 120088, rate: 0.205 },
+        { upTo: 186157, rate: 0.26 },
+        { upTo: 265203, rate: 0.29 },
+        { upTo: Infinity, rate: 0.33 }
+      ],
+      BPA_MAX: 16879,
+      BPA_MIN: 15214,
+      BPA_PHASE_START: 186157,
+      BPA_PHASE_END: 265203,
+      BPA_SUPPLEMENT: 1665,
+      LOWEST_RATE: 0.14
+    }
   };
+  var V = YEARS[2027];
+  function setYear(y) { V = YEARS[y] || YEARS[2027]; return V; }
 
   function num(v) {
     if (v === null || v === undefined || v === '') return 0;
@@ -95,11 +117,12 @@
       afterTax: money(gross - r.federalTax),
       effectiveRate: gross > 0 ? (r.federalTax / gross) : 0,
       isRefund: refund > 0.004,
-      isOwed: refund < -0.004
+      isOwed: refund < -0.004,
+      year: V.TAX_YEAR
     };
   }
 
-  var api = { V: V, calc: calc, taxOnTaxable: taxOnTaxable, bpaFor: bpaFor };
+  var api = { YEARS: YEARS, V: V, setYear: setYear, calc: calc, taxOnTaxable: taxOnTaxable, bpaFor: bpaFor };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.TaxCalc = api;
 })(typeof window !== 'undefined' ? window : globalThis);

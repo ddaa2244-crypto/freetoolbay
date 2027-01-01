@@ -6,14 +6,15 @@ Rates, tax rules, list prices and statutory figures were checked on the date sho
 
 ---
 
-## 1. US Federal Tax Refund Calculator (2026 Tax Year)
+## 1. US Federal Tax Refund Calculator (2027 & 2026 Tax Years)
 
 URL: https://ddaa2244-crypto.github.io/freetoolbay/us-federal-tax-refund-calculator/
 
 - Purpose: estimate your 2026 federal income tax refund — or the amount you still owe — from wages, filing status, pre-tax retirement contributions, qualifying children and federal tax withheld, in about 3 seconds.
 - Inputs: filing status (Single, Married Filing Jointly, Head of Household); 2026 gross wages before pre-tax 401(k); pre-tax 401(k)/403(b) deferral; traditional IRA contribution; qualifying children under 17; federal income tax withheld (W-2 box 2); optional other taxable income, age band for catch-up contributions, age 65+/blind boxes, workplace retirement plan coverage, other dependents (age 17+), itemized deductions. Quick chips: $45k / $65k / $90k / $130k.
 - Outputs: estimated federal refund or amount owed, taxable income, federal income tax before and after credits, Child Tax Credit, Credit for Other Dependents, Additional Child Tax Credit, total credits, effective and marginal rates, and the full line-by-line calculation; example input/output table at $45k, $65k, $90k and $130k; 2026 bracket, standard deduction and limit tables; 8 FAQs.
-- Formulas and assumptions: tax year 2026 (returns due April 15, 2027). Brackets and standard deduction from IRS Rev. Proc. 2025-32: single $16,100, married filing jointly $32,200, head of household $24,150; additional standard deduction $2,050 per box (single or head of household) or $1,650 per box (married) for age 65+ or blind; seven brackets 10%–37% (single 12,400 / 50,400 / 105,700 / 201,775 / 256,225 / 640,600; married 24,800 / 100,800 / 211,400 / 403,550 / 512,450 / 768,700; head of household 17,700 / 67,450 / 105,700 / 201,750 / 256,200 / 640,600). 401(k) limit $24,500 (+$8,000 catch-up at 50+, $11,250 at 60–63); traditional IRA $7,500 (+$1,100 at 50+) with the 2026 deduction phase-out ($81,000–$91,000 single or head of household; $129,000–$149,000 married if covered; $242,000–$252,000 if only the spouse is covered). Child Tax Credit $2,200 per qualifying child under 17, reduced by $50 for each $1,000 (or part) of modified AGI over $200,000 ($400,000 married); Credit for Other Dependents $500 each; Additional Child Tax Credit up to $1,700 per child, limited to 15% of earned income over $2,500 and to unused CTC. Refund = withheld + refundable ACTC − tax after non-refundable credits. Not modelled: state and local tax, FICA, EITC, capital-gain rates, QBI, AMT, NIIT, education/child-care/saver's credits, the 2026 senior ($6,000), tips ($25,000), overtime ($12,500/$25,000) and car-loan interest ($10,000) deductions, and the 3+ children ACTC exception. Sources: IRS Rev. Proc. 2025-32, Notice 2025-67 / IR-2025-111, 2026 Schedule 8812 instructions, Publication 590-A.
+- 2027 update (checked 2027-01-02): the default is now tax year 2027 — IRS Rev. Proc. 2026-35 (IR-2026-133) and Notice 2026-66 (IR-2026-136): standard deduction $16,600 single / $33,200 married filing jointly / $24,925 head of household; additional standard deduction $1,700 per box ($2,100 if single or head of household); brackets single 12,800 / 52,025 / 109,125 / 208,325 / 264,550 / 661,375, married 25,600 / 104,050 / 218,250 / 416,650 / 529,100 / 793,650, head of household 18,250 / 69,650 / 109,100 / 208,300 / 264,550 / 661,350; Child Tax Credit $2,300 per child, refundable up to $1,800; 401(k) $25,500 (+$8,500 at 50+, $11,750 at 60-63); IRA $7,500 (+$1,100), deduction phase-out $83,000-$93,000 single, $133,000-$153,000 married (you covered), $250,000-$260,000 (spouse covered). Tax year 2026 stays selectable for the return filed by April 15, 2027.
+- Formulas and assumptions: tax year 2026 (returns due April 15, 2027) when 2026 is selected. Brackets and standard deduction from IRS Rev. Proc. 2025-32: single $16,100, married filing jointly $32,200, head of household $24,150; additional standard deduction $2,050 per box (single or head of household) or $1,650 per box (married) for age 65+ or blind; seven brackets 10%–37% (single 12,400 / 50,400 / 105,700 / 201,775 / 256,225 / 640,600; married 24,800 / 100,800 / 211,400 / 403,550 / 512,450 / 768,700; head of household 17,700 / 67,450 / 105,700 / 201,750 / 256,200 / 640,600). 401(k) limit $24,500 (+$8,000 catch-up at 50+, $11,250 at 60–63); traditional IRA $7,500 (+$1,100 at 50+) with the 2026 deduction phase-out ($81,000–$91,000 single or head of household; $129,000–$149,000 married if covered; $242,000–$252,000 if only the spouse is covered). Child Tax Credit $2,200 per qualifying child under 17, reduced by $50 for each $1,000 (or part) of modified AGI over $200,000 ($400,000 married); Credit for Other Dependents $500 each; Additional Child Tax Credit up to $1,700 per child, limited to 15% of earned income over $2,500 and to unused CTC. Refund = withheld + refundable ACTC − tax after non-refundable credits. Not modelled: state and local tax, FICA, EITC, capital-gain rates, QBI, AMT, NIIT, education/child-care/saver's credits, the 2026 senior ($6,000), tips ($25,000), overtime ($12,500/$25,000) and car-loan interest ($10,000) deductions, and the 3+ children ACTC exception. Sources: IRS Rev. Proc. 2025-32, Notice 2025-67 / IR-2025-111, 2026 Schedule 8812 instructions, Publication 590-A.
 - Privacy: calculated in the browser; inputs are kept only in the device's localStorage; nothing is sent to a server (the only network request is the GA4 page-view tag).
 
 ---
@@ -48,7 +49,7 @@ URL: https://ddaa2244-crypto.github.io/freetoolbay/paypal-fee-calculator/
 - Formulas and assumptions: rates used (US, checked 2026-12-23) — Checkout/Venmo 3.49% + $0.49; card 2.99% + $0.49; QR 2.29% + $0.09; Goods & Services 2.99%; Micropayments 4.99% + $0.09; Pay Later 4.99% + $0.49; Point of Sale 2.29% + $0.09; other 3.49% + $0.49. Fee = amount × rate + fixed fee, plus the 1.50% international surcharge and the 4.00% conversion spread when selected. Reverse: charge = (target + fixed fee) ÷ (1 − rate).
 - Privacy: runs in the browser.
 
-## 5. UK Self-Employed Tax Calculator (2026/27)
+## 5. UK Self-Employed Tax Calculator (2026/27 · 2027/28 unchanged)
 
 URL: https://ddaa2244-crypto.github.io/freetoolbay/uk-self-employed-tax-calculator/
 
@@ -328,7 +329,7 @@ URL: https://ddaa2244-crypto.github.io/freetoolbay/encrypt-decrypt-encoder/
 - Formulas and assumptions: Web Crypto API for AES-GCM/CBC/CTR (128/256-bit), ChaCha20-Poly1305, RSA-OAEP and hashing; a local FIPS 197 implementation covers AES-192 where browsers refuse 192-bit keys. RSA-OAEP with SHA-256 encrypts at most 190 bytes (2048-bit key) or 446 bytes (4096-bit key) at once. AES-GCM and ChaCha20-Poly1305 authenticate data and detect tampering; legacy DES, 3DES and RC4 are shown with warnings and only for old data. A hash is one-way. Nothing is uploaded.
 - Privacy: every operation, including file encryption, runs in the browser; nothing is sent to a server.
 
-## 33. UK Tax Refund Calculator 2026/27 — PAYE Income Tax & NI Refund Estimator
+## 33. UK Tax Refund Calculator 2026/27 — PAYE Income Tax & NI Refund Estimator (2027/28 thresholds unchanged)
 
 URL: https://ddaa2244-crypto.github.io/freetoolbay/uk-tax-refund-calculator/
 
@@ -338,7 +339,7 @@ URL: https://ddaa2244-crypto.github.io/freetoolbay/uk-tax-refund-calculator/
 - Formulas and assumptions: Tax year 2026-04-06 to 2027-04-05, England/Wales/Northern Ireland main rates. Personal Allowance £12,570, reduced by £1 for every £2 of income above £100,000 (zero at £125,140). Income Tax = 20% of taxable income up to £37,700 + 40% from £37,701 to £125,140 + 45% above £125,140. Class 1 employee NI (category A) = 8% on annual earnings £12,570–£50,270 + 2% above £50,270. Refund = (PAYE tax paid + NI paid) − (Income Tax + NI due). Scottish rates, Marriage Allowance, student loans, pension relief, Gift Aid and other income are excluded.
 - Privacy: runs in the browser.
 
-## 34. Canada Tax Refund Calculator 2026 — CRA Federal Income Tax Estimator
+## 34. Canada Tax Refund Calculator 2027 — CRA Federal Income Tax Estimator (2026 selectable)
 
 URL: https://ddaa2244-crypto.github.io/freetoolbay/canada-tax-refund-calculator/
 
