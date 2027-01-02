@@ -5,10 +5,11 @@ Free calculators and utilities that run entirely in the browser. No signup, no a
 - Hub: https://ddaa2244-crypto.github.io/freetoolbay/
 - Hosting: GitHub Pages (main branch root)
 
-## Flagship tools (all 41 live)
+## Flagship tools (all 42 live)
 
 | Tool | Path | Rate basis |
 |---|---|---|
+| Invoice Late Fee & Net Terms Calculator (EU/UK/US 2027) | `/invoice-late-fee-net-terms/` | EU Directive 2011/7/EU floor 10.90% + €40, Spain 10.90%, Germany 11.02%, UK 12.00% from 5 Nov 2026 (£40/£70/£100), US federal Prompt Payment 5.50% (H1 2027); half-year splits; rates after 30 June 2027 not verified (basis 2027-01-02) |
 | Trump Account ($1,000 + Growth) Calculator | `/trump-account-calculator/` | IRC §6434 pilot $1,000 contribution, T.D. 10062 (91 FR 87868, Dec 30 2026, effective 2027-03-01), eligible child born 2025–2028, election deadline Dec 31 of the year the child turns 17; IRC 530A $5,000 limit and IRC 128 $2,500 employer limit (2026–2027, indexed after); 2028+ limits PENDING (basis 2026-12-31) |
 | Education Freedom Tax Credit Calculator (2027) | `/education-freedom-tax-credit-calculator/` | IRC §25F (P.L. 119-21 §70411): $1,700 cap per taxpayer, $3,400 married filing jointly (each spouse separate), state scholarship tax credit subtracted first, nonrefundable with 5-year FIFO carryforward; IRS IR-2026-154 · Notice 2027-3 · REG-117199-25 |
 | US Federal Tax Refund Calculator (2026 Tax Year) | `/us-federal-tax-refund-calculator/` | IRS Rev. Proc. 2025-32 2026 brackets, standard deduction $16,100 / $32,200 / $24,150; Notice 2025-67 retirement limits; 2026 Schedule 8812 CTC $2,200 / ACTC $1,700 |
@@ -23,11 +24,11 @@ Free calculators and utilities that run entirely in the browser. No signup, no a
 | Marketplace Payout Comparison | `/marketplace-payout-comparison-calculator/` | Local CSV upload (never leaves the browser) or manual/sample comparison of Etsy vs TikTok Shop vs Shopify |
 | YouTube Sponsorship Rate Calculator 2026 | `/youtube-sponsorship-rate-calculator/` | Views × niche CPM, placement, usage rights 30/60/90d, exclusivity, whitelisting, agency cut |
 
-All 41 tools are live in the hub catalog. Rates checked on each tool page (2026-12-23; US Federal Tax Refund Calculator, UK, Canada and Australia tax refund calculators 2026-12-25; Education Freedom Tax Credit Calculator §25F 2026-12-26; SaaS Renewal Waste Calculator and Failed-Payment Recovery Calculator 2026-12-30; AI Citation Readiness Checker and LLMs.txt + Robots.txt AI Crawler Generator 2026-12-31; Trump Account ($1,000 + Growth) Calculator 2027-01-01).
+All 42 tools are live in the hub catalog. Rates checked on each tool page (2026-12-23; US Federal Tax Refund Calculator, UK, Canada and Australia tax refund calculators 2026-12-25; Education Freedom Tax Credit Calculator §25F 2026-12-26; SaaS Renewal Waste Calculator and Failed-Payment Recovery Calculator 2026-12-30; AI Citation Readiness Checker and LLMs.txt + Robots.txt AI Crawler Generator 2026-12-31; Trump Account ($1,000 + Growth) Calculator 2027-01-01; Invoice Late Fee & Net Terms Calculator 2027-01-03).
 
 ## Structure
 
-- `index.html` — hub: 41-tool catalog with search and category filters, FAQ
+- `index.html` — hub: 42-tool catalog with search and category filters, FAQ
 - `assets/style.css` — shared styles (responsive 390 / 768 / 1280, 44px+ touch targets)
 - `sitemap.xml`, `robots.txt`, `favicon.svg`, `.nojekyll`
 - one folder per live tool with `index.html` (client-side JS only)

@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Late Fee &amp; Net Terms Calculator (EU/UK/US 2027) | FreeToolBay</title>
+<meta name="description" content="Free offline calculator for invoice due dates, early-payment discounts and 2027 statutory late-payment interest under EU, UK and US rules.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ddaa2244-crypto.github.io/freetoolbay/invoice-late-fee-net-terms/">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HRHTVW77CN"></script>
+<script>window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-HRHTVW77CN');</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FreeToolBay">
+<meta property="og:title" content="Invoice Late Fee &amp; Net Terms Calculator (EU/UK/US 2027) | FreeToolBay">
+<meta property="og:description" content="Free offline calculator for invoice due dates, early-payment discounts and 2027 statutory late-payment interest under EU, UK and US rules.">
+<meta property="og:url" content="https://ddaa2244-crypto.github.io/freetoolbay/invoice-late-fee-net-terms/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://ddaa2244-crypto.github.io/freetoolbay/og/03-invoice-late-fee-net-terms-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Invoice Late Fee &amp; Net Terms Calculator — FreeToolBay">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ddaa2244-crypto.github.io/freetoolbay/og/03-invoice-late-fee-net-terms-og.png">
+<meta name="twitter:title" content="Invoice Late Fee &amp; Net Terms Calculator (EU/UK/US 2027) | FreeToolBay">
+<meta name="twitter:description" content="Free offline calculator for invoice due dates, early-payment discounts and 2027 statutory late-payment interest under EU, UK and US rules.">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5a4a'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23ffffff'%3EF%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Invoice Late Fee & Net Terms Calculator","url":"https://ddaa2244-crypto.github.io/freetoolbay/invoice-late-fee-net-terms/","description":"Free offline calculator for invoice due dates, early-payment discounts and 2027 statutory late-payment interest under EU, UK and US rules.","applicationCategory":"BusinessApplication","operatingSystem":"Any (modern browser, single offline HTML file)","browserRequirements":"Requires JavaScript. No account, upload or install needed.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"featureList":["Invoice due date and days-late calculation","2/10 net 30 early-payment discount and annualised cost","EU Directive 2011/7/EU floor, Spain, Germany, UK and US federal rules","Half-year rate splitting for EU rules","Fixed recovery compensation (\u20ac40; UK \u00a340/\u00a370/\u00a3100)","Comparison table across all five statutory presets"],"inLanguage":["en"],"publisher":{"@type":"Organization","name":"FreeToolBay","alternateName":"\uc0dd\ud65c\ub3c4\uad6c\ud568"},"dateModified":"2027-01-02","softwareVersion":"2.0"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which interest rate applies to a late invoice in the first half of 2027?","acceptedAnswer":{"@type":"Answer","text":"Under the EU Directive 2011/7/EU floor, the rate is the ECB main refinancing rate in force on 1 January 2027 (2.90%) plus at least 8 percentage points, so 10.90% a year. On the same reference rate, Spain sets 10.90%, Germany applies its own Basiszinssatz of 2.02% plus 9 points (11.02%), and the UK sets 8% plus the Bank of England Bank Rate of 4% (12.00%). US federal agencies use the Treasury Prompt Payment rate of 5.50% for January to June 2027."}},{"@type":"Question","name":"How is late-payment interest calculated?","acceptedAnswer":{"@type":"Answer","text":"Interest is simple interest calculated daily on the full overdue amount, including VAT: amount \u00d7 annual rate \u00f7 365 \u00d7 days late. Days are counted from the day after the due date through the payment date. For EU rules, the rate is fixed for each half-year, so an invoice that stays unpaid across 1 January 2027 uses 10.40% for days in the second half of 2026 and 10.90% for days from 1 January 2027. For UK interest, the Bank Rate on the day interest starts is fixed for the whole late period (3.75% until 4 November 2026; 4.00% from 5 November 2026)."}},{"@type":"Question","name":"Is fixed compensation added on top of the interest?","acceptedAnswer":{"@type":"Answer","text":"Yes. Under EU Directive 2011/7/EU, a creditor is entitled to a fixed sum of at least EUR 40 per late invoice for recovery costs, owed without a reminder. Germany and Spain apply the EUR 40 minimum, and the UK lets you claim GBP 40 for debts under GBP 1,000, GBP 70 for debts from GBP 1,000 to GBP 9,999.99 and GBP 100 for GBP 10,000 or more. The US Federal Prompt Payment Act provides interest only, with no fixed compensation."}},{"@type":"Question","name":"What does 2/10 net 30 mean and what is the early-payment discount worth?","acceptedAnswer":{"@type":"Answer","text":"It means the customer may deduct 2% if it pays within 10 days, otherwise the full invoice is due in 30 days. On a EUR 10,000 invoice the discount is EUR 200. Paying 20 days early to save 2% is worth about 37.2% a year to the customer, which is why many suppliers use these terms to get paid sooner."}},{"@type":"Question","name":"Does this calculator apply to private US invoices?","acceptedAnswer":{"@type":"Answer","text":"No federal late-payment rate applies to private US invoices. The rate comes from the contract or the governing state law. This calculator covers the federal Prompt Payment Act (federal government contracts) and lets you enter a custom contractual rate such as 1.5% per month (18% a year), which is a common US B2B convention rather than a statutory default."}}]}</script>
+<style>
+:root{
+  --bg:#f6f3ec;
+  --surface:#ffffff;
+  --surface-2:#fbfaf6;
+  --ink:#17202b;
+  --muted:#4a5563;
+  --line:#d5cfc0;
+  --line-strong:#a8a293;
+  --brand:#0b5a4a;
+  --brand-ink:#ffffff;
+  --brand-soft:#e2efe9;
+  --accent:#9a2c12;
+  --accent-soft:#fbeee9;
+  --warn:#7a3b00;
+  --warn-soft:#fff4e2;
+  --ok:#155e35;
+  --ok-soft:#e6f3ea;
+  --focus:#0b5a4a;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(23,32,43,.06),0 8px 24px rgba(23,32,43,.06);
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  --sans:"Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+a{color:var(--brand);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:0;top:-80px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border:2px solid var(--focus);z-index:10}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header.site{background:var(--surface);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-top:12px;padding-bottom:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:var(--brand);color:var(--brand-ink);font-size:.9rem;font-weight:800;flex:0 0 auto}
+.brand-sub{font-weight:500;color:var(--muted);font-size:.86rem}
+.top-nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem}
+.top-nav a{color:var(--muted);text-decoration:none;padding:4px 2px}
+.top-nav a:hover{color:var(--brand);text-decoration:underline}
+
+.hero{padding:30px 0 10px}
+.hero h1{font-size:clamp(1.62rem,1.2rem + 1.7vw,2.35rem);line-height:1.28;margin:0 0 10px;letter-spacing:-.02em}
+.hero p.lead{margin:0;color:var(--muted);font-size:1.02rem;max-width:74ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:#084538;border:1px solid #b7d6ca;border-radius:999px;padding:3px 11px;font-size:.82rem;font-weight:600;white-space:normal;max-width:100%;line-height:1.45}
+.badge.neutral{background:var(--surface-2);color:var(--muted);border-color:var(--line)}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:18px 0 8px}
+@media(min-width:960px){.layout.two{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.card h2{font-size:1.16rem;line-height:1.4;margin:0 0 12px;letter-spacing:-.01em}
+.card h3{font-size:1rem;margin:18px 0 8px}
+.card p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.tiny{font-size:.78rem}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.tab{appearance:none;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--ink);font:inherit;font-size:.9rem;font-weight:600;padding:8px 12px;border-radius:999px;cursor:pointer;line-height:1.35}
+.tab:hover{border-color:var(--brand)}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.tab .tag{font-weight:500;font-size:.78rem;opacity:.92}
+
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:5px}
+.field .hint{display:block;color:var(--muted);font-size:.8rem;margin-top:4px;line-height:1.5}
+.field input[type="number"],.field input[type="date"],.field input[type="text"],.field select{
+  width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid var(--line-strong);
+  border-radius:10px;padding:10px 12px;min-height:44px;line-height:1.3;
+}
+.field input[type="number"]{font-variant-numeric:tabular-nums}
+.field input:disabled,.field select:disabled{background:#efece4;color:var(--muted)}
+.field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.field .err{color:var(--accent);font-size:.82rem;font-weight:600;margin-top:4px;min-height:0}
+.field-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.field-row{grid-template-columns:minmax(0,1fr)}}
+.inline-check{display:flex;align-items:flex-start;gap:8px;font-size:.9rem;margin:8px 0 14px}
+.inline-check input{width:20px;height:20px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--brand)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{appearance:none;font:inherit;font-weight:700;font-size:.92rem;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--brand-ink);line-height:1.3}
+.btn:hover{filter:brightness(1.08)}
+.btn.secondary{background:var(--surface);color:var(--brand)}
+.btn.ghost{background:var(--surface-2);color:var(--ink);border-color:var(--line-strong)}
+
+.result{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.result:focus{outline:none}
+.result-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:2px}
+.result-label{font-size:.9rem;font-weight:700;color:var(--muted)}
+.result-big{font-size:clamp(1.7rem,1.3rem + 1.6vw,2.25rem);font-weight:800;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.result-note{font-size:.84rem;color:var(--muted);margin-top:2px}
+.kv{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:8px 16px;margin:14px 0 0;padding:12px 0 0;border-top:1px dashed var(--line-strong);font-size:.94rem}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.kv dd.neg{color:var(--accent)}
+.kv dd.pos{color:var(--ok)}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(min-width:640px){.metrics.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.metric{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.metric .m-label{font-size:.78rem;color:var(--muted);font-weight:600}
+.metric .m-value{font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+.status{display:flex;gap:8px;align-items:flex-start;border-radius:10px;padding:10px 12px;font-size:.88rem;margin:10px 0 0;border:1px solid transparent}
+.status.error{background:var(--accent-soft);border-color:#e3b6a8;color:#7c1f0c}
+.status.warn{background:var(--warn-soft);border-color:#e9cfa0;color:var(--warn)}
+.status.ok{background:var(--ok-soft);border-color:#b9d8c5;color:#104a2a}
+.status.info{background:var(--brand-soft);border-color:#b7d6ca;color:#084538}
+.status strong{font-weight:800}
+.hidden{display:none!important}
+
+.note{background:var(--warn-soft);border:1px solid #e6cfa3;border-radius:10px;padding:12px 14px;color:#5f3100;font-size:.88rem;margin:14px 0 0}
+.note strong{font-weight:800}
+.callout{background:var(--brand-soft);border:1px solid #b7d6ca;border-radius:10px;padding:12px 14px;color:#073f33;font-size:.88rem;margin:12px 0 0}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:420px}
+caption{text-align:left;padding:10px 12px 0;font-weight:700;font-size:.88rem;color:var(--muted)}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{background:var(--surface-2);font-weight:700;white-space:nowrap}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.is-active td,tr.is-active th{background:var(--brand-soft);font-weight:700}
+.table-scroll-hint{font-size:.78rem;color:var(--muted);margin-top:4px}
+
+details.faq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:10px 0 0}
+details.faq summary{cursor:pointer;font-weight:700;padding:13px 0;list-style:none;position:relative;padding-right:28px;font-size:.97rem}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";position:absolute;right:2px;top:10px;font-size:1.25rem;font-weight:600;color:var(--brand)}
+details.faq[open] summary::after{content:"–"}
+details.faq .faq-a{padding:0 0 14px;margin:0;color:var(--muted);font-size:.92rem;line-height:1.7}
+
+section.block{margin:26px 0 0}
+section.block > h2{font-size:1.28rem;margin:0 0 6px;letter-spacing:-.01em}
+section.block > p.sub{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+
+.source-list{margin:10px 0 0;padding-left:20px;font-size:.86rem;color:var(--muted)}
+.source-list li{margin-bottom:6px}
+.source-list a{overflow-wrap:anywhere}
+code{font-family:var(--mono);font-size:.86em;background:#efece4;padding:1px 5px;border-radius:5px;color:#2a3441}
+
+footer.site{margin-top:34px;background:#12302a;color:#e7f1ed}
+footer.site .wrap{padding-top:22px;padding-bottom:26px}
+footer.site a{color:#bfe3d7}
+footer.site strong{color:#fff}
+footer.site .disclaimer{background:#0c231e;border:1px solid #2e5a4f;border-radius:10px;padding:12px 14px;margin:0 0 12px;font-size:.9rem;color:#eaf4f0}
+footer.site .foot-grid{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:.8rem;color:#c7ddd6}
+footer.site .foot-grid p{margin:0}
+
+/* tool 3 english helpers */
+.en .hero h1{letter-spacing:-.025em}
+.pill-list{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.pill-list li{background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:600;color:var(--muted)}
+
+@media(max-width:420px){
+  .wrap{padding:0 13px}
+  .card{padding:15px}
+  .kv{grid-template-columns:minmax(0,1fr);gap:2px}
+  .kv dd{text-align:left;margin-bottom:6px}
+  .result-big{font-size:1.65rem}
+}
+
+@media(max-width:600px){
+  .table-wrap{overflow-x:visible}
+  table.stack{min-width:0;display:block}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  table.stack tbody{display:block}
+  table.stack tr{display:block;border-bottom:1px solid var(--line);padding:6px 0}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td,table.stack th{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border:0;padding:4px 12px;text-align:right;white-space:normal}
+  table.stack td::before,table.stack th::before{content:attr(data-label);font-weight:700;color:var(--muted);text-align:left;flex:0 0 auto;max-width:48%}
+  table.stack td[colspan]{display:block;text-align:left}
+  table.stack td[colspan]::before{content:none}
+  table.stack tr.is-active{background:var(--brand-soft)}
+  table.stack tr.is-active td{background:transparent}
+  table.stack td:first-child{font-weight:700}
+}
+@media print{
+  header.site,footer.site,.actions,.tabs{display:none}
+  body{background:#fff}
+  .card{box-shadow:none}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">F</span>FreeToolBay <span class="brand-sub">Free offline calculators</span></a>
+    <nav class="top-nav" aria-label="Page sections">
+      <a href="#calc">Calculator</a>
+      <a href="#rates">Rates used</a>
+      <a href="#formula">Formula</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap en">
+  <div class="hero">
+    <h1>Invoice Late Fee &amp; Net Terms Calculator</h1>
+    <p class="lead">Work out the due date, the value of an early-payment discount, and statutory late-payment interest on an overdue B2B invoice under EU, UK and US federal rules — using the rates in force for 2026 and the first half of 2027.</p>
+    <div class="badges">
+      <span class="badge">Snapshot 2027-01-02</span>
+      <span class="badge">H1 2027: EU floor 10.90% · UK 12.00% · US 5.50%</span>
+      <span class="badge neutral">Offline-capable · inputs stay on device</span>
+    </div>
+  </div>
+
+  <div class="layout two" id="calc">
+    <section class="card" aria-labelledby="input-title">
+      <h2 id="input-title">Invoice details</h2>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="i-amount">Invoice amount (tax included)</label>
+          <input id="i-amount" type="number" inputmode="decimal" min="0" step="100" value="10000" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="i-currency">Currency</label>
+          <select id="i-currency">
+            <option value="EUR" selected>EUR — €</option>
+            <option value="USD">USD — $</option>
+            <option value="GBP">GBP — £</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="i-rule">Late-payment rule (H1 2027 rate)</label>
+        <select id="i-rule">
+          <option value="eu_floor" selected>EU Directive 2011/7/EU — 10.90%</option>
+          <option value="eu_spain">Spain — B2B statutory — 10.90%</option>
+          <option value="eu_germany">Germany — B2B default — 11.02%</option>
+          <option value="uk">United Kingdom — statutory — 12.00%</option>
+          <option value="us_federal">US Federal Prompt Payment — 5.50%</option>
+          <option value="custom">Custom simple annual rate</option>
+        </select>
+        <span class="hint" id="rule-hint">EU floor: ECB main refinancing rate on 1 January (2.90%) + 8 percentage points. Simple daily interest, fixed €40 compensation.</span>
+      </div>
+
+      <div class="field hidden" id="custom-rate-field">
+        <label for="i-custom-rate">Custom annual rate (%)</label>
+        <input id="i-custom-rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="18" autocomplete="off">
+        <span class="hint">For example, a contractual 1.5% per month = 18% a year. Enter the nominal annual rate.</span>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="i-invoice-date">Invoice date</label>
+          <input id="i-invoice-date" type="date" value="2026-12-15" min="2026-01-01" max="2027-12-31">
+        </div>
+        <div class="field">
+          <label for="i-net-days">Net terms (days)</label>
+          <input id="i-net-days" type="number" inputmode="numeric" min="0" max="365" step="1" value="30" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="i-pay-date">Payment date</label>
+          <input id="i-pay-date" type="date" value="2027-02-13" min="2026-01-01" max="2027-12-31">
+        </div>
+        <div class="field">
+          <label for="i-disc-pct">Early-payment discount (%)</label>
+          <input id="i-disc-pct" type="number" inputmode="decimal" min="0" max="99.99" step="0.1" value="2" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="i-disc-days">Discount window (days) — e.g. 2/10 net 30</label>
+        <input id="i-disc-days" type="number" inputmode="numeric" min="0" max="365" step="1" value="10" autocomplete="off">
+        <span class="hint">Set both discount fields to 0 for no early-payment discount. With 2/10 net 30 the customer may deduct 2% if it pays within 10 days. The discount must be less than 100%.</span>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn secondary" id="copy-btn">Copy result summary</button>
+        <button type="button" class="btn ghost" id="reset-btn">Reset to example</button>
+      </div>
+      <p class="tiny muted" id="copy-status" role="status" aria-live="polite" style="margin-top:8px;min-height:1.2em"></p>
+      <p class="err" id="i-err" role="alert"></p>
+    </section>
+
+    <section class="card" aria-labelledby="result-title">
+      <h2 id="result-title">Result</h2>
+      <div class="result" aria-live="polite">
+        <div class="result-head"><span class="result-label">Late-payment interest</span><span class="tiny muted" id="r-rate-chip"></span></div>
+        <div class="result-big" id="r-interest">—</div>
+        <div class="result-note" id="r-note"></div>
+        <dl class="kv">
+          <dt>Due date</dt><dd id="r-due">—</dd>
+          <dt>Payment status</dt><dd id="r-pay-status">—</dd>
+          <dt>Days late</dt><dd id="r-days">—</dd>
+          <dt>Fixed recovery compensation</dt><dd id="r-comp">—</dd>
+          <dt id="lbl-total">Total claim (interest + compensation)</dt><dd id="r-total" class="pos">—</dd>
+          <dt>Invoice amount</dt><dd id="r-amount">—</dd>
+          <dt id="lbl-grand">Total due including invoice</dt><dd id="r-grand">—</dd>
+          <dt>Early-payment discount</dt><dd id="r-disc">—</dd>
+          <dt>Discount deadline</dt><dd id="r-disc-deadline">—</dd>
+          <dt>Annualised cost of missing the discount</dt><dd id="r-disc-annual">—</dd>
+        </dl>
+        <div class="status info" id="r-status">Enter the invoice details to calculate.</div>
+      </div>
+
+      <h3>Interest breakdown by rate period</h3>
+      <div class="table-wrap" role="region" aria-label="Interest breakdown by rate period" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Period</th><th scope="col" class="num">Days</th><th scope="col" class="num">Annual rate</th><th scope="col" class="num">Interest</th></tr></thead>
+          <tbody id="r-breakdown"><tr><td colspan="4">—</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="block" id="compare">
+    <h2>Compare rules for the same invoice</h2>
+    <p class="sub">Same invoice amount, dates and currency numbers across the five statutory presets. Currencies differ by rule (EUR, GBP, USD), so figures are not converted — they show how much each rule would give on the same numeric amount. [estimate for comparison only]</p>
+    <div class="table-wrap" role="region" aria-label="Comparison of late-payment rules" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Rule</th><th scope="col">Rate applied</th><th scope="col" class="num">Interest</th><th scope="col" class="num">Fixed compensation</th><th scope="col" class="num">Total claim</th></tr></thead>
+        <tbody id="compare-body"><tr><td colspan="5">—</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="rates">
+    <h2>Rates used — verified 2027-01-02</h2>
+    <p class="sub">Each figure below was fetched from the primary official source on 2027-01-02 (Asia/Seoul). Rates change every half-year, so always re-check before claiming.</p>
+    <div class="table-wrap" role="region" aria-label="Verified late-payment rates" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Rule</th><th scope="col" class="num">H1 2026</th><th scope="col" class="num">H2 2026</th><th scope="col" class="num">H1 2027</th><th scope="col">How the rate is built</th><th scope="col">Primary source</th></tr></thead>
+        <tbody>
+          <tr class="is-active"><td>EU Directive 2011/7/EU floor</td><td class="num">10.15%</td><td class="num">10.40%</td><td class="num">10.90%</td><td>ECB main refinancing rate on 1 Jan / 1 Jul (2.15 · 2.40 · 2.90%) + 8 points; €40 fixed per late invoice</td><td>ECB, EUR-Lex, Your Europe</td></tr>
+          <tr><td>Spain (B2B)</td><td class="num">10.15%</td><td class="num">10.40%</td><td class="num">10.90%</td><td>ECB reference rate + 8 points, published in the BOE</td><td>BOE-A-2026-27591</td></tr>
+          <tr><td>Germany (B2B)</td><td class="num">10.27%</td><td class="num">10.52%</td><td class="num">11.02%</td><td>Basiszinssatz (1.27 · 1.52 · 2.02%) + 9 points; €40 flat (BGB § 288)</td><td>Deutsche Bundesbank</td></tr>
+          <tr><td>United Kingdom</td><td class="num">11.75%</td><td class="num">11.75% (to 4 Nov)<br>12.00% (from 5 Nov)</td><td class="num">12.00%</td><td>Bank of England Bank Rate on the day interest starts (3.75% until 4 Nov 2026; 4.00% from 5 Nov 2026) + 8 points; fixed for the whole late period; £40 / £70 / £100 compensation</td><td>Bank of England, GOV.UK</td></tr>
+          <tr><td>US Federal Prompt Payment Act</td><td class="num">4.125%</td><td class="num">4.75%</td><td class="num">5.50%</td><td>Treasury Prompt Payment rate, fixed for the half-year in which the payment due date falls; no fixed compensation</td><td>Bureau of the Fiscal Service</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-scroll-hint">On narrow screens each table switches to a stacked list of labelled rows. Labels: <strong>[verified]</strong> = fetched from the official source on the snapshot date; <strong>[estimate]</strong> = calculated comparison; <strong>[not verified]</strong> = not checked in this tool.</p>
+  </section>
+
+  <section class="block" id="formula">
+    <h2>Formula and method</h2>
+    <div class="card">
+      <h3>1. Due date and days late</h3>
+      <p><code>Due date = invoice date + net days</code>. <code>Days late = payment date − due date</code> when the payment date is after the due date; otherwise the invoice is on time. Interest runs from the day after the due date to the payment date.</p>
+      <h3>2. Late-payment interest</h3>
+      <p><code>Interest = invoice amount × annual rate ÷ 365 × days late</code> — simple daily interest on the full amount including VAT, rounded to two decimals at the end. Every rate below is a nominal annual percentage.</p>
+      <ul class="source-list">
+        <li><strong>EU floor, Spain, Germany:</strong> the rate is fixed for each half-year, so days are split across 1 January and 1 July. An invoice overdue from 20 December 2026 to 31 January 2027 uses the H2 2026 rate for December days and the H1 2027 rate for January days.</li>
+        <li><strong>UK:</strong> the statutory rate is fixed by reference to the day interest starts and stays the same for the whole late period.</li>
+        <li><strong>US federal:</strong> the Treasury rate in effect when the agency's obligation accrues (the required payment date) applies to the whole period (31 U.S.C. § 3902).</li>
+      </ul>
+      <h3>3. Fixed compensation</h3>
+      <p>EU floor, Spain and Germany: €40 per late invoice (the minimum under Directive 2011/7/EU). UK: £40 for a debt under £1,000, £70 from £1,000 to £9,999.99, £100 from £10,000. US federal: none. If the selected display currency differs from the compensation currency, the compensation is shown in its own currency and is not converted or added to the totals.</p>
+      <h3>4. Early-payment discount</h3>
+      <p><code>Discount = invoice amount × discount %</code> if paid by <code>invoice date + discount window</code>. Annualised cost of missing it: <code>(d ÷ (100 − d)) × 365 ÷ (net days − discount window) × 100</code>.</p>
+      <p class="small muted">Payment terms in EU Directive 2011/7/EU: public authorities normally within 30 days (60 in very exceptional cases); businesses 60 days unless expressly agreed otherwise and not grossly unfair; statutory interest is owed without a reminder. [verified]</p>
+      <div class="note"><strong>Disclaimer:</strong> This is a reference simulation and does not constitute legal, tax or financial advice (참고용 시뮬레이션이며 법률·세무·재무 자문이 아닙니다). Contracts, local statutes, set-off, disputes and FX conversion are not modelled — confirm with a qualified adviser before claiming.</div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+  <h2>Frequently asked questions</h2>
+  <p class="sub">Common questions about late-payment interest, fixed compensation and net terms.</p>
+  <details class="faq"><summary>Which interest rate applies to a late invoice in the first half of 2027?</summary><p class="faq-a">Under the EU Directive 2011/7/EU floor, the rate is the ECB main refinancing rate in force on 1 January 2027 (2.90%) plus at least 8 percentage points, so 10.90% a year. On the same reference rate, Spain sets 10.90%, Germany applies its own Basiszinssatz of 2.02% plus 9 points (11.02%), and the UK sets 8% plus the Bank of England Bank Rate of 4% (12.00%). US federal agencies use the Treasury Prompt Payment rate of 5.50% for January to June 2027.</p></details>
+  <details class="faq"><summary>How is late-payment interest calculated?</summary><p class="faq-a">Interest is simple interest calculated daily on the full overdue amount, including VAT: amount × annual rate ÷ 365 × days late. Days are counted from the day after the due date through the payment date. For EU rules, the rate is fixed for each half-year, so an invoice that stays unpaid across 1 January 2027 uses 10.40% for days in the second half of 2026 and 10.90% for days from 1 January 2027. For UK interest, the Bank Rate on the day interest starts is fixed for the whole late period (3.75% until 4 November 2026; 4.00% from 5 November 2026).</p></details>
+  <details class="faq"><summary>Is fixed compensation added on top of the interest?</summary><p class="faq-a">Yes. Under EU Directive 2011/7/EU, a creditor is entitled to a fixed sum of at least EUR 40 per late invoice for recovery costs, owed without a reminder. Germany and Spain apply the EUR 40 minimum, and the UK lets you claim GBP 40 for debts under GBP 1,000, GBP 70 for debts from GBP 1,000 to GBP 9,999.99 and GBP 100 for GBP 10,000 or more. The US Federal Prompt Payment Act provides interest only, with no fixed compensation.</p></details>
+  <details class="faq"><summary>What does 2/10 net 30 mean and what is the early-payment discount worth?</summary><p class="faq-a">It means the customer may deduct 2% if it pays within 10 days, otherwise the full invoice is due in 30 days. On a EUR 10,000 invoice the discount is EUR 200. Paying 20 days early to save 2% is worth about 37.2% a year to the customer, which is why many suppliers use these terms to get paid sooner.</p></details>
+  <details class="faq"><summary>Does this calculator apply to private US invoices?</summary><p class="faq-a">No federal late-payment rate applies to private US invoices. The rate comes from the contract or the governing state law. This calculator covers the federal Prompt Payment Act (federal government contracts) and lets you enter a custom contractual rate such as 1.5% per month (18% a year), which is a common US B2B convention rather than a statutory default.</p></details>
+</section>
+
+  <section class="block" id="sources">
+    <h2>Primary sources</h2>
+    <p class="sub">Fetched and checked on 2027-01-02 (Asia/Seoul), HTTP 200. Full URLs and timestamps are in <code>SOURCES.md</code>.</p>
+    <ul class="source-list">
+      <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011L0007" rel="noopener noreferrer">Directive 2011/7/EU on combating late payment in commercial transactions</a> — EUR-Lex</li>
+      <li><a href="https://europa.eu/youreurope/business/finance-and-tax/making-receiving-payments/late-payment/index_en.htm" rel="noopener noreferrer">B2B late payments: interest, penalties and compensation</a> — Your Europe</li>
+      <li><a href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/html/index.en.html" rel="noopener noreferrer">ECB key interest rates (main refinancing operations 2.90%)</a> — European Central Bank</li>
+      <li><a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27591" rel="noopener noreferrer">Resolución BOE-A-2026-27591 (10.90% for H1 2027)</a> — Boletín Oficial del Estado</li>
+      <li><a href="https://www.bundesbank.de/de/presse/pressemitteilungen/bekanntgabe-des-basiszinssatzes-zum-1-januar-2027-anpassung-auf-2-02--1019710" rel="noopener noreferrer">Basiszinssatz 2.02% from 1 January 2027</a> — Deutsche Bundesbank</li>
+      <li><a href="https://www.bankofengland.co.uk/monetary-policy/the-interest-rate-bank-rate" rel="noopener noreferrer">Bank Rate 4% (held 17 December 2026)</a> and <a href="https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026" rel="noopener noreferrer">Bank rate increased to 4% — November 2026 (5 November 2026)</a> — Bank of England; <a href="https://www.bankofengland.co.uk/boeapps/database/Bank-Rate.asp" rel="noopener noreferrer">Official Bank Rate history</a>; <a href="https://www.gov.uk/late-commercial-payments-interest-debt-recovery/charging-interest-commercial-debt" rel="noopener noreferrer">Late commercial payments: charging interest</a> and <a href="https://www.gov.uk/late-commercial-payments-interest-debt-recovery/claim-debt-recovery-costs" rel="noopener noreferrer">claim debt recovery costs (£40 / £70 / £100)</a> — GOV.UK</li>
+      <li><a href="https://fiscal.treasury.gov/payments-from-government/prompt-payment/rates" rel="noopener noreferrer">Prompt Payment interest rates (5.50% Jan–Jun 2027)</a> — U.S. Bureau of the Fiscal Service; <a href="https://www.law.cornell.edu/uscode/text/31/3902" rel="noopener noreferrer">31 U.S.C. § 3902</a> — Cornell LII</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="disclaimer"><strong>Disclaimer:</strong> This calculator is a reference simulation and does not constitute legal, tax or financial advice (참고용 시뮬레이션이며 법률·세무·재무 자문이 아닙니다). Rates are a 2027-01-02 snapshot of official sources; laws and half-yearly rates change.</p>
+    <div class="foot-grid">
+      <p>FreeToolBay · Invoice Late Fee &amp; Net Terms Calculator</p>
+      <p>All calculations run in this browser only. Nothing you type is sent or stored.</p>
+    </div>
+  </div>
+</footer>
+
+<script id="app-js">
+(function(){
+  'use strict';
+  var DAY = 86400000;
+  function isNum(v){ return typeof v === 'number' && isFinite(v); }
+  function round2(n){ return Math.round((n + 1e-9) * 100) / 100; }
+  function parseISO(s){
+    if(typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+    var p = s.split('-').map(Number);
+    var d = new Date(Date.UTC(p[0], p[1]-1, p[2]));
+    if(d.getUTCFullYear() !== p[0] || d.getUTCMonth() !== p[1]-1 || d.getUTCDate() !== p[2]) return null;
+    return d;
+  }
+  function toISO(d){
+    var y = d.getUTCFullYear(), m = String(d.getUTCMonth()+1).padStart(2,'0'), day = String(d.getUTCDate()).padStart(2,'0');
+    return y + '-' + m + '-' + day;
+  }
+  function addDays(d, n){ return new Date(d.getTime() + n * DAY); }
+  function diffDays(a, b){ return Math.round((a.getTime() - b.getTime()) / DAY); }
+
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmtDate(d){
+    if(!d) return '—';
+    return String(d.getUTCDate()).padStart(2,'0') + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  }
+
+  // Verified rate schedules (snapshot 2027-01-02)
+  var RULES = {
+    eu_floor: {
+      label:'EU Directive 2011/7/EU minimum', short:'EU floor', currency:'EUR', comp:'eur40', timing:'halfyear',
+      schedule:[{from:'2026-01-01', rate:10.15},{from:'2026-07-01', rate:10.40},{from:'2027-01-01', rate:10.90}],
+      basis:'ECB main refinancing rate on 1 Jan / 1 Jul + 8 points'
+    },
+    eu_spain: {
+      label:'Spain — statutory B2B rate', short:'Spain', currency:'EUR', comp:'eur40', timing:'halfyear',
+      schedule:[{from:'2026-01-01', rate:10.15},{from:'2026-07-01', rate:10.40},{from:'2027-01-01', rate:10.90}],
+      basis:'ECB reference rate + 8 points (BOE)'
+    },
+    eu_germany: {
+      label:'Germany — B2B default interest', short:'Germany', currency:'EUR', comp:'eur40', timing:'halfyear',
+      schedule:[{from:'2026-01-01', rate:10.27},{from:'2026-07-01', rate:10.52},{from:'2027-01-01', rate:11.02}],
+      basis:'Basiszinssatz + 9 points (BGB § 288)'
+    },
+    uk: {
+      label:'United Kingdom — statutory interest', short:'UK', currency:'GBP', comp:'uk_tiers', timing:'startdate',
+      schedule:[{from:'2026-01-01', rate:11.75},{from:'2026-07-01', rate:11.75},{from:'2026-11-05', rate:12.00},{from:'2027-01-01', rate:12.00}],
+      basis:'Bank of England Bank Rate on the day interest starts + 8 points (3.75% until 4 Nov 2026; 4.00% from 5 Nov 2026)'
+    },
+    us_federal: {
+      label:'US Federal Prompt Payment Act', short:'US federal', currency:'USD', comp:'none', timing:'duedate',
+      schedule:[{from:'2026-01-01', rate:4.125},{from:'2026-07-01', rate:4.75},{from:'2027-01-01', rate:5.50}],
+      basis:'Treasury Prompt Payment rate for the half-year of the due date (31 U.S.C. § 3902)'
+    },
+    custom: {
+      label:'Custom simple annual rate', short:'Custom', currency:'EUR', comp:'none', timing:'custom',
+      schedule:[], basis:'Rate entered by the user'
+    }
+  };
+
+  function rateOn(rule, dateISO){
+    var s = rule.schedule, pick = s[0];
+    for(var i = 0; i < s.length; i++){ if(dateISO >= s[i].from) pick = s[i]; }
+    return pick.rate;
+  }
+  function compFor(compType, amount){
+    if(compType === 'eur40') return {amount:40, currency:'EUR'};
+    if(compType === 'uk_tiers'){
+      var a = amount < 1000 ? 40 : (amount < 10000 ? 70 : 100);
+      return {amount:a, currency:'GBP'};
+    }
+    return {amount:0, currency:null};
+  }
+
+  function calc(inp){
+    var errors = [];
+    var amount = inp.amount, ruleId = inp.ruleId;
+    var rule = RULES[ruleId];
+    if(!rule) errors.push('Choose a late-payment rule.');
+    if(!isNum(amount) || amount <= 0) errors.push('Invoice amount must be greater than 0.');
+    else if(amount > 1e12) errors.push('Invoice amount is too large (maximum 1,000,000,000,000).');
+    var inv = parseISO(inp.invoiceDate), pay = parseISO(inp.paymentDate);
+    if(!inv) errors.push('Enter a valid invoice date.');
+    else if(inv < Date.UTC(2026,0,1)) errors.push('Dates before 1 January 2026 are not supported.');
+    if(!pay) errors.push('Enter a valid payment date.');
+    else if(pay < Date.UTC(2026,0,1)) errors.push('Dates before 1 January 2026 are not supported.');
+    if(inv && pay && pay < inv) errors.push('Payment date cannot be earlier than the invoice date.');
+    if(inv && inv > Date.UTC(2027,11,31)) errors.push('Dates after 31 December 2027 are not verified in this tool.');
+    var netDays = inp.netDays;
+    if(!isNum(netDays) || Math.floor(netDays) !== netDays || netDays < 0) errors.push('Net terms must be a whole number of days (0 or more).');
+    else if(netDays > 365) errors.push('Net terms cannot exceed 365 days.');
+    var discPct = inp.discPct, discDays = inp.discDays;
+    if(!isNum(discPct) || discPct < 0) errors.push('Early-payment discount must be 0% or more.');
+    else if(discPct >= 100) errors.push('Early-payment discount must be less than 100%.');
+    if(!isNum(discDays) || Math.floor(discDays) !== discDays || discDays < 0) errors.push('Discount window must be a whole number of days (0 or more).');
+    if(isNum(netDays) && isNum(discDays) && discDays > netDays && discPct > 0) errors.push('Discount window cannot be longer than the net terms.');
+    var customRate = inp.customRate;
+    if(ruleId === 'custom'){
+      if(!isNum(customRate) || customRate < 0) errors.push('Enter a custom annual rate of 0% or more.');
+      else if(customRate > 100) errors.push('Custom annual rate cannot exceed 100%.');
+    }
+    if(errors.length) return {ok:false, errors:errors};
+
+    var due = addDays(inv, netDays);
+    var rawLate = diffDays(pay, due);
+    var daysLate = rawLate > 0 ? rawLate : 0;
+    var warn = null;
+    var periods = [];
+    var rateLabel = '';
+    if(daysLate > 0){
+      if(rule.timing === 'custom'){
+        var r = round2(customRate);
+        periods.push({fromISO:toISO(addDays(due,1)), toISO:toISO(pay), from:addDays(due,1), to:pay, days:daysLate, rate:r,
+          interest:round2(amount * r / 100 / 365 * daysLate)});
+        rateLabel = r.toFixed(2) + '%';
+      } else if(rule.timing === 'halfyear'){
+        // group consecutive days by half-year rate
+        var cur = null;
+        for(var i = 1; i <= daysLate; i++){
+          var day = addDays(due, i);
+          var iso = toISO(day);
+          var rt = rateOn(rule, iso);
+          if(!cur || cur.rate !== rt){
+            if(cur) periods.push(cur);
+            cur = {from:addDays(due, i), to:day, days:0, rate:rt};
+          }
+          cur.days++; cur.to = day;
+          if(iso > '2027-06-30') warn = 'Rates after 30 June 2027 are not verified in this tool. The H1 2027 rate was carried forward — check the current half-year rate before claiming.';
+        }
+        if(cur) periods.push(cur);
+        periods.forEach(function(p){
+          p.fromISO = toISO(p.from); p.toISO = toISO(p.to);
+          p.interest = round2(amount * p.rate / 100 / 365 * p.days);
+        });
+        rateLabel = periods.map(function(p){ return p.rate.toFixed(2) + '%'; }).filter(function(v, idx, arr){ return arr.indexOf(v) === idx; }).join(' / ');
+      } else {
+        var startISO = toISO(addDays(due, 1));
+        var refISO = rule.timing === 'startdate' ? startISO : toISO(due);
+        var rt2 = rateOn(rule, refISO);
+        var p = {fromISO:startISO, toISO:toISO(pay), from:addDays(due,1), to:pay, days:daysLate, rate:rt2,
+          interest:round2(amount * rt2 / 100 / 365 * daysLate)};
+        periods.push(p);
+        rateLabel = rt2.toFixed(2) + '%';
+        if(rule.timing === 'duedate' && toISO(pay) > '2027-06-30'){
+          warn = 'The US federal rate is fixed on the due date, but the rate shown is an H1 2027 snapshot. Confirm the Treasury rate that applied on the due date.';
+        }
+      }
+      if(rule.timing !== 'custom' && rule.timing !== 'halfyear' && toISO(addDays(due,1)) > '2027-06-30'){
+        warn = 'Rates after 30 June 2027 are not verified in this tool. The last verified rate was used — check the current half-year rate before claiming.';
+      }
+    }
+    var interest = round2(periods.reduce(function(s, p){ return s + p.interest; }, 0));
+    var comp = compFor(rule.comp, amount);
+    var compAmount = daysLate > 0 ? comp.amount : 0;
+    var displayCurrency = inp.currency || 'EUR';
+    var compMismatch = compAmount > 0 && comp.currency !== displayCurrency;
+    var includedComp = compMismatch ? 0 : compAmount;
+    var totalClaim = round2(interest + includedComp);
+    var grandTotal = round2(amount + totalClaim);
+
+    // early-payment discount
+    var discount = {has:false, pct:discPct, days:discDays, amount:0, deadline:null, deadlineISO:null, discounted:amount, eligible:false, annualized:null};
+    if(discPct > 0 && discDays > 0){
+      discount.has = true;
+      discount.amount = round2(amount * discPct / 100);
+      discount.deadline = addDays(inv, discDays);
+      discount.discounted = round2(amount - discount.amount);
+      discount.eligible = pay <= discount.deadline;
+      if(netDays > discDays && discPct < 100) discount.annualized = round2((discPct / (100 - discPct)) * 365 / (netDays - discDays) * 100);
+      discount.deadlineISO = toISO(discount.deadline);
+    }
+
+    return {
+      ok:true, errors:[], ruleId:ruleId, rule:rule, currency:displayCurrency,
+      amount:amount, invoiceDate:toISO(inv), paymentDate:toISO(pay), netDays:netDays,
+      dueDate:toISO(due), due:due, daysLate:daysLate, onTime:daysLate === 0, periods:periods,
+      rateLabel:rateLabel, interest:interest, compensation:compAmount, compensationCurrency:comp.currency,
+      compMismatch:compMismatch, includedCompensation:includedComp,
+      totalClaim:totalClaim, grandTotal:grandTotal, discount:discount, warn:warn
+    };
+  }
+
+  function compareAll(inp){
+    var ids = ['eu_floor','eu_spain','eu_germany','uk','us_federal'];
+    var out = [];
+    for(var i = 0; i < ids.length; i++){
+      var r = calc({amount:inp.amount, invoiceDate:inp.invoiceDate, netDays:inp.netDays, paymentDate:inp.paymentDate,
+        discPct:inp.discPct, discDays:inp.discDays, ruleId:ids[i], customRate:inp.customRate, currency:RULES[ids[i]].currency});
+      out.push({ruleId:ids[i], ok:r.ok, result:r.ok ? r : null});
+    }
+    return out;
+  }
+
+  window.T3 = {RULES:RULES, calc:calc, compareAll:compareAll, parseISO:parseISO, addDays:addDays, toISO:toISO, fmtDate:fmtDate};
+
+  if(typeof document === 'undefined') return;
+  var $ = function(id){ return document.getElementById(id); };
+  var SYM = {EUR:'€', USD:'$', GBP:'£'};
+  function money(n, cur){ return (SYM[cur] || cur + ' ') + Number(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+  function num(n, digits){ return Number(n).toLocaleString('en-US', {minimumFractionDigits:digits === undefined ? 2 : digits, maximumFractionDigits:digits === undefined ? 2 : digits}); }
+
+  var RULE_HINTS = {
+    eu_floor:'EU floor: ECB main refinancing rate on 1 January (2.90%) + 8 percentage points. Simple daily interest, fixed €40 compensation, split by half-year.',
+    eu_spain:'Spain: ECB reference rate + 8 points, published in the BOE for H1 2027 (10.90%). Fixed €40 compensation.',
+    eu_germany:'Germany: Basiszinssatz (2.02% from 1 January 2027) + 9 points = 11.02% for B2B debts. Fixed €40 compensation.',
+    uk:'UK: Bank of England Bank Rate on the day interest starts + 8 points. Bank Rate was 3.75% until 4 November 2026 (11.75%) and 4.00% from 5 November 2026 (12.00%, held on 17 December 2026). Fixed £40 / £70 / £100 compensation.',
+    us_federal:'US federal agencies: Treasury Prompt Payment rate for the half-year in which the due date falls (5.50% for Jan–Jun 2027). No fixed compensation. Not for private invoices.',
+    custom:'Custom: enter any nominal annual rate for simple daily interest (for example a contractual 1.5% per month = 18% a year).'
+  };
+  var DEFAULTS = {'i-amount':'10000','i-currency':'EUR','i-rule':'eu_floor','i-custom-rate':'18','i-invoice-date':'2026-12-15','i-net-days':'30','i-pay-date':'2027-02-13','i-disc-pct':'2','i-disc-days':'10'};
+  var lastSummary = '';
+
+  function readNum(id){ var v = $(id).value.trim(); return v === '' ? NaN : Number(v); }
+  function byId(id){ return $(id); }
+
+  function render(){
+    // rule-dependent fields
+    var ruleId = byId('i-rule').value;
+    byId('custom-rate-field').classList.toggle('hidden', ruleId !== 'custom');
+    byId('rule-hint').textContent = RULE_HINTS[ruleId] || '';
+
+    var inp = {
+      amount:readNum('i-amount'), currency:byId('i-currency').value, ruleId:ruleId,
+      customRate:readNum('i-custom-rate'), invoiceDate:byId('i-invoice-date').value,
+      netDays:readNum('i-net-days'), paymentDate:byId('i-pay-date').value,
+      discPct:readNum('i-disc-pct'), discDays:readNum('i-disc-days')
+    };
+    var r = T3.calc(inp);
+    ['i-amount','i-invoice-date','i-net-days','i-pay-date','i-disc-pct','i-disc-days','i-custom-rate'].forEach(function(id){ byId(id).setAttribute('aria-invalid','false'); });
+    var cur = inp.currency;
+    if(!r.ok){
+      byId('i-err').textContent = r.errors.join(' ');
+      ['i-amount','i-invoice-date','i-net-days','i-pay-date','i-disc-pct','i-disc-days'].forEach(function(id){ byId(id).setAttribute('aria-invalid','true'); });
+      if(ruleId === 'custom') byId('i-custom-rate').setAttribute('aria-invalid','true');
+      setResultEmpty(cur);
+      lastSummary = '';
+      renderCompare(null);
+      return;
+    }
+    byId('i-err').textContent = '';
+    byId('r-interest').textContent = money(r.interest, cur);
+    byId('r-interest').setAttribute('data-value', r.interest.toFixed(2));
+    byId('r-rate-chip').textContent = r.daysLate > 0 ? ('Rate ' + r.rateLabel) : '';
+    if(r.daysLate > 0){
+      byId('r-note').textContent = r.daysLate + ' day' + (r.daysLate === 1 ? '' : 's') + ' late · due ' + fmtDate(r.due) + ' · ' + r.rule.label;
+    } else {
+      byId('r-note').textContent = 'Paid on or before the due date · due ' + fmtDate(r.due) + ' · no late-payment interest';
+    }
+    byId('r-due').textContent = fmtDate(r.due) + ' (' + r.dueDate + ')';
+    byId('r-pay-status').textContent = r.daysLate > 0 ? 'Late' : 'On time';
+    byId('r-pay-status').className = r.daysLate > 0 ? 'neg' : 'pos';
+    byId('r-days').textContent = String(r.daysLate);
+    byId('r-days').setAttribute('data-value', String(r.daysLate));
+    if(r.compensation > 0){
+      byId('r-comp').textContent = money(r.compensation, r.compensationCurrency) + ' (fixed, ' + r.compensationCurrency + (r.compMismatch ? '; not converted' : '') + ')';
+    } else {
+      byId('r-comp').textContent = r.rule.comp === 'none' ? 'None under this rule' : '—';
+    }
+    byId('r-comp').setAttribute('data-value', r.compensation.toFixed(2));
+    if(r.compMismatch){
+      byId('lbl-total').textContent = 'Total claim (interest only; ' + r.compensationCurrency + ' compensation is not converted)';
+      byId('lbl-grand').textContent = 'Total due including invoice (interest only)';
+    } else {
+      byId('lbl-total').textContent = 'Total claim (interest + compensation)';
+      byId('lbl-grand').textContent = 'Total due including invoice';
+    }
+    byId('r-total').textContent = money(r.totalClaim, cur);
+    byId('r-total').setAttribute('data-value', r.totalClaim.toFixed(2));
+    byId('r-amount').textContent = money(r.amount, cur);
+    byId('r-grand').textContent = money(r.grandTotal, cur);
+    if(r.discount.has){
+      byId('r-disc').textContent = r.discount.pct + '% = ' + money(r.discount.amount, cur) + ' → ' + money(r.discount.discounted, cur) + ' if paid by deadline (' + (r.discount.eligible ? 'met' : 'not met') + ')';
+      byId('r-disc-deadline').textContent = fmtDate(r.discount.deadline) + ' (' + toISO(r.discount.deadline) + ')';
+      byId('r-disc-annual').textContent = r.discount.annualized === null ? '—' : num(r.discount.annualized) + '% a year';
+    } else {
+      byId('r-disc').textContent = 'No early-payment discount entered';
+      byId('r-disc-deadline').textContent = '—';
+      byId('r-disc-annual').textContent = '—';
+    }
+    // breakdown table
+    var tb = byId('r-breakdown');
+    if(r.periods.length === 0){
+      tb.innerHTML = '<tr><td colspan="4">No late days — no interest accrues.</td></tr>';
+    } else {
+      var html = '';
+      r.periods.forEach(function(p){
+        html += '<tr><td>' + fmtDate(p.from) + ' – ' + fmtDate(p.to) + '</td><td class="num">' + p.days + '</td><td class="num">' + p.rate.toFixed(2) + '%</td><td class="num">' + money(p.interest, cur) + '</td></tr>';
+      });
+      tb.innerHTML = html;
+    }
+    // status
+    var st, cls = 'info';
+    if(r.warn){ st = r.warn; cls = 'warn'; }
+    else if(r.daysLate === 0){ st = 'The invoice was paid on or before its due date (' + fmtDate(r.due) + '). No statutory late-payment interest arises.'; }
+    else if(r.ruleId === 'eu_floor'){ st = 'EU Directive 2011/7/EU: interest is owed without a reminder from the day after the due date; €40 fixed compensation applies per late invoice. The rate is split by half-year.'; }
+    else if(r.ruleId === 'eu_spain'){ st = 'Spain applies ECB + 8 points (10.90% in H1 2027) with €40 fixed compensation under Ley 3/2004.'; }
+    else if(r.ruleId === 'eu_germany'){ st = 'Germany: B2B default interest is Basiszinssatz + 9 points (11.02% in H1 2027); the €40 flat fee (BGB § 288(5)) applies per late invoice.'; }
+    else if(r.ruleId === 'uk'){ st = 'UK: statutory interest is 8% plus the Bank of England Bank Rate on the day interest starts, fixed for the whole late period; fixed compensation depends on the debt size.'; }
+    else if(r.ruleId === 'us_federal'){ st = 'US Federal Prompt Payment Act: simple daily interest from the day after the required payment date. Applies to federal government contracts, not private invoices.'; }
+    else { st = 'Custom rate: simple daily interest on the full invoice amount for ' + r.daysLate + ' late days. No fixed compensation is added.'; }
+    if(r.compMismatch){
+      st += ' Fixed compensation is in ' + r.compensationCurrency + ' and is not converted, so it is not included in the ' + cur + ' totals.';
+    }
+    byId('r-status').textContent = st;
+    byId('r-status').className = 'status ' + cls;
+    renderCompare(r);
+    lastSummary = 'Invoice ' + money(r.amount, cur) + ' · due ' + r.dueDate + ' · paid ' + r.paymentDate + ' (' + r.daysLate + ' days late) · ' + r.rule.label + ' rate ' + (r.rateLabel || '—') + ' · interest ' + money(r.interest, cur) + ' + compensation ' + (r.compensation > 0 ? money(r.compensation, r.compensationCurrency) : '0') + ' = claim ' + money(r.totalClaim, cur) + (r.compMismatch ? ' (' + r.compensationCurrency + ' compensation not converted, excluded from ' + cur + ' totals)' : '');
+  }
+
+  function setResultEmpty(cur){
+    ['r-interest','r-rate-chip','r-note','r-due','r-pay-status','r-days','r-comp','r-total','r-amount','r-grand','r-disc','r-disc-deadline','r-disc-annual'].forEach(function(id){ byId(id).textContent = (id === 'r-note' || id === 'r-rate-chip') ? '' : '—'; });
+    byId('lbl-total').textContent = 'Total claim (interest + compensation)';
+    byId('lbl-grand').textContent = 'Total due including invoice';
+    byId('r-interest').setAttribute('data-value','');
+    byId('r-days').setAttribute('data-value','');
+    byId('r-comp').setAttribute('data-value','');
+    byId('r-total').setAttribute('data-value','');
+    byId('r-breakdown').innerHTML = '<tr><td colspan="4">—</td></tr>';
+    byId('r-status').textContent = 'Check the inputs above.'; byId('r-status').className = 'status error';
+  }
+
+  function renderCompare(current){
+    var body = byId('compare-body');
+    if(!current){
+      body.innerHTML = '<tr><td colspan="5">Enter valid invoice details to compare the rules.</td></tr>';
+      return;
+    }
+    var cur = current.currency;
+    var rows = T3.compareAll({amount:current.amount, invoiceDate:current.invoiceDate, netDays:current.netDays, paymentDate:current.paymentDate, discPct:current.discount.pct, discDays:current.discount.days, customRate:0});
+    var html = '';
+    rows.forEach(function(row){
+      if(!row.ok){ html += '<tr><td>' + T3.RULES[row.ruleId].label + '</td><td colspan="4">—</td></tr>'; return; }
+      var x = row.result;
+      var active = row.ruleId === current.ruleId ? ' class="is-active"' : '';
+      var compTxt = x.compensation > 0 ? money(x.compensation, x.compensationCurrency) : 'None';
+      var xc = x.currency;
+      html += '<tr' + active + '><td>' + x.rule.label + '</td><td>' + (x.rateLabel || '—') + '</td><td class="num">' + money(x.interest, xc) + '</td><td class="num">' + compTxt + '</td><td class="num">' + money(x.totalClaim, xc) + '</td></tr>';
+    });
+    body.innerHTML = html;
+  }
+
+  // Events
+  ['i-amount','i-currency','i-custom-rate','i-invoice-date','i-net-days','i-pay-date','i-disc-pct','i-disc-days'].forEach(function(id){
+    byId(id).addEventListener('input', render);
+    byId(id).addEventListener('change', render);
+  });
+  byId('i-rule').addEventListener('change', function(){
+    var rid = byId('i-rule').value;
+    if(RULES[rid] && rid !== 'custom'){ byId('i-currency').value = RULES[rid].currency; }
+    render();
+  });
+  byId('reset-btn').addEventListener('click', function(){
+    Object.keys(DEFAULTS).forEach(function(id){ byId(id).value = DEFAULTS[id]; });
+    render();
+    byId('copy-status').textContent = 'Reset to the example.';
+  });
+  byId('copy-btn').addEventListener('click', function(){
+    if(!lastSummary){ byId('copy-status').textContent = 'Nothing to copy yet — check the inputs.'; return; }
+    var done = function(){ byId('copy-status').textContent = 'Result summary copied.'; };
+    var fail = function(){ byId('copy-status').textContent = 'Copy failed — select the result text and copy it manually.'; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastSummary).then(done, fail);
+    } else {
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = lastSummary; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if(ok) done(); else fail();
+      }catch(err){ fail(); }
+    }
+  });
+
+  render();
+})();
+
+</script>
+<script id="table-decorator">
+(function(){
+  'use strict';
+  function decorate(table){
+    var ths = table.querySelectorAll('thead th');
+    var heads = [];
+    for(var i = 0; i < ths.length; i++) heads.push(ths[i].textContent.trim());
+    table.classList.add('stack');
+    var rows = table.querySelectorAll('tbody tr');
+    for(var r = 0; r < rows.length; r++){
+      var cells = rows[r].children, idx = 0;
+      for(var c = 0; c < cells.length; c++){
+        var cell = cells[c];
+        var label = cell.hasAttribute('colspan') ? '' : (heads[idx] || '');
+        if(label) cell.setAttribute('data-label', label);
+        idx++;
+      }
+    }
+  }
+  function run(){
+    var tables = document.querySelectorAll('table');
+    for(var i = 0; i < tables.length; i++) decorate(tables[i]);
+  }
+  function observe(){
+    var bodies = document.querySelectorAll('tbody');
+    for(var i = 0; i < bodies.length; i++){
+      (function(b){
+        var tbl = b.parentElement;
+        new MutationObserver(function(){ decorate(tbl); }).observe(b, {childList:true});
+      })(bodies[i]);
+    }
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ run(); observe(); });
+  } else { run(); observe(); }
+})();
+</script>
+</body>
+</html>

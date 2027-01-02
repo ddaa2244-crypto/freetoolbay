@@ -1,8 +1,8 @@
 # FreeToolBay — Full Tool Reference
 
-FreeToolBay (https://ddaa2244-crypto.github.io/freetoolbay/) is a collection of 41 free browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool is a single self-contained web page: no signup, no account, no daily limit. All calculations, parsing and file handling run locally in the visitor's browser (JavaScript and, for cryptography, the Web Crypto API); nothing typed, pasted or selected is uploaded to a server. The only external request on any page is a Google Analytics 4 tag (G-HRHTVW77CN), which never receives inputs.
+FreeToolBay (https://ddaa2244-crypto.github.io/freetoolbay/) is a collection of 42 free browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool is a single self-contained web page: no signup, no account, no daily limit. All calculations, parsing and file handling run locally in the visitor's browser (JavaScript and, for cryptography, the Web Crypto API); nothing typed, pasted or selected is uploaded to a server. The only external request on any page is a Google Analytics 4 tag (G-HRHTVW77CN), which never receives inputs.
 
-Rates, tax rules, list prices and statutory figures were checked on the date shown on each page and each page links to the official sources it uses. Results are estimates for planning and comparison, not tax, legal or accounting advice. `sitemap.xml` lists all 47 URLs (hub + 4 site pages + 41 tools + 1 sub-hub). Machine-readable summary: `https://ddaa2244-crypto.github.io/freetoolbay/llms.txt`.
+Rates, tax rules, list prices and statutory figures were checked on the date shown on each page and each page links to the official sources it uses. Results are estimates for planning and comparison, not tax, legal or accounting advice. `sitemap.xml` lists all 48 URLs (hub + 4 site pages + 42 tools + 1 sub-hub). Machine-readable summary: `https://ddaa2244-crypto.github.io/freetoolbay/llms.txt`.
 
 ---
 
@@ -431,9 +431,22 @@ URL: https://ddaa2244-crypto.github.io/freetoolbay/trump-account-calculator/
 
 ---
 
+## 42. Invoice Late Fee & Net Terms Calculator (EU/UK/US 2027)
+
+URL: https://ddaa2244-crypto.github.io/freetoolbay/invoice-late-fee-net-terms/
+
+- Purpose: work out when an invoice is due, what an early-payment discount such as 2/10 net 30 is worth, and how much statutory late-payment interest and fixed compensation to claim on an overdue B2B invoice under EU, UK and US federal rules.
+- Inputs: Invoice amount (tax included), currency (EUR/USD/GBP), rule preset (EU Directive 2011/7/EU floor, Spain, Germany, United Kingdom, US Federal Prompt Payment Act, or a custom rate), invoice date, net terms in days, payment date, early-payment discount % and discount window in days.
+- Outputs: Due date, days late, annual rate applied, late-payment interest (split by half-year where EU rules require), fixed recovery compensation, total claim and total due, early-payment discount amount, deadline and annualised cost of missing the discount, plus a comparison of the five statutory presets.
+- Formula: due date = invoice date + net days; interest = invoice amount × annual rate ÷ 365 × days late (simple daily interest on the full amount including VAT); EU/Spanish/German rates are fixed per half-year and split at 1 January and 1 July; the UK rate is fixed at the Bank Rate on the day interest starts; the US federal Prompt Payment rate is fixed on the due date. Fixed compensation: EU/Spain/Germany €40, UK £40/£70/£100 by debt size, US federal none. Compensation in a currency other than the display currency is shown separately and is not converted or added to the totals. Annualised cost of missing the discount = (d ÷ (100 − d)) × 365 ÷ (net days − discount window) × 100 (2/10 net 30 → 37.24% a year); a discount of 100% or more is rejected.
+- Basis: snapshot 2027-01-02. EU floor H1 2026 10.15% / H2 2026 10.40% / H1 2027 10.90% (ECB main refinancing rate 2.90% + 8 points); Spain 10.90% (BOE-A-2026-27591); Germany 11.02% (Basiszinssatz 2.02% + 9 points, BGB § 288); UK 11.75% until 4 Nov 2026 then 12.00% from 5 Nov 2026 (Bank Rate 4.00% raised 5 Nov 2026, held 17 Dec 2026, + 8 points); US federal Prompt Payment 5.50% for Jan–Jun 2027 (31 U.S.C. § 3902). Rates after 30 June 2027 are not verified — the tool warns and carries the H1 2027 rate forward. Covers the EU minimum, Spain, Germany, UK and US federal rules only; not private US state rates, other EU member states, compounding, set-off or FX conversion.
+- Privacy: runs in the browser; inputs stay on the device; the only network request is the GA4 page-view tag (G-HRHTVW77CN). Not legal or financial advice.
+
+---
+
 ## Site pages
 
-- Hub (all 41 tools): https://ddaa2244-crypto.github.io/freetoolbay/
+- Hub (all 42 tools): https://ddaa2244-crypto.github.io/freetoolbay/
 - B2B leak calculators hub: https://ddaa2244-crypto.github.io/freetoolbay/b2b-leak-calculators/
 - About: https://ddaa2244-crypto.github.io/freetoolbay/about/
 - Privacy Policy: https://ddaa2244-crypto.github.io/freetoolbay/privacy/

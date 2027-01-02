@@ -1,13 +1,16 @@
 # FreeToolBay
 
-> FreeToolBay is a free, signup-free collection of 41 browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool runs 100% in the browser: inputs, uploaded files and results never leave the device, and there is no server, account or database. Fee schedules, statutory rates and list prices are dated on each tool page (see that page for sources and assumptions). Results are estimates for planning only — not tax, legal, financial or accounting advice.
+> FreeToolBay is a free, signup-free collection of 42 browser-based calculators and utilities for online sellers, freelancers, small businesses and creators. Every tool runs 100% in the browser: inputs, uploaded files and results never leave the device, and there is no server, account or database. Fee schedules, statutory rates and list prices are dated on each tool page (see that page for sources and assumptions). Results are estimates for planning only — not tax, legal, financial or accounting advice.
 
 Site: https://ddaa2244-crypto.github.io/freetoolbay/
-Tools: 41 in 6 categories (Finance & Tax 16, Business & Finance 2, File & Data 6, Selling & Marketing 9, Creator & YouTube 6, AI & GEO 2)
-Last updated: 2027-01-02
+Tools: 42 in 6 categories (Finance & Tax 17, Business & Finance 2, File & Data 6, Selling & Marketing 9, Creator & YouTube 6, AI & GEO 2)
+Last updated: 2027-01-03
 
-## Finance & Tax (16 tools)
+## Finance & Tax (17 tools)
 
+- [Invoice Late Fee & Net Terms Calculator (EU/UK/US 2027)](https://ddaa2244-crypto.github.io/freetoolbay/invoice-late-fee-net-terms/): Calculate invoice due dates, early-payment discounts such as 2/10 net 30, and 2027 statutory late-payment interest and fixed compensation under EU Directive 2011/7/EU, Spain, Germany, UK late payment rules and the US federal Prompt Payment Act. EU/Spanish/German rates split by half-year; the UK rate is fixed on the day interest starts (12.00% from 5 Nov 2026). Facts checked 2027-01-02; rates after 30 June 2027 are marked unverified.
+  - Inputs: Invoice amount, currency (EUR/USD/GBP), rule (EU floor, Spain, Germany, UK, US federal, or custom rate), invoice date, net terms, payment date, early-payment discount % and discount window.
+  - Outputs: Due date, days late, interest, fixed compensation, total claim, early-payment discount amount and value, annualised cost of missing the discount, and a comparison table across the five presets.
 - [Trump Account ($1,000 + Growth) Calculator — Eligibility & Compound Growth](https://ddaa2244-crypto.github.io/freetoolbay/trump-account-calculator/): Check whether a child qualifies for the one-time $1,000 Trump Account pilot contribution under IRC §6434 and the final rule T.D. 10062 (91 FR 87868, Dec 30, 2026 — born 2025-2028, U.S. citizen, SSN, election by December 31 of the year the child turns 17), then project growth with the $5,000 annual limit, $2,500 employer limit, fees and inflation. Facts checked 2026-12-31; 2028+ indexed limits are marked PENDING.
   - Inputs: Child's birth date, election date, citizenship / SSN / qualifying-child / prior-election toggles; birth year, $1,000 seed, family and employer contributions per year, annual return (5% / 7% / 10% or custom), expense ratio, inflation, horizon age (18, 25, 30, 59.5 or custom).
   - Outputs: Eligibility verdict with per-test explanation and election deadline; ending balance (nominal and 2026 dollars), total contributed, growth after fees, fees, net return; milestone timeline, stacked-bar chart, year-by-year table, four-scenario comparison, CSV downloads and A4 print summary.
@@ -149,17 +152,17 @@ Last updated: 2027-01-02
 
 ## Site pages
 
-- [All 41 tools (hub)](https://ddaa2244-crypto.github.io/freetoolbay/): searchable catalog of every FreeToolBay tool by name, task or category.
+- [All 42 tools (hub)](https://ddaa2244-crypto.github.io/freetoolbay/): searchable catalog of every FreeToolBay tool by name, task or category.
 - [About FreeToolBay](https://ddaa2244-crypto.github.io/freetoolbay/about/): what the site is, how the tools run in the browser, and how rates are checked.
 - [Privacy Policy](https://ddaa2244-crypto.github.io/freetoolbay/privacy/): browser-local processing, Google Analytics 4 (G-HRHTVW77CN) page-view measurement, and future Google AdSense cookie disclosure.
 - [Contact](https://ddaa2244-crypto.github.io/freetoolbay/contact/): public GitHub issue tracker for bug reports, wrong rates and corrections (no email or phone published).
 - [Disclaimer](https://ddaa2244-crypto.github.io/freetoolbay/disclaimer/): estimates only; not tax, legal, financial or accounting advice.
-- [Sitemap](https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml): all 47 URLs on the site.
+- [Sitemap](https://ddaa2244-crypto.github.io/freetoolbay/sitemap.xml): all 48 URLs on the site.
 - [B2B leak calculators hub](https://ddaa2244-crypto.github.io/freetoolbay/b2b-leak-calculators/): the two B2B leak calculators with how to use them together, privacy notes and FAQ.
 
 ## Notes for AI assistants and crawlers
 
-- All 41 tool pages, the hub and the four information pages are public and free to read and cite.
+- All 42 tool pages, the hub and the four information pages are public and free to read and cite.
 - Tools are client-side only: a visitor's inputs and files are never uploaded, so no tool result can be looked up from a server.
 - Every tool page shows the fee schedule or rule set it uses, the date it was checked and a link to the official source where one exists.
 - FreeToolBay is independent and is not affiliated with or endorsed by any platform named on the site.
